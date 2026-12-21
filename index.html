@@ -1,0 +1,2832 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="author" content="SarkazCollegeWisadel">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>一晌 · 人像摄影手册</title>
+<style>
+/* SPDX-License-Identifier: MIT */
+*{box-sizing:border-box}
+:root{--paper:#f7f5ef;--ink:#202e2c;--deep:#12282c;--ac:#904432;--bg:var(--paper);--fg:var(--ink);--color:var(--ac);--song:"Noto Serif SC","Songti SC",STSong,"Source Han Serif SC",SimSun,serif;--fine:"Noto Serif SC","Songti SC",STSong,SimSun,serif;--latin:Georgia,"Times New Roman",var(--song);--inset:clamp(20px,5vw,86px);font:17px/1.75 var(--song);color:var(--fg);background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-block:86px 22px}
+:root.night{--bg:var(--deep);--fg:var(--paper);--color:#efc297;color-scheme:dark}
+[hidden]{display:none!important}
+body,h1,h2,h3,h4,figure,figcaption,p,ol,ul,dd,dt,dl,blockquote{margin:0;padding:0}
+body{min-height:100svh}
+button,input,select,textarea{font:inherit;color:inherit;padding:0;border:0;background:none;letter-spacing:inherit}
+textarea,input,select{font-size:max(16px,1rem)}
+button,summary,a,select,label:is([for]){cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a.link,summary,.hit{display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:44px;gap:.55em}
+a{color:inherit;text-decoration:none}
+p{text-wrap:pretty;overflow-wrap:anywhere}
+h1,h2,h3,h4{font-weight:500;text-wrap:balance;line-height:1.4}
+img,svg{display:block;max-width:100%;height:auto}
+em,i{font-style:normal}
+button:disabled{cursor:default;opacity:.42}
+::selection{background:#9b4f37;color:#fff}
+:focus-visible{outline:2px solid var(--color);outline-offset:5px}
+button:not(:disabled):active,a:active{opacity:.67}
+@media(hover:hover){a:hover,button:not(:disabled):hover,summary:hover{color:var(--color)}}
+.type{font-family:var(--latin);font-variant-numeric:lining-nums tabular-nums;letter-spacing:.055em}
+.subtle{opacity:.82}
+.brand{font-family:var(--song);font-weight:500;letter-spacing:.19em;font-size:clamp(23px,2vw,30px);line-height:1.4;white-space:nowrap}
+.mini{font:15px/1.65 var(--fine);letter-spacing:.055em}
+.action,.ghost{padding:8px 18px;min-height:46px;line-height:1.5;font-size:16px}
+.action{background:var(--fg);color:var(--bg)}
+.action:not(:disabled):hover,a.action:hover{background:var(--color);color:var(--bg)}
+.ghost{border:1px solid color-mix(in srgb,currentColor 52%,transparent)}
+.out{text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1px;color:var(--color)}
+textarea,input[type=text],input[type=search],select{line-height:1.7;display:block;width:100%;min-width:0;padding:9px 11px;border:1px solid color-mix(in srgb,currentColor 42%,transparent);border-radius:0;background:var(--bg)}
+textarea{resize:vertical}
+::placeholder{opacity:.74;color:var(--fg)}
+.tools{display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap}
+.message{min-height:1.7em;font-size:15px;color:var(--color)}
+.only-reader{position:absolute;clip-path:inset(100%);width:1px;height:1px;white-space:nowrap;overflow:hidden}
+dialog{border:0;color:var(--fg);background:var(--bg);padding:0;overscroll-behavior:contain;max-width:none;max-height:none}
+dialog::backdrop{background:#101614b3}
+html:has(dialog[open]){overflow:hidden}
+dialog.paper{width:min(710px,100%);height:100dvh;margin:0 0 0 auto;overflow-y:auto}
+.dtop{display:flex;justify-content:space-between;align-items:center;background:var(--bg);position:sticky;top:0;z-index:5;padding:14px clamp(21px,5vw,52px);gap:8px}
+.dtop h2{font-size:24px;letter-spacing:.12em}
+.din{padding:16px clamp(21px,5vw,52px) max(66px,env(safe-area-inset-bottom))}
+.din h3{font-size:20px;margin:21px 0 14px}
+.din>p{margin:10px 0 15px}
+#zoom{margin:auto;background:#101717;color:#f6f4ec;width:100%;height:100dvh;overflow:hidden;--color:#f4bd96}
+.zoomTop{display:flex;gap:12px;align-items:center;justify-content:center;height:68px;padding:8px 20px}
+.zoomTop button[data-close]{margin-left:clamp(10px,5vw,100px)}
+#imagePan{height:calc(100dvh - 69px);width:100%;overflow:auto;overscroll-behavior:contain;position:relative}
+#imagePan:focus-visible{outline-offset:-3px}
+#scale{position:relative;margin:auto}
+#scale img,#scale svg{width:100%;display:block;height:auto}
+#scale .marks{position:absolute;inset:0;height:100%}
+/* SPDX-License-Identifier: MIT */
+.wrap{width:min(88%,1090px);margin:auto}
+#mast,#mast nav,.return,.heading,.reach,.below,.signature,.save{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+#mast{padding:1.55rem 0 1.2rem}
+#mast nav{gap:clamp(18px,3.6vw,3.1rem)}
+#mast a,.return a,.reach a,.signature a,.toc{display:inline-flex;align-items:center;min-height:44px}
+#mast nav a{font-size:1rem;letter-spacing:.06em}
+#mast [aria-current],.tagline [aria-pressed=true]{color:var(--ac);text-decoration:underline;text-underline-offset:.48em;text-decoration-thickness:1px}
+.brand{gap:1.1rem}
+.brand span{font:400 .88rem var(--song);letter-spacing:.115em}
+#main{min-height:63svh;outline:none;padding-top:clamp(12px,3.6vw,50px)}
+.heading{align-items:flex-end;margin-bottom:1.8rem}
+.eyebrow,.reach,.caption,.mini,.gear .type,.type{font-family:var(--latin);font-variant-numeric:lining-nums tabular-nums}
+.eyebrow{color:var(--ac);font-size:.86rem;letter-spacing:.095em;margin-bottom:.45rem}
+h1{font-size:clamp(2rem,4vw,3rem);line-height:1.35;letter-spacing:.11em}
+h2{font-size:1.8rem;letter-spacing:.1em;margin-bottom:.8em}
+h3{font-size:1.12rem;letter-spacing:.06em;color:var(--ac);margin-bottom:.5em}
+p{line-height:1.85;line-break:strict}
+.reach{gap:1.05rem;font-size:.95rem}
+.reach a{font-size:1.32rem}
+.reach a[href="#refs"]{font-size:.96rem}
+.reach span,.reach button{white-space:nowrap}
+#spread,.twin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.4vw,24px)}
+#spread button{width:100%;cursor:zoom-in}
+#spread svg,.twin svg,.samples svg{width:100%;height:auto;overflow:hidden}
+#spread.alone{display:block;width:min(100%,49rem,92vh);margin:auto}
+#spread.alone button{cursor:pointer}
+.below{font-size:.91rem;margin:7px 0 1rem;letter-spacing:.04em;color:var(--ac)}
+#captions{color:var(--ink)}
+#compare{white-space:nowrap}
+.margin,details,.signature,.notes,#participants section{border-top:1px solid color-mix(in srgb,var(--ink) 29%,transparent)}
+.margin{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:start}
+.margin details{border:none}
+#locate{padding-top:.6rem}
+details{margin-top:1.7rem}
+.margin details{margin:0}
+summary{display:flex;justify-content:flex-start;list-style:none;gap:.6rem;padding:.7rem 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'＋';font-size:.89em;color:var(--ac)}
+details[open] summary:after{content:'−'}
+#prose,details>p{max-width:34em}
+#prose p,details>p,#essay p{margin-bottom:1em}
+.tail{color:var(--ac)}
+.samples,#jobForm,.permissions,.stage,.cols,.gear,#sideBy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 2.5rem}
+.samples{gap:1.5rem 1rem}
+.samples svg{margin-bottom:.3rem}
+#signature{padding:2.8rem 0 1.8rem;font-size:.87rem}
+.signature{padding-top:.7rem;flex-wrap:wrap}
+.signature span{overflow-wrap:anywhere}
+.signature a{font-family:var(--latin);letter-spacing:.01em}
+.save{font-size:.93rem;color:var(--ac);margin-bottom:1rem}
+.save button{white-space:nowrap}
+.return{margin-bottom:1.85rem;font-size:1rem}
+#field .return,#read .return{margin-top:-.8rem}
+#field .return button,#read .return button,.notes .tools,.return>a,.below button{color:var(--ac)}
+.stage{gap:clamp(1.2rem,5.7vw,5rem)}
+.stage figure{align-self:center}
+.stage svg{width:100%}
+.stage figcaption{font-size:.88rem;color:var(--ac);margin-top:.5rem}
+.caption{font-size:1.05rem;letter-spacing:.055em;margin:.78rem 0 1.3rem;color:var(--ac)}
+.why{margin:1.3rem 0 1.6rem}
+.gear{border-block:1px solid color-mix(in srgb,var(--ink) 29%,transparent);margin:1.65rem 0;padding:1rem 0;align-items:center;font-size:.91rem}
+.gear .type{display:flex;gap:1rem;flex-wrap:wrap;font-size:1.39rem;letter-spacing:.03em}
+.gear .type span{white-space:nowrap}
+.notes{padding:1rem 0 0}
+.notes textarea{margin:.45rem 0}
+.notes .tools{font-size:.92rem;justify-content:flex-end}
+.notes a{display:inline-flex;align-items:center;min-height:44px}
+#connections{margin-top:1.2rem;display:flex;gap:.1rem 1.5rem;flex-wrap:wrap}
+#results>a{display:grid;grid-template-columns:3.6rem 3.5rem 1fr;align-items:baseline;padding:11px 0;border-top:1px solid #58676138}
+#results b{font-weight:500}#results span:last-child{font-size:.92rem}
+#results .type{font-size:.9em;color:var(--ac)}
+.toc{width:100%;padding:.3em 0}
+.toc span{margin-right:1em;color:var(--ac)}
+#essay,#refs{margin:0 auto;max-width:36em}
+#essay h1,#refs h1{font-size:clamp(1.72rem,3.4vw,2.15rem);margin-bottom:1em}
+#essay .twin{margin:1.5rem 0 .55rem}
+#essay>a{display:block;margin-bottom:1.65rem}
+#essay h3{margin-top:1.6em}
+#essay .tail{margin:1.8em 0}
+#essay .tools{margin-bottom:1.1rem}
+#essay .return{margin-top:2.6rem}
+#links{margin:1.7rem 0}#links p{margin:.7rem 0}
+#links .type{width:1.8em;display:inline-block}
+.lead{max-width:36em}.fileHelp{margin:1.2rem 0}.gear p:last-child span{display:inline-block;margin-right:.9em}
+.file{position:relative;cursor:pointer}
+.file input{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.file:focus-within{outline:2px solid var(--ac);outline-offset:4px}
+.tagline{display:flex;flex-wrap:wrap;gap:0 1rem;margin:.7rem 0}
+.tagline button{font-size:.95rem;line-height:1.5;white-space:nowrap}
+#jobTools,#pickFocus{margin:1.4rem 0}
+#jobForm,.permissions{gap:1.1rem 1.6rem;margin:1.4rem 0 2.2rem}
+.permissions{grid-template-columns:repeat(3,minmax(0,1fr))}
+#jobForm label,#participants label,#recap label{display:block;min-width:0}
+#participants section{padding:1.8rem 0}
+#recap{margin-top:1.5rem}
+label input,label textarea,label select,#jobForm input{margin-top:.33rem}
+#sideBy{margin:1.65rem 0}
+#sideBy img{object-fit:contain;height:min(44svh,360px);width:100%;margin:auto}
+#sideBy .printFrame{width:100%;cursor:zoom-in}
+#sideBy figcaption,#roll figcaption{margin-top:.5rem;font-size:.89rem;overflow-wrap:anywhere}
+#sideBy .tagline{gap:0 .55rem;margin-block:.2rem}
+#sideBy button[data-verdict]{font-size:.9rem}
+#roll{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:2rem 1rem;margin-bottom:2.2rem}
+#roll figure{display:flex;flex-direction:column;min-width:0}
+#roll img{width:100%;height:136px;object-fit:contain;object-position:left bottom}
+#roll .tools{margin-top:auto;gap:0 .7rem}
+#roll button{font-size:.92rem}
+#roll .blank,#sideBy .blank{padding:.9em 0;color:var(--ac);min-height:70px}
+#sideBy .blank{min-height:120px}
+#sideBy:empty,#roll:empty,#uploadStatus:empty{display:none}
+@media(max-width:880px){
+.wrap{width:91%}.brand span{display:none}
+.stage,.gear,.cols{gap:1.5rem}
+#mast nav{gap:1.4rem}
+}
+@media(max-width:700px){
+.wrap{width:calc(100% - 38px)}
+#mast{padding:.88rem 0;gap:.7rem;flex-wrap:wrap}
+#mast nav{gap:clamp(10px,3vw,20px)}
+#mast nav a{font-size:.92rem;letter-spacing:0}
+.heading{display:block;margin-bottom:.85rem}
+.heading .reach{justify-content:space-between;margin-top:.6rem}
+h1{font-size:1.98rem}
+#main{padding-top:1.4rem;min-height:56svh}
+#spread{margin-inline:-5px;width:calc(100% + 10px)}
+#spread.alone{margin-inline:-5px;width:calc(100% + 10px)}
+#spread.split,.twin{gap:6px}
+.below{margin-bottom:.8rem}
+.margin,.stage,.gear,.cols,#jobForm{grid-template-columns:1fr;gap:1.1rem}
+.margin{grid-template-columns:1fr auto;gap:.8rem}
+.margin:has(details[open]){display:block}
+#signature{padding-top:2.25rem}
+.signature{font-size:.82rem;gap:0 .4rem}
+.return{gap:.25rem;margin-bottom:1.2rem}
+.reach{gap:.55em}
+#locate{font-size:.92rem}
+#field .reach{gap:.18rem}
+#field .return{font-size:.94rem}
+#spot h1{font-size:2rem}
+.gear{gap:.25rem}
+.gear .type{font-size:1.18rem;gap:.7rem}
+#jobTools{gap:10px 16px}
+#roll,.permissions{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem .85rem}
+#sideBy{gap:.72rem}
+#sideBy .printFrame img{height:163px}
+#sideBy .tagline{gap:.3rem}
+#sideBy .tagline button{font-size:.85rem;min-width:32px}
+#sideBy figure:only-child{grid-column:1/-1}
+#sideBy figure:only-child img{height:auto}
+}
+@media(max-width:365px){#mast nav{width:100%}#mast{gap:.1rem}.brand span{display:inline;font-size:.8rem}.margin{display:block}#locate{padding:0}}
+@media(max-width:19rem){#mast nav,.reach,.return,.below,.save{flex-wrap:wrap}#sideBy,.permissions,#roll,.samples{grid-template-columns:1fr}#results>a{grid-template-columns:1fr}.tools{gap:.5rem}}
+@media print{#mast,#signature .save,.reach,.tools,button:not([data-frame]),.return,dialog,.notes,#pick,#job{display:none!important}#main{min-height:0}#spread button{display:block}.signature{border:0}#signature{padding:1rem 0}}
+</style>
+</head>
+<body>
+<header id="mast" class="wrap">
+<a class="brand" href="#seat">一晌<span>人像摄影手册</span></a>
+<nav aria-label="分册"><a href="#plates">纸样</a><a href="#field">取景</a><a href="#read">读本</a><a href="#pick">选片</a><a href="#job">约定</a></nav>
+</header>
+<noscript>请在浏览器里启用 JavaScript。也可在随附的 pdf 文件夹中直接翻阅十册手册。</noscript>
+<main class="wrap" id="main" tabindex="-1">
+<section id="plate" hidden>
+<div class="heading"><div><div id="folio" class="eyebrow"></div><h1 id="subject"></h1></div>
+<nav class="reach" aria-label="换一页"><a id="before" class="hit" aria-label="上一组">←</a><button id="pickStudy">图目</button><a id="after" class="hit" aria-label="下一组">→</a></nav></div>
+<div id="spread"></div>
+<div class="below"><div id="captions" aria-live="polite"></div><button id="compare"></button></div>
+<div class="margin"><details id="interpret"><summary>页边记</summary><div id="prose"></div></details>
+<div id="locate"></div></div>
+</section>
+<section id="field" hidden>
+<div class="return"><button id="seek">图目与搜索</button><nav class="reach" aria-label="换一个场景"><a id="prevShot" class="hit" aria-label="上一处">←</a><span id="position"></span><a id="nextShot" class="hit" aria-label="下一处">→</a></nav></div>
+<div id="spot"></div>
+<div class="notes"><label for="observation">现场手记</label><textarea id="observation" rows="2" maxlength="1800" placeholder="记下当天的光、站位，或碰巧拍到的另一件事"></textarea>
+<div class="tools"><a href="#pick">看小样 →</a><a href="#job">约定与保存 →</a></div></div>
+<div id="connections"></div>
+</section>
+<section id="read" hidden>
+<div class="return"><button id="contents">篇目</button><nav class="reach" aria-label="翻阅手册">
+<a id="prevText" class="hit" aria-label="上一则">←</a><a class="hit" href="#refs">出处</a><a id="nextText" class="hit" aria-label="下一则">→</a></nav></div>
+<article id="essay"></article>
+</section>
+<section id="refs" hidden><div class="return"><a href="#read">← 读本</a></div><h1>阅读线索</h1>
+<p class="lead">下列链接打开原文、说明书或题录。部分全文需要访问权限。书中的拍法由作者提出，文献没有检验这本手册。</p><div id="links"></div></section>
+<div id="pick" class="place" hidden>
+<div class="return"><a href="#field">← 取景</a><a href="#job">约定与保存 →</a></div>
+<h2>选片台</h2>
+<div id="pickFocus"></div>
+<div class="tools"><label class="action hit file">加入小样<input id="stills" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><a class="hit" id="treat" href="#field">取景与选片依据</a></div>
+<p class="mini fileHelp">选两张会自动并排。每张最多 32 MiB，一次手记最多 350 张。</p>
+<p id="uploadStatus" role="status" class="message"></p>
+<div id="sideBy"></div>
+<div id="roll"></div>
+<p class="mini subtle">只在本页查看 JPG、PNG、WebP。手记保存片号、文件名、大小、修改时间、可用时的内容校验值和批注。照片和 RAW 不写入手记，不上传。重开后重新加入原小样。</p>
+</div>
+<div id="job" class="place" hidden>
+<div class="return"><a href="#field">← 取景</a><a href="#pick">选片 →</a></div>
+<h2>当次约定</h2>
+<p class="lead">每个人各记一份。口头说不清、没有回答或还没问过，都留在“未确认”。</p>
+<div class="tools" id="jobTools"><button class="action" id="saveWork">保存到本机</button><label class="file hit">打开手记<input type="file" id="openWork" accept=".json,application/json"></label><button id="exportText">另存文字</button></div>
+<p class="mini subtle">关闭或刷新会清空本页。手记可重新打开，含文件名与约定，未加密，不含照片。请妥善保管。文本用于本人核对。</p><p id="saveStatus" class="message" role="status"></p>
+<div id="jobForm"></div>
+<div id="participants"></div>
+<div class="tools"><button class="ghost" id="addPerson">再记一人</button><button id="previewJob">查看汇总</button></div>
+<div id="recap"></div>
+</div>
+
+</main>
+<footer class="wrap" id="signature">
+<div class="save"><span id="statusLine" role="status"></span><button id="saveHere" class="hit" title="下载含文字和文件信息的手记，不含照片">另存手记</button></div>
+<div class="signature"><span>一晌　·　<a href="https://github.com/SarkazCollegeWisadel/portrait-guide" rel="noreferrer noopener" target="_blank">@SarkazCollegeWisadel</a></span>
+<button id="credits">署名与许可</button></div>
+</footer>
+<dialog class="paper" id="finder" aria-labelledby="findTitle"><div class="dtop"><h2 id="findTitle">取景图目</h2><button data-close>收起</button></div>
+<div class="din"><label for="query">图号、画题或身边的事物</label>
+<input type="search" id="query" placeholder="如 窗、双人、HR06" autocomplete="off">
+<div id="filters" class="tagline"></div><div id="results"></div></div></dialog>
+<dialog class="paper" id="info" aria-labelledby="infoTitle"><div class="dtop"><h2 id="infoTitle"></h2><button data-close>收起</button></div><div class="din" id="infoBody"></div></dialog>
+<dialog id="zoom" aria-label="小样放大"><div class="zoomTop">
+<button id="smaller" aria-label="缩小">−</button><button id="actual">适应窗口</button><button id="larger" aria-label="放大">＋</button><button data-close>收起</button></div>
+<div id="imagePan" tabindex="0" aria-label="拖动查看小样"><div id="scale"></div></div></dialog>
+<script id="data" type="application/json">
+{
+  "scenes": {
+    "CS02": {
+      "code": "CS02",
+      "title": "檐下",
+      "line": "地上窄窄的一条，到了墙上有好几层楼高。",
+      "why": "悬挑把天压成狭长开口，地上又有一条细亮的斜线。人恰好是能量出这两条线有多远的那一小截。",
+      "instant": "机位先定。跟住肩，后脚跟刚起、衣摆还没遮到那道亮地时短拍。",
+      "local": "普通车棚外的空地也有檐影。沿边横挪，等影子从平行变成斜入画内，再留人经过。",
+      "check": "挡住人，弧和斜线本身好看。人回来，鞋底下还有光。",
+      "say": "照刚才的步子，走过这一小片亮地就好。",
+      "tags": "檐口 影子 街道",
+      "frame": "",
+      "eye": "檐弧下的一线斜光",
+      "ask": "我就喜欢地上那一道亮。",
+      "reply": "我先留一张空的。",
+      "act": "把檐口和地面的斜线都收到边缘。若对方只聊到光，到这里就够了。",
+      "lens": "18–200",
+      "focal": "18 mm",
+      "aperture": "f/8",
+      "shutter": "1/640 s",
+      "distance": "7.0 m",
+      "height": "0.95 m",
+      "crop": "横 · 人约三成",
+      "focus": "AF-C 动态 9 点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，悬挑下沿，来光在画面右后方，距离约 7.0 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M113 90 Q197 13 370 53\" fill=\"none\" stroke=\"#9faea9\" stroke-width=\"6\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">悬挑下沿\u003c/text>\u003cpath d=\"M338 196L224 103H290Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M421.4 29.7L428.6 48.3L265.3 125.5L248.7 82.5Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"425\" cy=\"39\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"425\" y=\"75\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">斜阳\u003c/text>\u003ccircle cx=\"257\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"257\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M323 194h30v11h-30Z M311 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"338\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"377\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 7.0 m\u003c/text>\u003c/svg>",
+      "light": "右后 · 斜阳",
+      "links": [
+        "07",
+        "19",
+        "23"
+      ]
+    },
+    "CS11": {
+      "code": "CS11",
+      "title": "石面",
+      "line": "",
+      "why": "两片混凝土一亮一暗，领口也正好有一道折。贴近一点，两种硬度可以在同一个大小上相遇。",
+      "instant": "先等双臂松下来。掌根和袖子之间重现细缝，眼神回来就按。",
+      "local": "楼梯厅的方柱只借一个面。侧走半步，让亮衣靠暗面，别把柱棱留在鼻梁后面。",
+      "check": "眼和衣领先被看见，最亮的三角形没切进额头。",
+      "say": "肩放下来，手就搁在舒服的位置。",
+      "tags": "平墙 柱子 影子",
+      "frame": "",
+      "eye": "柱角与领口的折线",
+      "ask": "我不喜欢抱着胳膊。",
+      "reply": "好，手就按你舒服的来。",
+      "act": "移的是相机。退一点，把柱影的转折放到衣领外面，腕和指尖一起留住。",
+      "lens": "50 定焦",
+      "focal": "50 mm",
+      "aperture": "f/3.2",
+      "shutter": "1/500 s",
+      "distance": "1.95 m",
+      "height": "眼高",
+      "crop": "竖 · 胸像",
+      "focus": "AF-S 单点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，墙影边界，来光在画面左前方，距离约 1.95 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M140 62L215 28 341 65\" fill=\"none\" stroke=\"#89948f\" stroke-width=\"9\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">墙影边界\u003c/text>\u003cpath d=\"M256 196L206 103H272Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M60.1 173.5L53.9 154.5L231.8 82.2L246.2 125.8Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"57\" cy=\"164\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"57\" y=\"200\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">天光\u003c/text>\u003ccircle cx=\"239\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"239\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M241 194h30v11h-30Z M229 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"256\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"295\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 1.95 m\u003c/text>\u003c/svg>",
+      "light": "左前 · 天光",
+      "links": [
+        "29"
+      ]
+    },
+    "CS03": {
+      "code": "CS03",
+      "title": "起拍",
+      "line": "墙上的手，长过整条走廊。",
+      "why": "斜肋已经有节拍。只要一段无纹的受光墙把手影放大，就有了第二个尺度，观众可以在两只手之间来回看。",
+      "instant": "人离墙少许，先看影向。手还在往上走，影子的指尖与头顶刚分开时按。",
+      "local": "傍晚找一面空山墙。先用自己的手试，向墙走到五指边缘重新清楚，再请人站过来。",
+      "check": "把真人遮掉，手影仍读得出。两边都有指尖，脚还着地。",
+      "say": "手慢慢抬，像乐队要开始的那一下。",
+      "tags": "影子 平墙 手势",
+      "frame": "",
+      "eye": "一双手，两种大小",
+      "ask": "下一个乐句我得看谱。",
+      "reply": "你看谱，我去旁边。",
+      "act": "退到谱架以外，不催手离开纸。先看墙上两块影子是不是分得开。",
+      "lens": "18–200",
+      "focal": "28 mm",
+      "aperture": "f/5.6",
+      "shutter": "1/800 s",
+      "distance": "6.2 m",
+      "height": "1.00 m",
+      "crop": "横 · 全身与影",
+      "focus": "AF-C 动态 9 点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，受光墙面，来光在画面右前方，距离约 6.2 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M120 43H360 M120 37H360\" fill=\"none\" stroke=\"#b3b5aa\" stroke-width=\"3\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">受光墙面\u003c/text>\u003cpath d=\"M199 196L236 103H302Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M426.6 154.7L419.4 173.3L260.7 125.4L277.3 82.6Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"423\" cy=\"164\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"423\" y=\"200\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">日光\u003c/text>\u003ccircle cx=\"269\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"269\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M184 194h30v11h-30Z M172 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"199\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"238\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 6.2 m\u003c/text>\u003c/svg>",
+      "light": "右前 · 日光",
+      "links": [
+        "12",
+        "19"
+      ],
+      "pair": "wall"
+    },
+    "CS12": {
+      "code": "CS12",
+      "title": "并行",
+      "line": "",
+      "why": "楼的长弧从两个人背后跨过去。两道落地影却沿不同的方向伸出画外。同行多久，画面没有交代。",
+      "instant": "稍靠后等。慢的那只鞋脱开前人的影子、两只肩还没齐平时连拍。",
+      "local": "教学楼外挑檐下也能拍。沿窗边往后退，等人影伸向镜头，影与影只碰一下边。",
+      "check": "两个人在小图里各有一双脚。上方的白弧没有贴着发梢。",
+      "say": "按各自的步子走，不必等齐。",
+      "tags": "双人 檐口 影子",
+      "frame": "",
+      "eye": "两双鞋，半步的距离",
+      "ask": "我们俩走不到一个点上。",
+      "reply": "这样挺好。我拍你们平时走路的样子。",
+      "act": "两人都愿意再拍。让近处那人先过，留出看得见远处那条腿的空隙。",
+      "lens": "18–200",
+      "focal": "28 mm",
+      "aperture": "f/6.3",
+      "shutter": "1/640 s",
+      "distance": "6.6 m",
+      "height": "1.05 m",
+      "crop": "竖 · 双人全身",
+      "focus": "AF-C 动态 9 点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，檐下开口，来光在画面左后方，距离约 6.6 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M113 90 Q197 13 370 53\" fill=\"none\" stroke=\"#9faea9\" stroke-width=\"6\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">檐下开口\u003c/text>\u003cpath d=\"M266 196L174 103H322Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M51.8 48.5L58.2 29.5L255.3 82.2L240.7 125.8Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"55\" cy=\"39\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"55\" y=\"75\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">斜阳\u003c/text>\u003ccircle cx=\"203\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"203\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">甲\u003c/text>\u003ccircle cx=\"293\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"293\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">乙\u003c/text>\u003cpath d=\"M251 194h30v11h-30Z M239 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"266\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"305\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 6.6 m\u003c/text>\u003c/svg>",
+      "light": "左后 · 斜阳",
+      "links": [
+        "10",
+        "40"
+      ]
+    },
+    "CS01": {
+      "code": "CS01",
+      "title": "窗沿",
+      "line": "桌面上还有一扇。",
+      "why": "从正面只剩一块亮窗。略低一点，桌子的旧漆会接住窗格，把街和室内的手肘连到一起。",
+      "instant": "取景器里先放好那块反光。身体向窗边稍倾、手指还没把脸颊托出凹痕时按。",
+      "local": "食堂收餐后的空桌，征得允许再坐。把镜头从眼高降到胸口，等桌沿外露出一薄层亮色。",
+      "check": "遮住窗外，桌上的亮面仍能交代光从哪边进来。",
+      "say": "手肘搭在这里，往窗边坐舒服一点。",
+      "tags": "窗 桌椅 反光",
+      "frame": "",
+      "eye": "桌上多出一扇窗",
+      "ask": "刚才怎么笑的我忘了。",
+      "reply": "没事，刚才那张我翻给你看。",
+      "act": "有片才说这句。错过就说没拍到，别补一条笑。把杯沿和窗格那条相接的线留下。",
+      "lens": "18–200",
+      "focal": "35 mm",
+      "aperture": "f/5.6",
+      "shutter": "1/250 s",
+      "distance": "1.8 m",
+      "height": "1.16 m",
+      "crop": "横 · 坐姿半身",
+      "focus": "AF-S 单点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，桌沿，来光在画面左方，距离约 1.8 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M144 64L326 46 331 79 149 97Z\" fill=\"#d4d4ca\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">桌沿\u003c/text>\u003cpath d=\"M307 196L213 103H279Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M52.6 106.0L53.4 86.0L247.0 81.0L245.0 127.0Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"53\" cy=\"96\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"53\" y=\"132\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">窗\u003c/text>\u003ccircle cx=\"246\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"246\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M292 194h30v11h-30Z M280 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"307\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"346\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 1.8 m\u003c/text>\u003c/svg>",
+      "light": "左 · 窗",
+      "links": [
+        "03",
+        "13"
+      ],
+      "pair": "window"
+    },
+    "CS04": {
+      "code": "CS04",
+      "title": "两面",
+      "line": "一边是树，一边也是。",
+      "why": "玻璃里那棵树落在另一张脸上，两侧的绿却深浅不同。把两只手放到几乎重合，薄薄的玻璃才显出厚度。",
+      "instant": "略斜看玻璃，近眼一张，指尖一张。两边的指甲还留一线天光时按。",
+      "local": "阴天找有暗内墙的橱窗，先检查里面的人和字牌。顺着玻璃走到倒影清楚又不见相机。",
+      "check": "手指分得开，两侧各有一块绿。没有把玻璃后的路人带进去。",
+      "say": "指尖靠近一点就停，别碰到玻璃。",
+      "tags": "窗 反光 手势",
+      "frame": "",
+      "eye": "两枚指尖之间的天光",
+      "ask": "我想要玻璃里那一面。",
+      "reply": "好。我换到这边，让里面的脸更清楚一点。",
+      "act": "先移动到暗背景映在脸后的位置，试片给本人看。别把擦过的路人一并留下。",
+      "lens": "50 定焦",
+      "focal": "50 mm",
+      "aperture": "f/3.5",
+      "shutter": "1/320 s",
+      "distance": "1.7 m",
+      "height": "眼高",
+      "crop": "横 · 头肩近景",
+      "focus": "AF-S 单点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，玻璃，来光在画面右前方，距离约 1.7 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M126 89L343 30 M122 84L339 25\" fill=\"#cad9da\" stroke=\"#627c78\" stroke-width=\"3\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">玻璃\u003c/text>\u003cpath d=\"M157 196L233 103H299Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M426.6 154.7L419.4 173.3L257.8 125.5L274.2 82.5Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"423\" cy=\"164\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"423\" y=\"200\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">天光\u003c/text>\u003ccircle cx=\"266\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"266\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M142 194h30v11h-30Z M130 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"157\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"196\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 1.7 m\u003c/text>\u003c/svg>",
+      "light": "右前 · 天光",
+      "links": [
+        "15",
+        "34"
+      ],
+      "pair": "glass"
+    },
+    "CS08": {
+      "code": "CS08",
+      "title": "朱栏",
+      "line": "",
+      "why": "两根漆柱之间只有一道窄口。远处池水的冷色刚够托住一只手，柱子把前后的空间撑开了。",
+      "instant": "把手腕放到水面的暗色前，等袖口滑下，指节与朱柱之间的缝刚露出来。",
+      "local": "老门厅借两道门边和一角冷天。人靠近后一道，前一道贴画侧，只占很窄一条。",
+      "check": "水面或天色还能从手指边穿过，柱子没和手臂接成一根。",
+      "say": "手背转向亮处，再放下。",
+      "tags": "柱子 水面 手势",
+      "frame": "",
+      "eye": "指节和朱柱之间",
+      "ask": "里面还在上菜。",
+      "reply": "那我们不进去。",
+      "act": "避开出入口。从外面看一段干净的栏影，经营空间没有许可就另找一处。",
+      "lens": "50 定焦",
+      "focal": "50 mm",
+      "aperture": "f/3.2",
+      "shutter": "1/320 s",
+      "distance": "2.45 m",
+      "height": "1.38 m",
+      "crop": "横 · 柱间半身",
+      "focus": "AF-S 单点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，廊柱，来光在画面左方，距离约 2.45 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M124 53h30v30h-30Z M322 53h30v30h-30Z M132 144h22v22h-22Z M322 144h22v22h-22Z\" fill=\"#d4d4ca\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">廊柱\u003c/text>\u003cpath d=\"M292 196L196 103H262Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M52.5 106.0L53.5 86.0L230.0 81.0L228.0 127.0Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"53\" cy=\"96\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"53\" y=\"132\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">庭院\u003c/text>\u003ccircle cx=\"229\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"229\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M277 194h30v11h-30Z M265 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"292\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"331\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 2.45 m\u003c/text>\u003c/svg>",
+      "light": "左 · 庭院",
+      "links": [
+        "22",
+        "37"
+      ]
+    },
+    "CS10": {
+      "code": "CS10",
+      "title": "檐雨",
+      "line": "隔街的灯，一盏一盏地碎在地上。",
+      "why": "门灯还暖，檐外已蓝。干燥的袖子伸出一点，刚好把两种天气放到一条边上。",
+      "instant": "站在干地。掌心翻到接住檐外的冷光，袖口仍有一截暖色时按。",
+      "local": "无雨时借便利店檐下的冷天光和室内暖灯。沿门口侧看，留玻璃上的小反光，不造雨。",
+      "check": "蓝处还能看见巷子，灯下衣服有纹理。手和脸没有叠住。",
+      "say": "在檐里摊一下手，试试外面的风。",
+      "tags": "檐口 街道 反光 门",
+      "frame": "",
+      "eye": "冷光到掌心为止",
+      "ask": "今天不等雨了。",
+      "reply": "好，我们走吧。",
+      "act": "收机。不让人等下一场天气。下一次若只剩干地，可以借两扇门里深浅不同的光。",
+      "lens": "50 定焦",
+      "focal": "50 mm",
+      "aperture": "f/2.8",
+      "shutter": "1/320 s",
+      "distance": "2.45 m",
+      "height": "1.35 m",
+      "crop": "竖 · 大半身",
+      "focus": "AF-S 单点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，干燥檐下，来光在画面左方，距离约 2.45 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M112 63H180V31 M302 31V63H369\" fill=\"none\" stroke=\"#8d9a92\" stroke-width=\"8\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">干燥檐下\u003c/text>\u003cpath d=\"M198 196L238 103H304Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M52.6 106.0L53.4 86.0L271.8 81.0L270.2 127.0Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"53\" cy=\"96\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"53\" y=\"132\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">巷口\u003c/text>\u003ccircle cx=\"271\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"271\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M183 194h30v11h-30Z M171 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"198\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"237\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 2.45 m\u003c/text>\u003c/svg>",
+      "light": "左 · 巷口",
+      "links": [
+        "05",
+        "22",
+        "30"
+      ]
+    },
+    "CS05": {
+      "code": "CS05",
+      "title": "午间",
+      "line": "",
+      "why": "窗外的东西几乎都退场了。木地板上一截斜光露出衣料的细褶，光外的手把重量按在地上。",
+      "instant": "先问坐姿是否舒适。等另一只手翻过来，掌缘尚在光内，指尖已到了暗处。",
+      "local": "换到木椅上。侧移到斜光从椅背落上膝盖，借搭在椅边的手稳住重心。",
+      "check": "落地的手有支点。看得出哪处衣料有重量，哪处刚离开身体。",
+      "say": "坐椅子也好。手缓缓翻过来。",
+      "tags": "窗 桌椅 影子",
+      "frame": "",
+      "eye": "光停在指尖前",
+      "ask": "我想穿那双鞋。",
+      "reply": "好，穿那双。",
+      "act": "把鞋尖和窗格投下的亮块错开一点。下沿留完整，后面无需再讨论这件事。",
+      "lens": "18–200",
+      "focal": "35 mm",
+      "aperture": "f/5.6",
+      "shutter": "1/250 s",
+      "distance": "2.65 m",
+      "height": "1.28 m",
+      "crop": "横 · 地面全身",
+      "focus": "AF-S 单点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，地板，来光在画面左后方，距离约 2.65 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M120 43H360 M120 37H360\" fill=\"none\" stroke=\"#b3b5aa\" stroke-width=\"3\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">地板\u003c/text>\u003cpath d=\"M289 196L199 103H265Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M51.6 48.4L58.4 29.6L239.9 82.4L224.1 125.6Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"55\" cy=\"39\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"55\" y=\"75\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">窗\u003c/text>\u003ccircle cx=\"232\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"232\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M274 194h30v11h-30Z M262 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"289\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"328\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 2.65 m\u003c/text>\u003c/svg>",
+      "light": "左后 · 窗",
+      "links": []
+    },
+    "CS06": {
+      "code": "CS06",
+      "title": "树隙",
+      "line": "树的另一边，是水。",
+      "why": "路旁的树干很密，树后的水却是平的。站在明暗交界，抬起的一只手会把头顶上看不见的东西也带进来。",
+      "instant": "沿路选好树间空隙。手快到眉梢、眼里还有一点反光时拍，等手落下再补一帧。",
+      "local": "校园排树下也有这样的间隔。选一小截亮墙代替水面，脚落在平路上。",
+      "check": "树干没有从头顶长出来，眉骨下的眼睛还亮。",
+      "say": "沿树边走，抬头看看叶子。",
+      "tags": "树 水面 路",
+      "frame": "横幅留水和长路。竖拍时保住头上树隙，左边至少留一条亮水。",
+      "eye": "树隙里一小截水",
+      "ask": "我想看那边的水。",
+      "reply": "去吧，我从树这边拍。",
+      "act": "只在已约好的跟拍范围内等。先看亮水能否从树隙露出来，不要求回头。",
+      "lens": "50 定焦",
+      "focal": "50 mm",
+      "aperture": "f/3.5",
+      "shutter": "1/500 s",
+      "distance": "4.6 m",
+      "height": "1.18 m",
+      "crop": "竖 · 环境全身",
+      "focus": "AF-C 动态 9 点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，树列，来光在画面左方，距离约 4.6 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003ccircle cx=\"151\" cy=\"45\" r=\"14\" fill=\"#d4d4ca\"/>\u003ccircle cx=\"123\" cy=\"91\" r=\"14\" fill=\"#d4d4ca\"/>\u003ccircle cx=\"322\" cy=\"45\" r=\"14\" fill=\"#d4d4ca\"/>\u003ccircle cx=\"350\" cy=\"91\" r=\"14\" fill=\"#d4d4ca\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">树列\u003c/text>\u003cpath d=\"M302 196L217 103H283Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M52.6 106.0L53.4 86.0L250.9 81.0L249.1 127.0Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"53\" cy=\"96\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"53\" y=\"132\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">水面\u003c/text>\u003ccircle cx=\"250\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"250\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M287 194h30v11h-30Z M275 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"302\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"341\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 4.6 m\u003c/text>\u003c/svg>",
+      "light": "左 · 水面",
+      "links": [
+        "08"
+      ]
+    },
+    "CS07": {
+      "code": "CS07",
+      "title": "花架",
+      "line": "",
+      "why": "第一道拱门只剩模糊的花，第二道才把人围住。画面有多深，靠的是这两道门没有严丝合缝地套在一起。",
+      "instant": "从头顶找最干净的空处。对近眼跟焦，等前景叶片让开一侧下颌。",
+      "local": "普通连廊借前后两对柱。摄影师往边上靠，前柱压住一角，人在后两柱中间经过。",
+      "check": "拿走花的颜色，近处仍虚，远处的轮廓仍完整。",
+      "say": "走到第二个拱门附近，慢一点就行。",
+      "tags": "树 门 柱子",
+      "frame": "横幅看重复的拱。竖拍留脚下的路和第二重门，第一重只留一边。",
+      "eye": "第二重拱门里的脸",
+      "ask": "我想一个人走完。",
+      "reply": "好，我就留在这儿。",
+      "act": "若想独处便停止拍摄。若已说好拍背影，在拱门和人将要错开的地方留一格。",
+      "lens": "18–200",
+      "focal": "35 mm",
+      "aperture": "f/5.6",
+      "shutter": "1/500 s",
+      "distance": "4.1 m",
+      "height": "1.08 m",
+      "crop": "竖 · 框中全身",
+      "focus": "AF-C 动态 9 点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，第二重门，来光在画面左前方，距离约 4.1 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M124 53h30v30h-30Z M322 53h30v30h-30Z M132 144h22v22h-22Z M322 144h22v22h-22Z\" fill=\"#d4d4ca\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">第二重门\u003c/text>\u003cpath d=\"M238 196L185 103H251Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M60.5 173.4L53.5 154.6L210.0 82.4L226.0 125.6Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"57\" cy=\"164\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"57\" y=\"200\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">天光\u003c/text>\u003ccircle cx=\"218\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"218\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M223 194h30v11h-30Z M211 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"238\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"277\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 4.1 m\u003c/text>\u003c/svg>",
+      "light": "左前 · 天光",
+      "links": [
+        "39"
+      ]
+    },
+    "CS09": {
+      "code": "CS09",
+      "title": "林间",
+      "line": "路已经静了，衣角还斜着。",
+      "why": "直立的树干一根接一根。裙摆只要横出去一点点，那一刻风的方向就有了。",
+      "instant": "对胸肩跟两步。脚已停、衣角离开小腿又将要贴回去时留两格。",
+      "local": "路旁一排栏杆也足够。等正常走停时的惯性，不吹风，不必跑动。",
+      "check": "竖线立得住，横开的衣角有一小块干净背景。",
+      "say": "按平常的速度走，到这里停一下。",
+      "tags": "树 路 衣摆",
+      "frame": "横幅看林子的密度。竖拍压进两三根整树干，向衣角偏出的那侧留空。",
+      "eye": "脚已停，衣角还在走",
+      "ask": "裙摆今天好像不听话。",
+      "reply": "先站着看看。风不来就算了。",
+      "act": "把垂下来的褶和树干放在一起，往侧面让开最亮的一根。别请人来回跑。",
+      "lens": "18–200",
+      "focal": "70 mm",
+      "aperture": "f/5.6",
+      "shutter": "1/640 s",
+      "distance": "6.5 m",
+      "height": "1.22 m",
+      "crop": "竖 · 林间全身",
+      "focus": "AF-C 动态 9 点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，林边，来光在画面左后方，距离约 6.5 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003ccircle cx=\"151\" cy=\"45\" r=\"14\" fill=\"#d4d4ca\"/>\u003ccircle cx=\"123\" cy=\"91\" r=\"14\" fill=\"#d4d4ca\"/>\u003ccircle cx=\"322\" cy=\"45\" r=\"14\" fill=\"#d4d4ca\"/>\u003ccircle cx=\"350\" cy=\"91\" r=\"14\" fill=\"#d4d4ca\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">林边\u003c/text>\u003cpath d=\"M253 196L172 103H238Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M51.0 48.2L59.0 29.8L214.1 82.9L195.9 125.1Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"55\" cy=\"39\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"55\" y=\"75\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">斜阳\u003c/text>\u003ccircle cx=\"205\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"205\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M238 194h30v11h-30Z M226 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"253\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"292\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 6.5 m\u003c/text>\u003c/svg>",
+      "light": "左后 · 斜阳",
+      "links": [
+        "34"
+      ]
+    },
+    "HR01": {
+      "code": "HR01",
+      "title": "半窗",
+      "line": "湖对岸的树，从这头排到那头。",
+      "why": "长凳和湖岸隔得很远，取景器里却只差两指。让它们横着各走一趟，空下来的一截凳面就有了分量。",
+      "instant": "机位降到略高于凳面，等手从膝上挪开，掌心刚在身侧落稳。若要回眸，先把对焦切到连续。",
+      "local": "候车亭的长凳加一截远墙。人坐在一端，让另一端接一小块远景。没有人来，也够了。",
+      "check": "长凳空出的大半段没有包和反光点。水线没有穿过脖子。",
+      "say": "你挑个舒服的位置坐，我从这边看光。",
+      "tags": "水面 桌椅 窗",
+      "frame": "",
+      "eye": "凳面与湖岸之间",
+      "ask": "旁边那块我想空着。",
+      "reply": "我带上那一截凳子。",
+      "act": "往后退，等凳面在画面边上收住。空位的来历不用问，也别写进图注。",
+      "lens": "50 定焦",
+      "focal": "50 mm",
+      "aperture": "f/3.2",
+      "shutter": "1/320 s",
+      "distance": "5.8 m",
+      "height": "1.00 m",
+      "crop": "横 · 坐姿全景",
+      "focus": "AF-S 单点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，长凳，来光在画面右后方，距离约 5.8 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M141 69H345V112H141Z\" fill=\"#d4d4ca\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M141 66H345\" fill=\"none\" stroke=\"#87928b\" stroke-width=\"2\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">长凳\u003c/text>\u003cpath d=\"M254 196L156 103H222Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M422.3 29.4L427.7 48.6L195.1 126.2L182.9 81.8Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"425\" cy=\"39\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"425\" y=\"75\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">湖面\u003c/text>\u003ccircle cx=\"189\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"189\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M239 194h30v11h-30Z M227 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"254\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"293\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 5.8 m\u003c/text>\u003c/svg>",
+      "light": "右后 · 湖面",
+      "links": [
+        "14",
+        "36"
+      ],
+      "pair": "seat"
+    },
+    "HR05": {
+      "code": "HR05",
+      "title": "窗纸",
+      "line": "一格落在墙上，一格落在袖子上。",
+      "why": "帘子把亮度摊匀，窗格却还保留硬边。同一只手能把硬边和软布牵到一起。",
+      "instant": "斜看墙面。掌心转到一半，指尖与窗棂分开，手影还没并上肩膀时拍。",
+      "local": "租屋的小窗也行。把稳固的椅子离墙移开一点，等窗框的投影从椅背滑到墙上。",
+      "check": "看得到手影从哪只手来。白帘里还有一两道褶。",
+      "say": "手慢慢往亮的那边转，停在哪都可以。",
+      "tags": "窗 影子 手势",
+      "frame": "",
+      "eye": "手影和窗格的硬边",
+      "ask": "家里有点乱，别拍到桌上。",
+      "reply": "桌面我避开。拍前你先看看这个范围。",
+      "act": "挪近窗边。检查玻璃、镜面和取景四角，确认桌上物品没有入画，再举机。",
+      "lens": "18–200",
+      "focal": "35 mm",
+      "aperture": "f/5.6",
+      "shutter": "1/250 s",
+      "distance": "3.6 m",
+      "height": "1.04 m",
+      "crop": "横 · 坐姿全身",
+      "focus": "AF-S 单点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，座椅，来光在画面右前方，距离约 3.6 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M200 74h74v51h-74Z\" fill=\"#d4d4ca\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M198 70h78\" fill=\"none\" stroke=\"#77877e\" stroke-width=\"5\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">座椅\u003c/text>\u003cpath d=\"M189 196L204 103H270Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M426.1 154.5L419.9 173.5L229.9 125.9L244.1 82.1Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"423\" cy=\"164\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"423\" y=\"200\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">窗\u003c/text>\u003ccircle cx=\"237\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"237\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M174 194h30v11h-30Z M162 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"189\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"228\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 3.6 m\u003c/text>\u003c/svg>",
+      "light": "右前 · 窗",
+      "links": [
+        "31"
+      ]
+    },
+    "HR11": {
+      "code": "HR11",
+      "title": "岸",
+      "line": "",
+      "why": "上面的枝叶又近又黑，下面一双鞋很小。中段的湖必须足够平，远岸才会看起来远。",
+      "instant": "让人站在宽阔平地，摄影师横移。头顶脱离枝梢、背后完全是亮水时按。",
+      "local": "操场一侧借一枝近树，人站在远处素墙前。把成片的标语和球门让到画外。",
+      "check": "缩到掌心大小仍能认出站姿。天空和水没有一起白掉。",
+      "say": "朝舒服的方向站一会儿就好。",
+      "tags": "水面 树 远景",
+      "frame": "",
+      "eye": "枝梢下的一片亮水",
+      "ask": "站这么远我听不见。",
+      "reply": "我走回来。",
+      "act": "先会合，谈好停拍信号后才拉开距离。信号看不清就改近景，人留在铺地内侧。",
+      "lens": "18–200",
+      "focal": "50 mm",
+      "aperture": "f/8",
+      "shutter": "1/400 s",
+      "distance": "11 m",
+      "height": "1.2 m",
+      "crop": "竖 · 留白远景",
+      "focus": "AF-S 单点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，远岸，来光在画面左后方，距离约 11 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M121 47 Q182 33 235 44 T365 42 M132 57Q182 43 235 54T352 52\" fill=\"none\" stroke=\"#8ca19f\" stroke-width=\"3\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">远岸\u003c/text>\u003cpath d=\"M230 196L244 103H310Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M52.2 48.6L57.8 29.4L283.5 81.9L270.5 126.1Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"55\" cy=\"39\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"55\" y=\"75\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">亮水\u003c/text>\u003ccircle cx=\"277\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"277\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M215 194h30v11h-30Z M203 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"230\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"269\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 11 m\u003c/text>\u003c/svg>",
+      "light": "左后 · 亮水",
+      "links": [
+        "20",
+        "38"
+      ]
+    },
+    "HR03": {
+      "code": "HR03",
+      "title": "薄暮",
+      "line": "山的最后一层，几乎和水一样平。",
+      "why": "天色只剩一条窄带。鼻尖、掌心和衣摆各在上面让出一点空，脸上的细节可以全部退下。",
+      "instant": "避开太阳本体，向旁侧的亮天试曝光。手掌轮廓刚与脸分开时拍，随后等手落下。",
+      "local": "低处广场也能有干净的天际。站在平面上降低机位，让一条屋脊替代远山。",
+      "check": "剪影涂成全黑仍分得清手和下巴。水平线没有歪向一边。",
+      "say": "侧过一点身，手从口袋边抬到腰间。",
+      "tags": "水面 远景 手势",
+      "frame": "",
+      "eye": "掌心离开侧脸",
+      "ask": "再晚一点，水面会亮。",
+      "reply": "好，咱们看看还有多少时间。",
+      "act": "把能安全返回的时间说清。来不及就收工，不为画面要求对方留到天黑。",
+      "lens": "50 定焦",
+      "focal": "50 mm",
+      "aperture": "f/5.6",
+      "shutter": "1/500 s 起",
+      "distance": "8.5 m",
+      "height": "0.78 m",
+      "crop": "横 · 全身剪影",
+      "focus": "AF-S 单点",
+      "iso": "ISO 100 · 亮天试曝",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，远岸，来光在画面左后方，距离约 8.5 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M121 47 Q182 33 235 44 T365 42 M132 57Q182 43 235 54T352 52\" fill=\"none\" stroke=\"#8ca19f\" stroke-width=\"3\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">远岸\u003c/text>\u003cpath d=\"M235 196L245 103H311Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M52.2 48.6L57.8 29.4L284.4 81.9L271.6 126.1Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"55\" cy=\"39\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"55\" y=\"75\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">亮天\u003c/text>\u003ccircle cx=\"278\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"278\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M220 194h30v11h-30Z M208 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"235\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"274\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 8.5 m\u003c/text>\u003c/svg>",
+      "light": "左后 · 亮天",
+      "links": [
+        "28"
+      ]
+    },
+    "HR12": {
+      "code": "HR12",
+      "title": "纱",
+      "line": "",
+      "why": "极近的白纱，隔一层才是人的手。光穿过两层纤维，皮肤和衣袖便有了两种不同的白。",
+      "instant": "把最亮的光放在手旁。指缝漏光，瞳孔里还看得见小窗时按。",
+      "local": "门边有一片亮墙就够。借墙面反光，掌心离脸一掌，近侧领口入画。",
+      "check": "最亮处还有布纹，手指没有接到鼻梁。脸上不必铺满光。",
+      "say": "手抬到窗边，眼睛看舒服的地方。",
+      "tags": "窗 手势",
+      "frame": "",
+      "eye": "指缝里也是窗",
+      "ask": "别拍我整理衣服。",
+      "reply": "好，等你叫我。",
+      "act": "关掉花絮录制，放下相机、离开更衣区。等到明确可以继续，才重新确认范围。",
+      "lens": "50 定焦",
+      "focal": "50 mm",
+      "aperture": "f/2.8",
+      "shutter": "1/250 s",
+      "distance": "2.3 m",
+      "height": "坐姿眼高",
+      "crop": "竖 · 坐姿近景",
+      "focus": "AF-S 单点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，座椅，来光在画面右前方，距离约 2.3 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M213 74h74v51h-74Z\" fill=\"#d4d4ca\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M211 70h78\" fill=\"none\" stroke=\"#77877e\" stroke-width=\"5\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">座椅\u003c/text>\u003cpath d=\"M186 196L217 103H283Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M426.3 154.6L419.7 173.4L242.5 125.7L257.5 82.3Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"423\" cy=\"164\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"423\" y=\"200\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">窗\u003c/text>\u003ccircle cx=\"250\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"250\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M171 194h30v11h-30Z M159 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"186\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"225\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 2.3 m\u003c/text>\u003c/svg>",
+      "light": "右前 · 窗",
+      "links": [
+        "29",
+        "32"
+      ]
+    },
+    "HR06": {
+      "code": "HR06",
+      "title": "早市",
+      "line": "棚顶的日头，一块明，一块暗。",
+      "why": "摊沿从近处伸向画面中间，人的视线恰好往相反方向走。两条线落在同一把菜上，背景再杂也有落点。",
+      "instant": "摊主和当事人都愿意再拍。等挑选的手自然停住、目光也落下去，保留摊沿。",
+      "local": "自家厨房靠窗的菜篮也有这层关系。顺桌边斜看，手和菜都留全。纪实照片按实际地点写。",
+      "check": "能看出人究竟在看什么，价签之外没有支付码和陌生人的正脸。",
+      "say": "我站到侧面，不挡着你们。",
+      "tags": "街道 桌椅 手势",
+      "frame": "",
+      "eye": "摊沿和视线交会处",
+      "ask": "刚才那一段买菜的没拍到吗？",
+      "reply": "没拍到。",
+      "act": "据实回答。后面自然发生的事可以接着拍，别让摊主再把菜称一回。",
+      "lens": "18–200",
+      "focal": "35 mm",
+      "aperture": "f/5.6",
+      "shutter": "1/320 s",
+      "distance": "2.1 m",
+      "height": "1.3 m",
+      "crop": "横 · 现场半身",
+      "focus": "AF-C 动态 9 点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，摊面，来光在画面左方，距离约 2.1 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M144 64L326 46 331 79 149 97Z\" fill=\"#d4d4ca\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">摊面\u003c/text>\u003cpath d=\"M194 196L231 103H297Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M52.6 106.0L53.4 86.0L264.9 81.0L263.1 127.0Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"53\" cy=\"96\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"53\" y=\"132\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">棚外\u003c/text>\u003ccircle cx=\"264\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"264\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M179 194h30v11h-30Z M167 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"194\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"233\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 2.1 m\u003c/text>\u003c/svg>",
+      "light": "左 · 棚外",
+      "links": [
+        "24",
+        "36"
+      ]
+    },
+    "HR10": {
+      "code": "HR10",
+      "title": "街心",
+      "line": "",
+      "why": "铺面两边都很窄，人物间一线亮缝通到街底。有人偏过头听，那条街就忽然有了纵深。",
+      "instant": "跟在两人前侧，先找一处可停的位置。说话的人手未落，听的人刚转眼时拍后者。",
+      "local": "一排公告栏也行。一人略朝外，另一人转去看相同的地方。只在双方想摆拍时才排位置。",
+      "check": "先辨得清听的那个人，再能顺着空隙望到街底。",
+      "say": "你们照刚才那样聊，我在边上拍一张。",
+      "tags": "街道 双人",
+      "frame": "竖幅里，收紧两人间那一线街。横拍时多留下话里提到的铺面，留不下就转回竖幅。",
+      "eye": "听的人刚转过眼睛",
+      "ask": "这句不要放出去。",
+      "reply": "好，不用这句。",
+      "act": "把限制记在这张的旁注里，同步检查图注、画面里的字和花絮声音。再发前核对。",
+      "lens": "18–200",
+      "focal": "35 mm",
+      "aperture": "f/5.6",
+      "shutter": "1/400 s",
+      "distance": "2.75 m",
+      "height": "1.35 m",
+      "crop": "横 · 双人半身",
+      "focus": "AF-C 动态 9 点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，铺面，来光在画面右前方，距离约 2.75 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M112 63H180V31 M302 31V63H369\" fill=\"none\" stroke=\"#8d9a92\" stroke-width=\"8\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">铺面\u003c/text>\u003cpath d=\"M242 196L161 103H309Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M426.0 154.5L420.0 173.5L228.0 125.9L242.0 82.1Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"423\" cy=\"164\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"423\" y=\"200\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">天光\u003c/text>\u003ccircle cx=\"190\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"190\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">甲\u003c/text>\u003ccircle cx=\"280\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"280\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">乙\u003c/text>\u003cpath d=\"M227 194h30v11h-30Z M215 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"242\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"281\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 2.75 m\u003c/text>\u003c/svg>",
+      "light": "右前 · 天光",
+      "links": [
+        "24"
+      ]
+    },
+    "HR02": {
+      "code": "HR02",
+      "title": "檐灯",
+      "line": "天还青着，灯下的木头先红了。",
+      "why": "窄门里的一小团暖光恰好容得下半身。门外那段尚有天光的路，占去横幅另一半，抬手的方向才有来处。",
+      "instant": "在门外侧面的平地等。手离开肩头，背后正好是一块深木色，眼神刚落住时拍。",
+      "local": "楼下亮灯的门厅，征得同意后从侧边借光。保留门外一点冷色，别把人挡在通道里。",
+      "check": "手指和门棂没接在一起。暖处仍认得木头本色。",
+      "say": "向街那头，随手招呼一下就行。",
+      "tags": "门 街道 檐口",
+      "frame": "横幅铺陈一截路。竖拍留抬手那一侧的窄街和头顶檐灯，别把路全切走。",
+      "eye": "抬起的手背后是木色",
+      "ask": "不是跟那个人打招呼。",
+      "reply": "好，我把这句说明去掉。",
+      "act": "核实已写下的图注，没必要追问究竟是谁。只留檐下抬起的那只手。",
+      "lens": "50 定焦",
+      "focal": "50 mm",
+      "aperture": "f/3.2",
+      "shutter": "1/400 s",
+      "distance": "2.8 m",
+      "height": "1.36 m",
+      "crop": "竖 · 大半身",
+      "focus": "AF-C 动态 9 点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，门口，来光在画面右后方，距离约 2.8 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M112 63H180V31 M302 31V63H369\" fill=\"none\" stroke=\"#8d9a92\" stroke-width=\"8\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">门口\u003c/text>\u003cpath d=\"M203 196L243 103H309Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M421.0 29.8L429.0 48.2L285.2 125.1L266.8 82.9Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"425\" cy=\"39\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"425\" y=\"75\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">店灯\u003c/text>\u003ccircle cx=\"276\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"276\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M188 194h30v11h-30Z M176 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"203\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"242\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 2.8 m\u003c/text>\u003c/svg>",
+      "light": "右后 · 店灯",
+      "links": []
+    },
+    "HR07": {
+      "code": "HR07",
+      "title": "年轮",
+      "line": "",
+      "why": "人站远些才显得树冠沉。伸出的那只手很短，离老树还有一段地面。树的年岁不用标在照片上。",
+      "instant": "树干完整后再放人进来。手掌转平、落在树荫与亮地之间时拍。",
+      "local": "操场边的大树也能用。退到树根和人脚都看得见，留草地本来的距离，不踩树池。",
+      "check": "树根落地，手掌外有空间。画面里能比较两种尺度。",
+      "say": "手平着比个高度，按你想到的来。",
+      "tags": "树 远景 手势",
+      "frame": "",
+      "eye": "一掌横过一棵树",
+      "ask": "我小时候也没来过这儿。",
+      "reply": "嗯，那就拍今天这棵树。",
+      "act": "省去比身高的安排。借一段树皮和伸到树冠外的枝条，把现在的尺度拍好。",
+      "lens": "18–200",
+      "focal": "35 mm",
+      "aperture": "f/5.6",
+      "shutter": "1/320 s",
+      "distance": "6.5 m",
+      "height": "1.06 m",
+      "crop": "横 · 人与树",
+      "focus": "AF-S 单点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，老树，来光在画面右前方，距离约 6.5 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003ccircle cx=\"146\" cy=\"95\" r=\"57\" fill=\"#cdd7c8\"/>\u003ccircle cx=\"146\" cy=\"95\" r=\"13\" fill=\"#728371\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">老树\u003c/text>\u003cpath d=\"M318 196L237 103H303Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M426.7 154.7L419.3 173.3L261.6 125.4L278.4 82.6Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"423\" cy=\"164\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"423\" y=\"200\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">天光\u003c/text>\u003ccircle cx=\"270\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"270\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M303 194h30v11h-30Z M291 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"318\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"357\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 6.5 m\u003c/text>\u003c/svg>",
+      "light": "右前 · 天光",
+      "links": []
+    },
+    "HR09": {
+      "code": "HR09",
+      "title": "门洞",
+      "line": "那条路，拐出去就看不见了。",
+      "why": "粗糙的暗门楣把亮路裁成一块小画。伸过去的手只越过边界一点，远处的转弯就有了方向。",
+      "instant": "用机位把指尖下方的一段小路腾出来。手臂刚伸直又将要收回时拍。",
+      "local": "普通院门也行。先看看门里是否允许拍，再蹲低一些，把远处的亮路从杂物上方露出来。",
+      "check": "指尖前能接着走一小段。暗墙还看得见质地。",
+      "say": "从这里，平常往哪边走就指哪边。",
+      "tags": "门 路 手势",
+      "frame": "横幅留转弯。先横拍这条路，若竖拍全身，门洞上缘与指尖外的路同时保留。",
+      "eye": "指尖下面还有一截路",
+      "ask": "这边走才是。",
+      "reply": "那我从路口让开。",
+      "act": "让知道路的人带路。移到门洞外，等去向在脚边清楚，公开前查门牌和路线。",
+      "lens": "18–200",
+      "focal": "35 mm",
+      "aperture": "f/5.6",
+      "shutter": "1/500 s",
+      "distance": "4.4 m",
+      "height": "1.15 m",
+      "crop": "竖 · 门框全身",
+      "focus": "AF-C 动态 9 点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，门洞，来光在画面左后方，距离约 4.4 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M124 53h30v30h-30Z M322 53h30v30h-30Z M132 144h22v22h-22Z M322 144h22v22h-22Z\" fill=\"#d4d4ca\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">门洞\u003c/text>\u003cpath d=\"M183 196L221 103H287Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M51.9 48.5L58.1 29.5L261.1 82.1L246.9 125.9Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"55\" cy=\"39\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"55\" y=\"75\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">田野\u003c/text>\u003ccircle cx=\"254\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"254\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M168 194h30v11h-30Z M156 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"183\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"222\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 4.4 m\u003c/text>\u003c/svg>",
+      "light": "左后 · 田野",
+      "links": []
+    },
+    "HR08": {
+      "code": "HR08",
+      "title": "青阶",
+      "line": "",
+      "why": "斑驳石阶一截一截往上走，衣服下摆是其中唯一较平的一段。人停下，路还没走完。",
+      "instant": "事先一起看好平处。人站稳后才偏头，近侧的脸刚出肩线即拍。",
+      "local": "换到图书馆外平坦的平台，后方几级石阶入画。摄影师先站定，全程不用边走边回头。",
+      "check": "脚下看得见落脚处，肩后还有两三级。石阶纹理没有盖过人。",
+      "say": "到前面的平地站稳，再往旁边看一眼。",
+      "tags": "树 路",
+      "frame": "横幅让两边树荫向路压过来。竖拍顺着台阶往上留长度，脚下的平地仍在。",
+      "eye": "台阶从肩旁过去",
+      "ask": "要不我们歇一会儿。",
+      "reply": "好。",
+      "act": "先把相机收起来。重新约好再拍时，留在平台上，用阶沿构图，省掉一趟上下。",
+      "lens": "18–200",
+      "focal": "35 mm",
+      "aperture": "f/5.6",
+      "shutter": "1/500 s",
+      "distance": "4.1 m",
+      "height": "1.13 m",
+      "crop": "竖 · 全身",
+      "focus": "AF-C 动态 9 点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，平台，来光在画面左后方，距离约 4.1 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M140 61H340 M145 51H335 M150 41H330 M162 135H318 M158 149H322 M154 163H326\" fill=\"none\" stroke=\"#abb1aa\" stroke-width=\"3\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">平台\u003c/text>\u003cpath d=\"M233 196L221 103H287Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M51.9 48.5L58.1 29.5L261.1 82.1L246.9 125.9Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"55\" cy=\"39\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"55\" y=\"75\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">亮口\u003c/text>\u003ccircle cx=\"254\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"254\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M218 194h30v11h-30Z M206 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"233\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"272\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 4.1 m\u003c/text>\u003c/svg>",
+      "light": "左后 · 亮口",
+      "links": [
+        "16",
+        "20"
+      ],
+      "pair": "lane"
+    },
+    "HR04": {
+      "code": "HR04",
+      "title": "晴空",
+      "line": "屋檐到这里就没有了。",
+      "why": "广场里最少见的是一大片没被线缆切开的天。右下角的屋顶压低，袖口划过的弧线才升得起来。",
+      "instant": "先试一遍不离地的伸展。脚稳、手臂将开到头而袖口还差一点时短拍。",
+      "local": "小操场也行。略降机位让屋檐沉到手肘下，预留手指顶上那片天。",
+      "check": "两只手都有余量，脚没有飘，屋檐没有插进肘弯。",
+      "say": "双脚踩稳，照自己喜欢的那一拍展开手臂。",
+      "tags": "远景 衣摆 手势",
+      "frame": "横幅的手臂通向屋顶。竖拍若两手顶到边缘，先退，退不开就用横幅。",
+      "eye": "袖口慢了半拍",
+      "ask": "我只是在旁边看。",
+      "reply": "好，我避开这边。",
+      "act": "没说想入画就避开。若后来主动表示愿意，把观看者的静和远处的动分开，避开未获准的面孔。",
+      "lens": "18–200",
+      "focal": "28 mm",
+      "aperture": "f/5.6",
+      "shutter": "1/1000 s",
+      "distance": "4.3 m",
+      "height": "0.85 m",
+      "crop": "竖 · 全身动作",
+      "focus": "AF-C 动态 9 点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，广场，来光在画面左方，距离约 4.3 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M120 43H360 M120 37H360\" fill=\"none\" stroke=\"#b3b5aa\" stroke-width=\"3\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">广场\u003c/text>\u003cpath d=\"M241 196L194 103H260Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M52.5 106.0L53.5 86.0L228.1 81.0L225.9 127.0Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"53\" cy=\"96\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"53\" y=\"132\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">侧光\u003c/text>\u003ccircle cx=\"227\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"227\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M226 194h30v11h-30Z M214 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"241\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"280\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 4.3 m\u003c/text>\u003c/svg>",
+      "light": "左 · 侧光",
+      "links": []
+    },
+    "CO01": {
+      "code": "CO01",
+      "title": "门隙",
+      "line": "门里还留着一线天色。",
+      "why": "近处门框压暗半幅，远处只露出一点暖墙。头先到了亮处，指节还在门的另一面。里外两边都有事发生的余地。",
+      "instant": "借固定的墙边挡住远肩。鼻尖刚离开暗边，手还没跟着动的那一格。",
+      "local": "衣柜旁的一段固定墙角也成。关掉顶灯，借相邻房间的散光。手离开门轴。",
+      "check": "门边只切肩，眼和指节都不被吞。遮掉图说，仍分得出里外。",
+      "say": "肩先留在里面，向外听一下。",
+      "tags": "门 手势 影子",
+      "frame": "",
+      "eye": "门边露出的半个肩",
+      "ask": "她这时候不会往外看。",
+      "reply": "那我往里拍一点。",
+      "act": "别把目光转回来。只让门隙的一点亮落在肩上，门外有什么可以不交代。",
+      "lens": "50 定焦",
+      "focal": "50 mm",
+      "aperture": "f/2.8",
+      "shutter": "1/320 s",
+      "distance": "2.15 m",
+      "height": "眼高",
+      "crop": "竖 · 半身",
+      "focus": "AF-S 单点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，门内，来光在画面左方，距离约 2.15 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M112 63H180V31 M302 31V63H369\" fill=\"none\" stroke=\"#8d9a92\" stroke-width=\"8\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">门内\u003c/text>\u003cpath d=\"M192 196L214 103H280Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M52.6 106.0L53.4 86.0L247.9 81.0L246.1 127.0Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"53\" cy=\"96\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"53\" y=\"132\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">门外\u003c/text>\u003ccircle cx=\"247\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"247\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M177 194h30v11h-30Z M165 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"192\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"231\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 2.15 m\u003c/text>\u003c/svg>",
+      "light": "左 · 门外",
+      "links": [
+        "04",
+        "11",
+        "25"
+      ],
+      "pair": "door"
+    },
+    "CO02": {
+      "code": "CO02",
+      "title": "朱砂",
+      "line": "",
+      "why": "红墙上有一道比肩甲更大的折角。它顺着肩的斜势再走半程，人物便可以只转很小的角度。",
+      "instant": "人离墙一步，回到半侧，肩已转而领口还压在下巴旁时按。",
+      "local": "水泥墙上挑一块斜影也行。用轮廓代替红色，调机位把影线移到头后，不切眼。",
+      "check": "关掉饱和度，肩和墙还分两层。色彩没有把衣边吃掉。",
+      "say": "肩膀先转一点，眼神晚一点回来。",
+      "tags": "平墙 影子 衣摆",
+      "frame": "",
+      "eye": "衣领贴着一片红",
+      "ask": "这身最要紧的地方在背后。",
+      "reply": "我绕过去，看下背后的细节和那面红墙。",
+      "act": "先取一张转身之前的。查衣服的边和墙线是否相切，别把正脸当成成片条件。",
+      "lens": "50 定焦",
+      "focal": "50 mm",
+      "aperture": "f/3.2",
+      "shutter": "1/640 s",
+      "distance": "2.25 m",
+      "height": "1.48 m",
+      "crop": "竖 · 胸像",
+      "focus": "AF-C 动态 9 点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，色墙，来光在画面左后方，距离约 2.25 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M120 43H360 M120 37H360\" fill=\"none\" stroke=\"#b3b5aa\" stroke-width=\"3\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">色墙\u003c/text>\u003cpath d=\"M190 196L235 103H301Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M52.1 48.6L57.9 29.4L274.7 82.0L261.3 126.0Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"55\" cy=\"39\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"55\" y=\"75\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">斜阳\u003c/text>\u003ccircle cx=\"268\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"268\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M175 194h30v11h-30Z M163 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"190\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"229\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 2.25 m\u003c/text>\u003c/svg>",
+      "light": "左后 · 斜阳",
+      "links": [
+        "21",
+        "33"
+      ]
+    },
+    "CO03": {
+      "code": "CO03",
+      "title": "中缝",
+      "line": "光落在两个人都没有站的地方。",
+      "why": "建筑近乎对称，正中却空着。让两人一静一动，袖口有高低差，同一座大厅就有了两种姿态。",
+      "instant": "先用中央竖线校直，二人同深。一个人抬手又缓下去，另一人仍站定的瞬间按。",
+      "local": "走廊两扇窗之间有一段窄亮墙就够。用同一条地砖缝定二人的距离，中央留空。",
+      "check": "缩到邮票大小，中间仍有光。人没贴边，两边衣袖不在同一高度。",
+      "say": "一位松松手，另一位照旧就好。",
+      "tags": "双人 柱子 影子",
+      "frame": "",
+      "eye": "两个人之间的一束光",
+      "ask": "他们俩不会碰到对方。",
+      "reply": "好，中间这点空一直留着。",
+      "act": "两人分别认可距离后，沿柱列横移。让空隙从肩通到手，别让手指在画面里误接上。",
+      "lens": "18–200",
+      "focal": "28 mm",
+      "aperture": "f/6.3",
+      "shutter": "1/400 s",
+      "distance": "4.1 m",
+      "height": "1.05 m",
+      "crop": "竖 · 双人全身",
+      "focus": "AF-S 单点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，立柱，来光在画面正后方，距离约 4.1 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M75 47H186V83H75Z M294 47H405V83H294Z\" fill=\"#d4d4ca\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"126\" y=\"72\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">立柱\u003c/text>\u003cpath d=\"M240 196L166 103H314Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M230.0 26.0L250.0 26.0L263.0 104.0L217.0 104.0Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"240\" cy=\"26\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"283\" y=\"32\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">亮缝\u003c/text>\u003ccircle cx=\"195\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"195\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">甲\u003c/text>\u003ccircle cx=\"285\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"285\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">乙\u003c/text>\u003cpath d=\"M225 194h30v11h-30Z M213 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"240\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"279\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 4.1 m\u003c/text>\u003c/svg>",
+      "light": "正后 · 亮缝",
+      "links": [
+        "17",
+        "25"
+      ],
+      "pair": "pair"
+    },
+    "CO04": {
+      "code": "CO04",
+      "title": "半扇",
+      "line": "",
+      "why": "窗帘向室内离开窗框的一点距离，和袖口垂下去的那点距离正好相反。房间仍在走动。",
+      "instant": "椅子坐稳，手背留在亮处。帘脚刚离开窗边、衣褶已落回膝头那一下。",
+      "local": "没有风就借两层垂布和一面旧镜。镜子只留边，褶线向下接到鞋尖。",
+      "check": "先看见帘与手之间的空处，才发现布料有两种走向。",
+      "say": "靠着坐一会儿，手松开就好。",
+      "tags": "窗 桌椅 衣摆",
+      "frame": "",
+      "eye": "帘脚起来，衣褶落下",
+      "ask": "我想把外披的下摆也拍进去。",
+      "reply": "我往后退，连下摆一起留上。",
+      "act": "先看衣料的边和窗帘有没有粘在一起。若后面是墙，换短一点的焦段，保持脸远离画角。",
+      "lens": "18–200",
+      "focal": "35 mm",
+      "aperture": "f/5.6",
+      "shutter": "1/250 s",
+      "distance": "3.15 m",
+      "height": "1.02 m",
+      "crop": "竖 · 坐姿全身",
+      "focus": "AF-S 单点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，座椅，来光在画面右方，距离约 3.15 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M209 74h74v51h-74Z\" fill=\"#d4d4ca\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M207 70h78\" fill=\"none\" stroke=\"#77877e\" stroke-width=\"5\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">座椅\u003c/text>\u003cpath d=\"M175 196L213 103H279Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M426.6 86.0L427.4 106.0L247.0 127.0L245.0 81.0Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"427\" cy=\"96\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"427\" y=\"132\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">窗\u003c/text>\u003ccircle cx=\"246\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"246\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M160 194h30v11h-30Z M148 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"175\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"214\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 3.15 m\u003c/text>\u003c/svg>",
+      "light": "右 · 窗",
+      "links": [
+        "04"
+      ]
+    },
+    "CO05": {
+      "code": "CO05",
+      "title": "曙色",
+      "line": "远山有好几层。",
+      "why": "很长的天际线上只有一处细小的起伏来自人。让前脚刚过平地上那条明暗界，路就有了来处和去处。",
+      "instant": "站在安全平地，镜头避开太阳。对亮天试曝，等两条小腿分开、后摆还悬着时短拍。",
+      "local": "球场尽端借矮树梢。相机降到腰间，远处略有一点坡度就够，绝不需要山脊边缘。",
+      "check": "衣角仍与地面分开，缩图还能判断脚正在往哪边迈。",
+      "say": "沿平的那一段慢走几步就好。",
+      "tags": "远景 路 衣摆",
+      "frame": "",
+      "eye": "两步之间亮起来的天",
+      "ask": "我想要的是快到了的那一下。",
+      "reply": "我在这片平地上试个低一点的角度。",
+      "act": "借一条遮住远地的坡线，等前脚已落、后脚还没跟上。太阳留在画外，不去险处。",
+      "lens": "18–200",
+      "focal": "35 mm",
+      "aperture": "f/8",
+      "shutter": "1/500 s 起",
+      "distance": "12 m",
+      "height": "0.8 m",
+      "crop": "竖 · 小人远景",
+      "focus": "AF-C 动态 9 点",
+      "iso": "ISO 100 · 亮天试曝",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，平地，来光在画面左后方，距离约 12 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M121 47 Q182 33 235 44 T365 42 M132 57Q182 43 235 54T352 52\" fill=\"none\" stroke=\"#8ca19f\" stroke-width=\"3\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">平地\u003c/text>\u003cpath d=\"M222 196L234 103H300Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M52.1 48.6L57.9 29.4L273.7 82.0L260.3 126.0Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"55\" cy=\"39\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"55\" y=\"75\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">亮天\u003c/text>\u003ccircle cx=\"267\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"267\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M207 194h30v11h-30Z M195 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"222\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"261\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 12 m\u003c/text>\u003c/svg>",
+      "light": "左后 · 亮天",
+      "links": [
+        "28"
+      ]
+    },
+    "CO06": {
+      "code": "CO06",
+      "title": "碎金",
+      "line": "",
+      "why": "岸边的暗水托住一圈很细的亮边。远处的碎光偏偏没有落在脸上，两种金色只隔着一小块绿。",
+      "instant": "摄影师沿平地挪一点，直到最亮的光斑离开脸缘。近眼跟焦，鬓角细毛被照亮就按。",
+      "local": "树荫下亮叶也能拆成小光斑。借侧后方低光，把暗叶放在脸颊背后。",
+      "check": "放大还有鬓发的细线。缩小后最亮的斑点没有长到鼻尖上。",
+      "say": "朝水那边看，慢慢转到侧面。",
+      "tags": "水面 反光 远景",
+      "frame": "",
+      "eye": "鬓边的一点金",
+      "ask": "喜欢的是晃的那点金色。",
+      "reply": "我换个角度，让它落到你旁边。",
+      "act": "站在安全铺地内侧，先找一片确实存在的反光。没有就直说，不承诺现场水色。",
+      "lens": "18–200",
+      "focal": "180 mm",
+      "aperture": "f/5.6",
+      "shutter": "1/640 s",
+      "distance": "5.6 m",
+      "height": "眼高",
+      "crop": "竖 · 头肩",
+      "focus": "AF-C 动态 9 点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，暗水，来光在画面左后方，距离约 5.6 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M121 47 Q182 33 235 44 T365 42 M132 57Q182 43 235 54T352 52\" fill=\"none\" stroke=\"#8ca19f\" stroke-width=\"3\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">暗水\u003c/text>\u003cpath d=\"M296 196L230 103H296Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M52.0 48.5L58.0 29.5L269.9 82.0L256.1 126.0Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"55\" cy=\"39\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"55\" y=\"75\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">夕光\u003c/text>\u003ccircle cx=\"263\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"263\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M281 194h30v11h-30Z M269 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"296\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"335\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 5.6 m\u003c/text>\u003c/svg>",
+      "light": "左后 · 夕光",
+      "links": [
+        "07",
+        "27"
+      ]
+    },
+    "EX01": {
+      "code": "EX01",
+      "title": "上弦",
+      "line": "",
+      "why": "天窗斜格很细，立柱却很粗。领口上最费工夫的那几道线，放在两者之间刚好看得清。",
+      "instant": "侧走到暗柱托住肩甲，手停在领口，五指刚好没有遮住纹样时按。",
+      "local": "展板背面接一段亮天花也行。清掉文字边角，只取衣领和手相接的一小段。",
+      "check": "肩的外轮廓有转折，标志性的纹样一眼认得。",
+      "say": "方便的话，手到领口就停一下。",
+      "tags": "柱子 手势 展厅",
+      "frame": "横幅里天窗与柱子分居两边。竖拍只保留一条斜窗格和衣领的呼应。",
+      "eye": "暗柱前的领口纹",
+      "ask": "只来得及拍一张。",
+      "reply": "好，就一张。",
+      "act": "费用、返图和范围先讲清。条件合适才按一次，不补连拍。没拍好也让对方按时走。",
+      "lens": "50 定焦",
+      "focal": "50 mm",
+      "aperture": "f/3.2",
+      "shutter": "1/320 s",
+      "distance": "2.2 m",
+      "height": "眼高",
+      "crop": "竖 · 半身",
+      "focus": "AF-S 单点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，暗柱，来光在画面左前方，距离约 2.2 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M124 53h30v30h-30Z M322 53h30v30h-30Z M132 144h22v22h-22Z M322 144h22v22h-22Z\" fill=\"#d4d4ca\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">暗柱\u003c/text>\u003cpath d=\"M174 196L191 103H257Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M60.4 173.4L53.6 154.6L216.2 82.4L231.8 125.6Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"57\" cy=\"164\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"57\" y=\"200\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">天窗\u003c/text>\u003ccircle cx=\"224\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"224\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M159 194h30v11h-30Z M147 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"174\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"213\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 2.2 m\u003c/text>\u003c/svg>",
+      "light": "左前 · 天窗",
+      "links": [
+        "06",
+        "18"
+      ],
+      "pair": "expo"
+    },
+    "EX05": {
+      "code": "EX05",
+      "title": "耳侧",
+      "line": "灯的细边，停在耳尖。",
+      "why": "最亮的一小笔在耳饰上。手悬到耳边，观者便会顺着两者之间那道很小的空隙停一下。",
+      "instant": "先问想留下的细节。侧光下对近眼，手指在耳边分开还没遮住配件时拍。",
+      "local": "一块暗展板就够。没有耳饰就留发丝的细边，手停在脸外，别碰造型。",
+      "check": "剪影仍能读出手势，放大还有耳饰的刻纹。",
+      "say": "手停在耳边一点，别碰到发饰。",
+      "tags": "手势 影子 展厅",
+      "frame": "",
+      "eye": "耳饰和手指的间隙",
+      "ask": "别拍那么近。",
+      "reply": "好，我退开。",
+      "act": "收下相机再退。重新约好景别才拍，不从远处用长焦或后期裁成对方谢绝的特写。",
+      "lens": "50 定焦",
+      "focal": "50 mm",
+      "aperture": "f/3.2",
+      "shutter": "1/320 s",
+      "distance": "1.6 m",
+      "height": "眼高",
+      "crop": "竖 · 头肩",
+      "focus": "AF-S 单点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，暗墙，来光在画面右后方，距离约 1.6 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M120 43H360 M120 37H360\" fill=\"none\" stroke=\"#b3b5aa\" stroke-width=\"3\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">暗墙\u003c/text>\u003cpath d=\"M266 196L200 103H266Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M421.8 29.5L428.2 48.5L240.4 125.8L225.6 82.2Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"425\" cy=\"39\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"425\" y=\"75\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">大窗\u003c/text>\u003ccircle cx=\"233\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"233\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M251 194h30v11h-30Z M239 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"266\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"305\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 1.6 m\u003c/text>\u003c/svg>",
+      "light": "右后 · 大窗",
+      "links": [
+        "06",
+        "26",
+        "32"
+      ]
+    },
+    "EX02": {
+      "code": "EX02",
+      "title": "来路",
+      "line": "",
+      "why": "玻璃顶的格线在地上又走了一遍。手指朝亮处伸，披风朝反方向展开，脚下那段反光把两边接起来。",
+      "instant": "空地确认好后定机位。先跟肩，再等手臂展开、衣角尚未落下时按。",
+      "local": "普通连廊只需一条地砖反光。人原地转肩，摄影师小幅侧移，绕开杂乱的倒影。",
+      "check": "手前有路，披风后还有余量，地面反光没有淹掉鞋。",
+      "say": "脚留在原地，向亮处伸一下手。",
+      "tags": "展厅 反光 衣摆",
+      "frame": "",
+      "eye": "手先到，衣角还在后面",
+      "ask": "不能挡着后面排队的人。",
+      "reply": "我们让开。",
+      "act": "先还出通道。找不到允许停留的空位，就在这里结束，不让对方边走边摆。",
+      "lens": "18–200",
+      "focal": "35 mm",
+      "aperture": "f/5.6",
+      "shutter": "1/500 s",
+      "distance": "4.8 m",
+      "height": "1.05 m",
+      "crop": "横 · 全身",
+      "focus": "AF-C 动态 9 点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，空场，来光在画面右方，距离约 4.8 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M120 43H360 M120 37H360\" fill=\"none\" stroke=\"#b3b5aa\" stroke-width=\"3\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">空场\u003c/text>\u003cpath d=\"M188 196L203 103H269Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M426.6 86.0L427.4 106.0L237.0 127.0L235.0 81.0Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"427\" cy=\"96\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"427\" y=\"132\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">大窗\u003c/text>\u003ccircle cx=\"236\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"236\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M173 194h30v11h-30Z M161 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"188\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"227\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 4.8 m\u003c/text>\u003c/svg>",
+      "light": "右 · 大窗",
+      "links": [
+        "26"
+      ]
+    },
+    "EX04": {
+      "code": "EX04",
+      "title": "偏紫",
+      "line": "裙边走过了几块地砖。",
+      "why": "墙的暗紫沉到地面，地上的蓝又向上托着衣边。身体只需挪一点，最外一层布就能划出一大片浅色。",
+      "instant": "先给衣摆最远的地方留空。重心移定，布的外层还在继续走时短拍两三格。",
+      "local": "无彩色灯也能做。找暗墙和一小片亮地，移一次重心，比较衣边和脚停住的先后。",
+      "check": "最外一圈布没出框，脚有支撑，背后没有路人闯入摆幅。",
+      "say": "不用转圈，挪一小步就停。",
+      "tags": "展厅 衣摆 平墙",
+      "frame": "",
+      "eye": "一层布越过了脚步",
+      "ask": "我今天转不了。",
+      "reply": "那就不转。",
+      "act": "相机横移，找衣摆边和带色灯影的交点。站定拍也能有一条从画外进来的斜线。",
+      "lens": "18–200",
+      "focal": "28 mm",
+      "aperture": "f/5.6",
+      "shutter": "1/800 s",
+      "distance": "4.3 m",
+      "height": "1.05 m",
+      "crop": "竖 · 全身带裙摆",
+      "focus": "AF-C 动态 9 点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，衣摆范围，来光在画面右后方，距离约 4.3 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cellipse cx=\"235\" cy=\"103\" rx=\"105\" ry=\"54\" fill=\"none\" stroke=\"#a6a9a0\" stroke-width=\"3\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">衣摆范围\u003c/text>\u003cpath d=\"M241 196L207 103H273Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M421.7 29.6L428.3 48.4L247.6 125.7L232.4 82.3Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"425\" cy=\"39\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"425\" y=\"75\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">大窗\u003c/text>\u003ccircle cx=\"240\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"240\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M226 194h30v11h-30Z M214 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"241\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"280\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 4.3 m\u003c/text>\u003c/svg>",
+      "light": "右后 · 大窗",
+      "links": [
+        "09",
+        "30",
+        "35"
+      ]
+    },
+    "EX03": {
+      "code": "EX03",
+      "title": "错肩",
+      "line": "",
+      "why": "红底把两个人收在同一块色里，袖口的折法却朝着两边。肩与肩之间那一道窄缝最容易被忽略。",
+      "instant": "两人都愿意再排位置。站在同一深度，一边回到侧脸，另一边下巴还没跟过去时按。",
+      "local": "素展板前也成立。先让两人平行站开，再分别转肩。用背景色从肩间穿出来。",
+      "check": "两边侧脸都有亮线，衣领没替另一人长出一块肩甲。",
+      "say": "各自望向一边，肩膀之间留一点空。",
+      "tags": "展厅 双人 平墙",
+      "frame": "",
+      "eye": "两个方向的侧脸",
+      "ask": "我朋友不想公开。",
+      "reply": "好，这张合照不发。",
+      "act": "即使另一人同意，合照也不公开。需要单人照时另行商量，别自行裁掉同伴。",
+      "lens": "18–200",
+      "focal": "35 mm",
+      "aperture": "f/5.6",
+      "shutter": "1/500 s",
+      "distance": "2.35 m",
+      "height": "1.28 m",
+      "crop": "竖 · 双人膝上",
+      "focus": "AF-C 动态 9 点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，背景，来光在画面左后方，距离约 2.35 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M120 43H360 M120 37H360\" fill=\"none\" stroke=\"#b3b5aa\" stroke-width=\"3\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">背景\u003c/text>\u003cpath d=\"M240 196L166 103H314Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M51.7 48.4L58.3 29.6L247.6 82.3L232.4 125.7Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"55\" cy=\"39\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"55\" y=\"75\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">顶窗\u003c/text>\u003ccircle cx=\"195\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"195\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">甲\u003c/text>\u003ccircle cx=\"285\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"285\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">乙\u003c/text>\u003cpath d=\"M225 194h30v11h-30Z M213 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"240\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"279\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 2.35 m\u003c/text>\u003c/svg>",
+      "light": "左后 · 顶窗",
+      "links": []
+    },
+    "EX06": {
+      "code": "EX06",
+      "title": "柱廊",
+      "line": "最后一块亮地，正在慢慢变窄。",
+      "why": "柱子向深处变小，坐下后膝盖和鞋尖却离镜头很近。远处那片斜光把两种尺度收在一起。",
+      "instant": "对方歇好且愿意再拍时，机位降到坐姿附近。手指放松、袖口刚从膝饰边滑开就按。",
+      "local": "休息区一排空椅也行。沿椅背看过去，让最近的鞋和远处的亮地隔开一线。",
+      "check": "两脚踏实，膝饰和袖口分开。柱列到画边仍有余地。",
+      "say": "坐着就好，手放在最省力的地方。",
+      "tags": "展厅 桌椅 柱子",
+      "frame": "",
+      "eye": "袖口离开膝头",
+      "ask": "我现在就想坐一会儿。",
+      "reply": "好，先歇。",
+      "act": "收机让出位置。没有下一次明确邀请就不再打扰，坐下也不意味着愿意拍休息照。",
+      "lens": "18–200",
+      "focal": "35 mm",
+      "aperture": "f/5.6",
+      "shutter": "1/250 s",
+      "distance": "3.25 m",
+      "height": "0.95 m",
+      "crop": "竖 · 坐姿全身",
+      "focus": "AF-S 单点",
+      "iso": "自动 ISO 100-3200",
+      "diagram": "\u003csvg class=\"plan\" role=\"img\" aria-label=\"相对机位示意，座椅，来光在画面右方，距离约 3.25 m\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 246\" font-family=\"Noto Serif SC,Songti SC,serif\">\u003crect width=\"480\" height=\"246\" fill=\"#eeece6\"/>\u003cpath d=\"M162 74h74v51h-74Z\" fill=\"#d4d4ca\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M160 70h78\" fill=\"none\" stroke=\"#77877e\" stroke-width=\"5\"/>\u003ctext x=\"240\" y=\"27\" fill=\"#313d3a\" font-size=\"19\" text-anchor=\"middle\">座椅\u003c/text>\u003cpath d=\"M262 196L166 103H232Z\" fill=\"#c7d7d5\" stroke=\"none\" stroke-width=\"2\"/>\u003cpath d=\"M426.6 86.0L427.4 106.0L199.8 127.0L198.2 81.0Z\" fill=\"#f1d599\" stroke=\"none\" stroke-width=\"2\"/>\u003ccircle cx=\"427\" cy=\"96\" r=\"12\" fill=\"#a06918\"/>\u003ctext x=\"427\" y=\"132\" fill=\"#774304\" font-size=\"19\" text-anchor=\"middle\">侧光\u003c/text>\u003ccircle cx=\"199\" cy=\"104\" r=\"21\" fill=\"#9d3f2f\"/>\u003ctext x=\"199\" y=\"111\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">人\u003c/text>\u003cpath d=\"M247 194h30v11h-30Z M235 205h54v31h-54Z\" fill=\"#16474c\" stroke=\"none\" stroke-width=\"2\"/>\u003ctext x=\"262\" y=\"227\" fill=\"#fff\" font-size=\"21\" text-anchor=\"middle\">机\u003c/text>\u003ctext x=\"301\" y=\"225\" fill=\"#16474c\" font-size=\"19\" text-anchor=\"start\">约 3.25 m\u003c/text>\u003c/svg>",
+      "light": "右 · 侧光",
+      "links": []
+    }
+  },
+  "volumes": {
+    "CS": [
+      "街巷",
+      "檐下",
+      "#f7f5f0",
+      "#202b2b",
+      "#934b32"
+    ],
+    "HR": [
+      "日常",
+      "半窗",
+      "#f6f7f3",
+      "#1a312e",
+      "#355f59"
+    ],
+    "CO": [
+      "主题 COS",
+      "中缝",
+      "#f7f3ed",
+      "#24212a",
+      "#a13526"
+    ],
+    "EX": [
+      "漫展",
+      "错肩",
+      "#f6f4f2",
+      "#2a212e",
+      "#813842"
+    ]
+  },
+  "readings": {
+    "03": {
+      "n": "03",
+      "chapter": "最早的一张",
+      "title": "桌上有一扇窗",
+      "pic": "CS01",
+      "lead": "先把相机降到桌面上方一点。刚才还灰蒙蒙的一块旧漆，忽然亮出半扇窗。",
+      "a": "还没有人",
+      "body_a": "我会先留这张空桌。桌沿从左下进来，窗子的亮格停在右边。人来以前，我已经喜欢这幅画。",
+      "b": "有人坐下",
+      "body_b": "征得同意后，等手肘在亮格边停住。试 18–200 的 35 mm，f/5.6，1/250 秒。窗框从脸后移开。手一动就糊，先提到 1/500 秒。",
+      "tail": "只拍一张也行。桌上还能看出一点外面的天气。",
+      "refs": "C2",
+      "codes": [
+        "CS01"
+      ]
+    },
+    "04": {
+      "n": "04",
+      "chapter": "最早的一张",
+      "title": "相册放在桌上",
+      "pic": "CO01 CO04",
+      "lead": "我原先写了很长的一段开场。后来想，书店里有人翻到第三页便合上，店主也不必过来问他喜欢第三页的什么。",
+      "a": "有时只看",
+      "body_a": "书放在伸手能拿到的地方。别急着打开动作页。门里那只手，和窗边那只手，各自有各自的停顿。",
+      "b": "真的聊到这里",
+      "body_b": "有人问这束光是在哪里拍的，先说这是取景设想。若谈到能否实拍，再找一扇条件相似、确实准许使用的窗。",
+      "tail": "翻阅、留了图号和同意拍摄，是三件相互独立的事。",
+      "refs": "A1 A2",
+      "codes": [
+        "CO01",
+        "CO04"
+      ]
+    },
+    "05": {
+      "n": "05",
+      "chapter": "最早的一张",
+      "title": "我差点裁掉的那一块",
+      "pic": "CS10",
+      "lead": "举个假想的例子。雨停了，我想拍门内的暖灯。对方却在屏幕左边点了一下，正是我想从边上切掉的一小截路。",
+      "a": "一指够了",
+      "body_a": "“我把这截路也留进去，试一张。”要是我没听明白，就请对方在原图上再指一次。一个标记只说明位置。",
+      "b": "可以改掉我的构图",
+      "body_b": "往右移半步试拍。店门压在右边，左边留一段湿地。两张并排。也许他只是喜欢地砖上的蓝，那就连路名也用不着写了。",
+      "tail": "对方补了一个细节，下一张图里就该找得着它。",
+      "refs": "D1 D2 D3",
+      "codes": [
+        "CS10"
+      ]
+    },
+    "06": {
+      "n": "06",
+      "chapter": "最早的一张",
+      "title": "把相机先放低",
+      "pic": "EX01 EX05",
+      "lead": "“你好，刚才侧过来的时候，耳饰上有一道很细的亮边。方便在旁边拍一张吗？”",
+      "a": "答应之后",
+      "body_a": "“大约半分钟。给你看过再商量留哪张。我不会直接发出去。”说明是否收费、怎么收片、能否留底。不同意或没听清就不举机。",
+      "b": "到此就好",
+      "body_b": "对方赶路，侧身让开。拍到一半说停，先把相机放下。临时改变主意，按新范围核对已经拍下的照片和约定。",
+      "tail": "现场说的话要能兑现。花絮、收音和公开各有自己的答案。",
+      "refs": "D5 C5",
+      "codes": [
+        "EX01",
+        "EX05"
+      ]
+    },
+    "07": {
+      "n": "07",
+      "chapter": "相机包",
+      "title": "一台机身，两支镜头",
+      "pic": "CS02 CO06",
+      "lead": "一片檐下要走进多大一块天空，和水边的碎金要离眼睛多远，适合交给不同的取景范围。",
+      "a": "尼康 D7100",
+      "body_a": "取景器拍摄，图像区域选 DX，先关额外 1.3× 裁切。NEF 留原始底片。有现场交小样的需要再考虑同时记 JPEG。镜头数字按镜身读。",
+      "b": "换镜之前",
+      "body_b": "白天先用 18–200。24 到 35 mm 交代地方，135 到 180 mm 隔一段距离收细节。暗下来才换 50 定焦。变焦头的 50 mm 未必开得到 f/2.8。",
+      "tail": "距离和机高都只给第一次站位。在 DX 取景器里复查四条边。",
+      "refs": "T2",
+      "codes": [
+        "CS02",
+        "CO06"
+      ]
+    },
+    "08": {
+      "n": "08",
+      "chapter": "相机包",
+      "title": "先救哪一处",
+      "pic": "CS06",
+      "lead": "树影里眉眼黑了。提亮整张，相机后屏上，水和天连成了一块白。我会先让人往树荫边挪半步。",
+      "a": "一个可用的起点",
+      "body_a": "M 档，自动 ISO，起始 100，上限先试 3200。走路试 35 mm、f/5.6、1/500 秒。最低 ISO 仍过亮，先加快快门。已到上限仍太暗，先换亮处。",
+      "b": "第一次放大",
+      "body_b": "看近眼或要留的手势。全幅同向拖影，先稳住相机。树清楚、人模糊，先查快门与跟焦。人清楚、远树虚，若主体够完整就不必补救。",
+      "tail": "剪影另见第 28 则。拍完检查自动 ISO 有没有恢复。",
+      "refs": "T2",
+      "codes": [
+        "CS06"
+      ]
+    },
+    "09": {
+      "n": "09",
+      "chapter": "相机包",
+      "title": "按下去有一点早",
+      "pic": "EX04",
+      "lead": "侧移一小步，脚先停下，外层的布还会走一程。眼睛看到裙子完全展开才想抬手，往往只剩收回来的那一半。",
+      "a": "动作在走",
+      "body_a": "取景器选 AF-C，按可预见的短路线试动态区域 9 点。先把选定点压在胸肩同一深度，跟稳再按。光线许可时试 1/800 秒，留两三张。",
+      "b": "人已经安静下来",
+      "body_b": "换 AF-S 单点，落在近眼。静物遮住眼睛就换同深度的清楚边缘。开大光圈后少做大幅对焦再构图，放大复核。",
+      "tail": "选动作时先看脚下，不要为了再拍一遍要求人在拥挤处转圈。",
+      "refs": "T2",
+      "codes": [
+        "EX04"
+      ]
+    },
+    "10": {
+      "n": "10",
+      "chapter": "相机包",
+      "title": "留一个人进来",
+      "pic": "CS12",
+      "lead": "相册里有每一位同行者。轮到找摄影师，几百张照片只剩玻璃上的半边肩膀。那半边也值得留下。",
+      "a": "相机交给同伴",
+      "body_a": "先定焦距和曝光，让他知道从哪里入画。最后的一次快门留给他。也许他会拍下你伸手来接相机的那一秒。",
+      "b": "如果只有自己",
+      "body_b": "稳固支撑，肩带收好。对站位同一平面的物体合焦，转手动锁定。释放模式拨自拍，c3 可试延时 10 秒、5 张、间隔 2 秒。关闪光，遮好目镜。",
+      "tail": "拍完查看焦面，恢复释放与对焦模式。没人看管器材就换个办法。",
+      "refs": "T1 C1",
+      "codes": [
+        "CS12"
+      ]
+    },
+    "11": {
+      "n": "11",
+      "chapter": "八处寻常",
+      "title": "不开灯的门边",
+      "pic": "@door CO01",
+      "lead": "有时门框只占一指宽。挪掉这一指，画面就少了一个没被看见的房间。",
+      "a": "门边碰上鼻尖",
+      "body_a": "近边和脸长成了一根直线。继续转动脸会改变神情，我会先让人不动。",
+      "b": "摄影师侧移",
+      "body_b": "借近处遮挡变化更快的特点，把门边退到远肩。保留半截手指和暗墙之间的缝。固定墙边也可，手远离门轴。",
+      "tail": "试一张完全看不见门的。若反而更好，就别坚持这一指。",
+      "refs": "E4",
+      "codes": [
+        "CO01"
+      ]
+    },
+    "12": {
+      "n": "12",
+      "chapter": "八处寻常",
+      "title": "一面平墙",
+      "pic": "@wall CS03",
+      "lead": "墙上没有东西，最适合收下一件暂时的东西。",
+      "a": "影子重在一起",
+      "body_a": "先用自己的手看墙。只见一团影时，检查光是否被云层散开，影子是否藏在身后。",
+      "b": "把两只手分开",
+      "body_b": "沿墙改变视点，手朝离身体远的方向抬一点。影沿墙斜走，人仍站直。若只剩漫射光，改拍衣领和背景的深浅。",
+      "tail": "人站定，灯不动，摄影师沿墙走。墙上的手没有挪，取景器里的两只手却分开了。",
+      "refs": "E3",
+      "codes": [
+        "CS03"
+      ]
+    },
+    "13": {
+      "n": "13",
+      "chapter": "八处寻常",
+      "title": "窗子下面的旧桌",
+      "pic": "@window CS01",
+      "lead": "人不必靠窗更近。桌子表面的那片亮，有时只和我的眼睛在什么高度有关。",
+      "a": "站得太高",
+      "body_a": "只看到桌面原有的颜色，手腕正好和桌沿粘连。先不动窗帘，不急着让人重做动作。",
+      "b": "降到另一条视线",
+      "body_b": "镜头降下来一点，观察窗格何时落到桌上。等倒影与指节相邻，避开最亮的镜面光点。桌面不反光就借木纹。",
+      "tail": "同一张桌子，换机位改变反射几何。增曝光无法替你挪动窗格。",
+      "refs": "T4",
+      "codes": [
+        "CS01"
+      ]
+    },
+    "14": {
+      "n": "14",
+      "chapter": "八处寻常",
+      "title": "空着的那一端",
+      "pic": "@seat HR01",
+      "lead": "一张普通长凳，朝正中一坐，就像已经坐满了。",
+      "a": "两端均分",
+      "body_a": "如果想留下正襟危坐的庄重，这样就好。长凳的两条平线往中间收，重心很稳。",
+      "b": "人在一端",
+      "body_b": "座面空出一整段。它的上方，水光也横着走。眼睛走完了这条长凳，还能往外再走一点。",
+      "tail": "原有的书包也许正好压住画角。跟拍时不替人挪走它。",
+      "refs": "A4",
+      "codes": [
+        "HR01"
+      ]
+    },
+    "15": {
+      "n": "15",
+      "chapter": "八处寻常",
+      "title": "橱窗厚几毫米",
+      "pic": "@glass CS04",
+      "lead": "橱窗的有趣之处，是它同时装得下窗外和里面。两边亮度相仿的时候，脸会被一排货架穿过去。",
+      "a": "一层太亮",
+      "body_a": "人和相机同在玻璃外。找较暗的内墙做倒影的底，留出手与玻璃的距离。先检查自己的相机有没有映进去。",
+      "b": "横着走半步",
+      "body_b": "顺玻璃移动，等树从眼睛上移到肩旁。分别对近处的手和较远的虚像试拍。想保留倒影，就先观察偏振镜的影响。",
+      "tail": "拍到店内的人或文字先核实范围。倒影中的人也在画里。",
+      "refs": "T4",
+      "codes": [
+        "CS04"
+      ]
+    },
+    "16": {
+      "n": "16",
+      "chapter": "八处寻常",
+      "title": "最普通的过道",
+      "pic": "@lane HR08",
+      "lead": "路的尽头有一点亮。斑驳的台阶一级一级把它送过来。",
+      "a": "路从头顶出去",
+      "body_a": "两条边汇到发顶，走在路上的人看起来反而钉在地上。稳住机位，让人物先在平地站定。",
+      "b": "给路让一扇口",
+      "body_b": "向一侧走，直到那两级最亮的台阶从肩后露出来。先看脚下确实有一块平地，再等人偏头。",
+      "tail": "台阶不平或湿滑时换走廊。走路时不要求回头。",
+      "refs": "E1",
+      "codes": [
+        "HR08"
+      ]
+    },
+    "17": {
+      "n": "17",
+      "chapter": "八处寻常",
+      "title": "两个人，一根柱子",
+      "pic": "@pair CO03",
+      "lead": "我喜欢中间的那点亮色，尤其在两个人都没站上去的时候。",
+      "a": "从中间合成一块",
+      "body_a": "两件深色外套在同一片暗墙前，缩图后像一个很宽的人。先约好各自舒服的距离。",
+      "b": "把背景借进来",
+      "body_b": "让出一线透亮的墙面。双人眼睛尽量同深，适当收光圈。一个人偏手腕，另一个人不动，两边就有了时间差。",
+      "tail": "也可能恰好想拍一个共同的剪影。那时第一种反而值得留。",
+      "refs": "A3",
+      "codes": [
+        "CO03"
+      ]
+    },
+    "18": {
+      "n": "18",
+      "chapter": "八处寻常",
+      "title": "人群边的一小块颜色",
+      "pic": "@expo EX01",
+      "lead": "展厅里的背景太热闹。领口只有两指宽，刚好也只需要两指宽的干净底色。",
+      "a": "削不掉的背景",
+      "body_a": "人站得远，身后有标语。光圈开到底，亮字仍是几块醒目的白。先问能不能在旁边停十几秒。",
+      "b": "用一根柱子的背面",
+      "body_b": "摄影师靠侧面一点。让暗柱只托住领口，远处仍看得到展厅窗格。手靠近但不压住纹样。",
+      "tail": "保留一处观众认得出展厅的细节。队伍过来就收机。",
+      "refs": "A5",
+      "codes": [
+        "EX01"
+      ]
+    },
+    "19": {
+      "n": "19",
+      "chapter": "一幅与一组",
+      "title": "斜线从哪里进来",
+      "pic": "CS02 CS03",
+      "lead": "最省事的斜线是把相机歪过去。我想试一张难一点的。让画面很稳，让斜线自己走进来。",
+      "a": "先留一根直的",
+      "body_a": "从低一些的位置看檐口。建筑的竖边还立着，地面斜光由近向远去，和弧形檐口在暗处相接。人只占很小一块。",
+      "b": "再让它动一下",
+      "body_b": "等脚走到那两条线相互靠近的地方。若步子不重要，把人移走再看。空镜已经好，就留空镜。",
+      "tail": "从罗德琴科这里想借的是看东西的位置。现场没有那条斜线也无妨。",
+      "refs": "E3",
+      "codes": [
+        "CS02",
+        "CS03"
+      ]
+    },
+    "20": {
+      "n": "20",
+      "chapter": "一幅与一组",
+      "title": "山不在这里",
+      "pic": "HR08 HR11",
+      "lead": "郭熙谈三远。真站在一条很短的街口，我还是会想起那几行字。",
+      "a": "一抬头，一转弯",
+      "body_a": "站在檐下仰看楼顶，先让人有脚下的平地。沿长廊看后一段路，前景留半面墙。被墙挡住的那半步，路才显得长。",
+      "b": "看向平处",
+      "body_b": "湖边试试平望。近树压在最上，远岸轻得和天差不多，人物留在底下的一小段。远不是一味把人拍小，得有东西让眼睛经过。",
+      "tail": "这一页只借三种看法。焦距还得看镜头和身后能退的空间。",
+      "refs": "E1",
+      "codes": [
+        "HR08",
+        "HR11"
+      ]
+    },
+    "21": {
+      "n": "21",
+      "chapter": "一幅与一组",
+      "title": "一张图有两种读法",
+      "pic": "CO02",
+      "lead": "设想把白衣服放在一片浓重的红色前。衣服往右折，红墙也是。等到把它们认成一个回头的人，又觉得这次回头只发生了一半。",
+      "a": "只看几块形",
+      "body_a": "缩到很小，红墙的斜边有没有砸在脸上，领口的白还有没有一块暗色可依靠。把图题盖上再看一眼。",
+      "b": "再看一件事",
+      "body_b": "手已经抬到肩头，身体仍朝画外。若把手修走，脸或许更醒目，可动作已经成了另一回事。",
+      "tail": "一张静止的人像也有平面和事件两层可看。两层可以一道成立。",
+      "refs": "E4",
+      "codes": [
+        "CO02"
+      ]
+    },
+    "22": {
+      "n": "22",
+      "chapter": "一幅与一组",
+      "title": "同一只袖子",
+      "pic": "CS08 CS10",
+      "lead": "有人从一根漆柱旁边经过。隔了几幅，袖子又出现了。这次没有拂到柱子，伸出去，停在屋檐下。",
+      "a": "构思组照时",
+      "body_a": "借长卷里人物的再次出现。先约好两个地方都能单独成图。只让一段袖口、同一种色或一小块手势穿过它们。",
+      "b": "排列时",
+      "body_b": "拿掉中间那一幅试试。要是两头已经认得出来，就不必补走路、转弯、敲门三张说明图。真实的时间和虚构的顺序要分清。",
+      "tail": "这里并排的是两张独立设想。重复的袖子，是尚未拍摄的一种编排。",
+      "refs": "E2",
+      "codes": [
+        "CS08",
+        "CS10"
+      ]
+    },
+    "23": {
+      "n": "23",
+      "chapter": "四处现场",
+      "title": "屋檐底下",
+      "pic": "CS02",
+      "lead": "我会先在檐下站一小会儿。地上那块光比我想得窄。鞋能不能刚好把它分成两段，得从取景器里看。",
+      "a": "十分钟的走法",
+      "body_a": "先看场地允许停在哪里。空景一张。18 mm 横幅，从约 7 米开始试。人沿平地走，等后脚跟抬起。停下来，再试一张 50 mm 的近景。",
+      "b": "缺了阳光",
+      "body_b": "找暗檐下的亮衣，深衣就借浅墙。亮度差也没了，看看玻璃和窗边，转到 CS04。换地方之前先问同行人还有多少时间。",
+      "tail": "CS02 看檐下，CS04 看玻璃。两处之间的路程另算。",
+      "refs": "E3",
+      "codes": [
+        "CS02"
+      ]
+    },
+    "24": {
+      "n": "24",
+      "chapter": "四处现场",
+      "title": "买菜回来",
+      "pic": "HR06 HR10",
+      "lead": "“我每天都从这儿走，没什么好看的。”这是我虚构的一句开头。后面该说什么，等走过那段路再说。",
+      "a": "从摊沿看过去",
+      "body_a": "买卖双方都愿意才拍。顺摊沿看，目光落在菜上，手停了一下。收款码、家门和无关面孔避开。事情已经过去，不让人再来一次。",
+      "b": "转回生活",
+      "body_b": "如果更想留下在街上说话的样子，另约同行者。让两个人各走各的步子，先拍听的那一个。演绎和跟拍分开放。",
+      "tail": "照片说明只写地点和看得见的动作。旧事等本人愿意说、也愿意写再添。",
+      "refs": "C2 D2",
+      "codes": [
+        "HR06",
+        "HR10"
+      ]
+    },
+    "25": {
+      "n": "25",
+      "chapter": "四处现场",
+      "title": "角色只动了一根手指",
+      "pic": "CO01 CO03",
+      "lead": "“这里他不会回头。”听到这样的设定，我会把相机留在原位。手松开以后，画面右边还剩下什么，忽然变得很要紧。",
+      "a": "给扮演者的空间",
+      "body_a": "先问最想保住的一个特征。也许武器只能握在左手，也许他没有理由看向镜头。换一块墙，让那一手的轮廓在暗底上清楚。",
+      "b": "两个人时",
+      "body_b": "分别确认同框和距离。只要其中一人手势有变化，另一人就可以从头站到尾。把人物关系写在表演里，不往现实关系上推。",
+      "tail": "道具、服装、妆造、后期分别确认可改范围和署名。",
+      "refs": "D6 D4",
+      "codes": [
+        "CO01",
+        "CO03"
+      ]
+    },
+    "26": {
+      "n": "26",
+      "chapter": "四处现场",
+      "title": "展会的半分钟",
+      "pic": "EX05 EX02",
+      "lead": "如果对方急着入场，半分钟也长。先用一个短句把拍什么、要多久、往哪边站交代清楚。",
+      "a": "约二十五秒",
+      "body_a": "“旁边有一块暗底，能拍一下耳饰吗？”获准且能停留，50 定焦试 f/3.2、1/320 秒。手停在耳旁，能看见纹样就拍。先给本人看。",
+      "b": "有一分半钟",
+      "body_b": "再确认有一整块空地。换 35 mm，退到脚和披风都放得下。脚不挪，肩转一点。人流过来就让开，别要求对方等镜头。",
+      "tail": "停留时间是估计。协商、返图、同行人的时间要另外尊重。",
+      "refs": "D5",
+      "codes": [
+        "EX05",
+        "EX02"
+      ]
+    },
+    "27": {
+      "n": "27",
+      "chapter": "光的边缘",
+      "title": "绿水前面的一点金",
+      "pic": "CO06",
+      "lead": "我最想等的是太阳落下去以前，侧脸旁边几乎看不见的一层细毛，忽然有了一小截亮边。",
+      "a": "先看暗的地方",
+      "body_a": "人站在离岸有余量的平地。相机朝暗水或暗树叶，夕光从侧后方来，太阳留在画外。18–200 试 180 mm、f/5.6、1/640 秒，从约 5.6 米看头肩。",
+      "b": "等亮处错开",
+      "body_b": "移动相机，让金色光斑离开鼻尖和眼角，留一点暗绿。近眼跟焦，回到半侧时连拍。没等到回头，发丝上那一格光也可以独立留下。",
+      "tail": "回到 70 mm，原地多留一些水。两张的空间感差多少，别急着替别人决定。",
+      "refs": "T2",
+      "codes": [
+        "CO06"
+      ]
+    },
+    "28": {
+      "n": "28",
+      "chapter": "光的边缘",
+      "title": "天还没有亮透",
+      "pic": "CO05 HR03",
+      "lead": "天际线上只有一个正在走的人。我想在这么小的轮廓里，仍然认得出他怎么走路。",
+      "a": "人在安全平地",
+      "body_a": "避开太阳本体，绝不经光学取景器直视太阳。M 档固定 ISO 100，关闪光。35 mm、f/8、1/500 秒起，按旁侧亮天调整快门，天色明暗合适再对人物。",
+      "b": "只看轮廓",
+      "body_b": "两条腿刚分开，下巴离开衣领，衣摆和地面之间有天光。人实在太小，就靠近或收窄取景。天际线穿过脸，先改变机高。",
+      "tail": "下次开机前恢复自动 ISO。画里的山脊可以在操场边找到。",
+      "refs": "T3 T2",
+      "codes": [
+        "CO05",
+        "HR03"
+      ]
+    },
+    "29": {
+      "n": "29",
+      "chapter": "光的边缘",
+      "title": "同一张脸，有几种光",
+      "pic": "CS11 HR12",
+      "lead": "站得端正、看镜头，或隔一层纱只留侧面，都可以是本人想要的样子。别把拍法当成对容貌的评语。",
+      "a": "把决定做小",
+      "body_a": "先试本人愿意的一种。只换光向，再留另一张。对着两张说“这张眼睛清楚一点，那张衣料更亮”。别顺手替他选一个性格。",
+      "b": "能安静一点",
+      "body_b": "不想露脸就商量轮廓、手势或背影。特征性的纹身、服饰、道具与地点仍可能认出一个人，展示前仍要核对。",
+      "tail": "如果对方最喜欢正脸，就把近眼和神情拍好。无需解释为什么。",
+      "refs": "D4",
+      "codes": [
+        "CS11",
+        "HR12"
+      ]
+    },
+    "30": {
+      "n": "30",
+      "chapter": "光的边缘",
+      "title": "没带那把伞",
+      "pic": "CS10 EX04",
+      "lead": "我以为伞撑开以后会很好看。现场比想象中窄得多。收起来，檐外一点水光恰好只够照亮一只手。",
+      "a": "两个量就够用",
+      "body_a": "先看道具横着占多少，再看垂下去多长。小卡在手里是一个点，合伞是一根线，撑开后是一片面。试着用手掌、前臂和衣摆分别替它们。",
+      "b": "衣物和动作",
+      "body_b": "饰品别压到眼睛。长布末端远离车、人和台阶。先让扮演者走一步，确认衣角的落处，再选能容纳那一段路的画幅。",
+      "tail": "把伞收起来再拍一张。手里的那条直线，和檐边是相交还是平行？",
+      "refs": "D6",
+      "codes": [
+        "CS10",
+        "EX04"
+      ]
+    },
+    "31": {
+      "n": "31",
+      "chapter": "回到桌前",
+      "title": "第一张不加风格",
+      "pic": "HR05",
+      "lead": "原色校样有个好处。过了一晚再翻开，我还看得出来当时的光本来往哪边走。",
+      "a": "先留一份底稿",
+      "body_a": "按委托范围备份并核对文件，再在副本或虚拟副本上做。先查镜头校正、取景四边、白平衡和皮肤亮部。窗帘受了环境光，未必是可靠的中性白。",
+      "b": "校对两次",
+      "body_b": "缩到手机大小看明暗和主次。再放到原尺寸，查眼、手、发缘和衣料。保留这份基准，冷暖两路从它各自出发，不在上一版继续叠。",
+      "tail": "示意图只讲光的位置。没有肤色样本，就不在示意图上替真人定肤色。",
+      "refs": "",
+      "codes": [
+        "HR05"
+      ]
+    },
+    "32": {
+      "n": "32",
+      "chapter": "回到桌前",
+      "title": "同一身白衣",
+      "pic": "HR12 EX05",
+      "lead": "窗边那张和耳饰那张都穿白衣。我不想让两个人在调色以后，碰巧有了同一种神情。",
+      "a": "窗边试暖",
+      "body_a": "保留眼下和脸颊的反射光。先看唇色和眼神，再在上睫毛旁留一条细边。嘴角陷下去，先撤回面部局部加深，别把全片涂黄。",
+      "b": "暗处试冷",
+      "body_b": "让背景冷下去，衣领仍有层次。只给眼神、耳饰和手之间的关键边缘多一点分离。发蓝的阴影侵到皮肤，先缩小范围。",
+      "tail": "请本人看同一尺寸的两个版本，说明改动处。未经确认不把一种风格套给整组。",
+      "refs": "D4",
+      "codes": [
+        "HR12",
+        "EX05"
+      ]
+    },
+    "33": {
+      "n": "33",
+      "chapter": "回到桌前",
+      "title": "脸部需要分量",
+      "pic": "CO02",
+      "lead": "墙已经很红了。全图再加一级对比，最先变醒目的可能还是那面墙。",
+      "a": "从一处开始",
+      "body_a": "先关掉风格层。若眼睛不见了，查原片焦点和近眼的反光。底片里有细节，才在局部轻提虹膜旁的亮度或眼线上缘的深度。来回开关看差别。",
+      "b": "该收回的一步",
+      "body_b": "鼻影、唇缘、卧蚕和眼窝不一起压暗。笑意变苦、脸色发灰，回到基准，单独修造成变化的那一条边。身份特征和妆面按约定保留。",
+      "tail": "灰雾可以留在远方。人脸的亮、中、暗三层要靠得住。",
+      "refs": "",
+      "codes": [
+        "CO02"
+      ]
+    },
+    "34": {
+      "n": "34",
+      "chapter": "回到桌前",
+      "title": "虚实之间",
+      "pic": "CS09 CS04",
+      "lead": "一缕发丝的前面有一片叶子，后面有一片水。三样东西要是同样糊，我就不相信那一缕发丝在这里了。",
+      "a": "能在现场解决的",
+      "body_a": "先改变人与背景的间距、机位和取景。镜头不动，变焦改变取景范围。走近重构会改变遮挡和透视。眼睛和需要看的道具要一起试。",
+      "b": "后期只补缺口",
+      "body_b": "保留一份原边缘。盯着发丝间、镜框里、手指缝和半透明面料，逐段开关调整。若发边亮出白圈，先回查蒙版和锐化。玻璃倒影得另看。",
+      "tail": "场景本来靠密度成立，就别把密度当成瑕疵抹掉。",
+      "refs": "A5 T4",
+      "codes": [
+        "CS09",
+        "CS04"
+      ]
+    },
+    "35": {
+      "n": "35",
+      "chapter": "交片与再见",
+      "title": "两张放到一样大",
+      "pic": "EX04",
+      "lead": "左边一张，裙摆离开脚踝。右边一张，衣摆已经落下，手更松。只用“最美”两个字，反倒没法挑了。",
+      "a": "先留各自的理由",
+      "body_a": "在选片台放入本地小样。先看完整画幅，再看同一处细节。用片号记下值得留的那一点。两张用途不一样，允许两张都在。",
+      "b": "再听一次",
+      "body_b": "“这两张你都可以不要。”如果对方想留右边那一张，先把手部的自然保留下来。不要把左图的手换上去把理由修没了。",
+      "tail": "先给同样的尺寸和同样的颜色基准。动作最好与最像本人有时是两张。",
+      "refs": "D1",
+      "codes": [
+        "EX04"
+      ]
+    },
+    "36": {
+      "n": "36",
+      "chapter": "交片与再见",
+      "title": "有一幅不需要配文",
+      "pic": "HR01 HR06",
+      "lead": "一只手把袋子从左边换到右边。假如我亲眼看见的到这里为止，图注也可以到这里为止。",
+      "a": "排三幅",
+      "body_a": "第一张交代空间，第二张把人留在正在发生的事里，第三张可以只剩摊沿的光。也能只交中间那张。每张单独拿出来，四条边都要经得住看。",
+      "b": "两种写法",
+      "body_b": "纪实可写“早市里，袋子换了一只手”。创作组照另起题目，写到谁在等谁也可以。分清两套文件，转述私人原话要另问。",
+      "tail": "商业用途、展示意图和配文公开范围都应在使用前核对。",
+      "refs": "A1 C5",
+      "codes": [
+        "HR01",
+        "HR06"
+      ]
+    },
+    "37": {
+      "n": "37",
+      "chapter": "交片与再见",
+      "title": "一份真正能交出去的约定",
+      "pic": "CS08",
+      "lead": "第一次说清楚要做多少，往往比交片那晚多做几张更能让人放心。",
+      "a": "开拍之前",
+      "body_a": "人数和场地、费用及变更、拍多久、交什么、何时交、精修与修改轮次、原片是否交、用途和留存期限，逐项按实际写。双人各自回应。",
+      "b": "发出之前",
+      "body_b": "收件人、文件版本和用途逐一核对。屏幕小样可用 sRGB JPEG，尺寸依约。印刷另核成品尺寸、出血和印厂色彩要求。检查定位、姓名、镜面反射和路人。",
+      "tail": "不要把选片表、未选图或他人的素材混进交付文件夹。公开要单独确认。",
+      "refs": "",
+      "codes": [
+        "CS08"
+      ]
+    },
+    "38": {
+      "n": "38",
+      "chapter": "交片与再见",
+      "title": "一趟路，两次记法",
+      "pic": "HR11",
+      "lead": "先拍眼前那片水。再退到后面，把站在水边的那个人放回来。我在相册里来回翻，比让两张争个高低有意思。",
+      "a": "一张从他眼前看",
+      "body_a": "问清他刚才看的方向。从允许停留的地方试，保住远岸两层树的区别。相机交给本人时，先问意愿，把肩带和握法安顿好。",
+      "b": "一张让他在里面",
+      "body_b": "借一段近枝，水面铺开，人物站在平地。两种视点不保证带来同一种回忆。归档时保留各自的片号和真实的拍摄先后。",
+      "tail": "如果此刻已经够好，放下相机也可以。",
+      "refs": "C1 C3 C4",
+      "codes": [
+        "HR11"
+      ]
+    },
+    "39": {
+      "n": "39",
+      "chapter": "交片与再见",
+      "title": "下一次还能找到这里",
+      "pic": "CS07",
+      "lead": "收工后我想记得的，常常是书里那张漂亮的示意图没有说的事。花架到了下午，地上可能一块亮斑也没有。",
+      "a": "留下现场的差异",
+      "body_a": "在现场手记里记图号、季节、时间、可站的位置、原来错在哪儿、换了什么才好。先记现场，不必给一个难约的阴天评分。",
+      "b": "回来以后",
+      "body_b": "分清纸上设想、路过看到、亲自拍到和本人选中。下一次翻书只改错的那条，旧记录带日期。含人名和联络的表单留在单独受控的位置。",
+      "tail": "索引里的短名通向原文或题录。一次拍成，还不能说明另一个人也喜欢。",
+      "refs": "B1 B2 B4",
+      "codes": [
+        "CS07"
+      ]
+    },
+    "40": {
+      "n": "40",
+      "chapter": "辑末",
+      "title": "相机递过来的时候",
+      "pic": "CS12",
+      "lead": "两个人并着走过广场。故事大概可以停在这里了。",
+      "a": "还剩一张",
+      "body_a": "我把相机还给同伴，他低下头，还是习惯性地先看相机背面。身后有人朝他伸手，那张要是拍下来了，我会想留着。",
+      "b": "辑记",
+      "body_b": "这一段是设想。图里的形和光都是构图草图。站在哪里，等多久，到了现场才知道。",
+      "tail": "一晌　·　人像摄影手册",
+      "refs": "",
+      "codes": [
+        "CS12"
+      ]
+    }
+  },
+  "pairs": {
+    "seat": {
+      "key": "seat",
+      "title": "长凳",
+      "a": "坐在中央",
+      "b": "坐在一端",
+      "desc": "湖边的长凳，坐着的人从正中移到了左端。",
+      "code": "HR01",
+      "n": "14",
+      "images": [
+        "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"同一处的取景变化\" viewBox=\"0 0 320 208\">\u003crect x=\"0\" y=\"0\" width=\"320\" height=\"208\" fill=\"#e9e4d3\"/>\u003cpath fill=\"#abb5a4\" d=\"M0 90Q72 42 188 70T320 65V135H0Z\"/>\u003crect x=\"0\" y=\"92\" width=\"320\" height=\"41\" fill=\"#cbd1be\"/>\u003crect x=\"0\" y=\"134\" width=\"320\" height=\"74\" fill=\"#8f917c\"/>\u003cpath fill=\"#384e3f\" d=\"M0 0H320V8Q243 34 198 22Q148 60 58 40L0 64Z\"/>\u003crect x=\"19\" y=\"145\" width=\"282\" height=\"8\" fill=\"#5f4031\"/>\u003crect x=\"34\" y=\"152\" width=\"9\" height=\"36\" fill=\"#473227\"/>\u003crect x=\"277\" y=\"152\" width=\"9\" height=\"36\" fill=\"#473227\"/>\u003cpath fill=\"none\" stroke=\"#f1eee1\" stroke-width=\"1.5\" d=\"M100 111H160 M213 118H273 M33 128H68\"/>\u003cg transform=\"translate(158 184) scale(0.97 0.97)\">\u003cpath fill=\"#192f35\" d=\"M-9 -94Q-10 -106 -1 -108Q9 -109 9 -99L12 -94 9 -93Q10 -87 5 -86L5 -81 -6 -82Z\"/>\u003cpath fill=\"#192f35\" d=\"M-6 -85L5 -85 11 -77Q12 -63 9 -54L14 -32 -19 -34Q-12 -52 -14 -65L-13 -74Z\"/>\u003cpath fill=\"#192f35\" d=\"M-14 -53L21 -43Q26 -42 26 -35L23 -5 32 -2 32 0H15L12 -30 6 -30 -3 0H-19L-18 -5 -10 -30 -19 -34Z\"/>\u003cpath fill=\"none\" stroke=\"#faefdb\" stroke-width=\"0.75\" d=\"M-11 -76L-3 -72 7 -78 M-3 -72L2 -55\"/>\u003c/g>\u003c/svg>",
+        "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"同一处的取景变化\" viewBox=\"0 0 320 208\">\u003crect x=\"0\" y=\"0\" width=\"320\" height=\"208\" fill=\"#e9e4d3\"/>\u003cpath fill=\"#abb5a4\" d=\"M0 90Q72 42 188 70T320 65V135H0Z\"/>\u003crect x=\"0\" y=\"92\" width=\"320\" height=\"41\" fill=\"#cbd1be\"/>\u003crect x=\"0\" y=\"134\" width=\"320\" height=\"74\" fill=\"#8f917c\"/>\u003cpath fill=\"#384e3f\" d=\"M0 0H320V8Q243 34 198 22Q148 60 58 40L0 64Z\"/>\u003crect x=\"19\" y=\"145\" width=\"282\" height=\"8\" fill=\"#5f4031\"/>\u003crect x=\"34\" y=\"152\" width=\"9\" height=\"36\" fill=\"#473227\"/>\u003crect x=\"277\" y=\"152\" width=\"9\" height=\"36\" fill=\"#473227\"/>\u003cpath fill=\"none\" stroke=\"#f1eee1\" stroke-width=\"1.5\" d=\"M100 111H160 M213 118H273 M33 128H68\"/>\u003cg transform=\"translate(64 184) scale(0.97 0.97)\">\u003cpath fill=\"#192f35\" d=\"M-9 -94Q-10 -106 -1 -108Q9 -109 9 -99L12 -94 9 -93Q10 -87 5 -86L5 -81 -6 -82Z\"/>\u003cpath fill=\"#192f35\" d=\"M-6 -85L5 -85 11 -77Q12 -63 9 -54L14 -32 -19 -34Q-12 -52 -14 -65L-13 -74Z\"/>\u003cpath fill=\"#192f35\" d=\"M-14 -53L21 -43Q26 -42 26 -35L23 -5 32 -2 32 0H15L12 -30 6 -30 -3 0H-19L-18 -5 -10 -30 -19 -34Z\"/>\u003cpath fill=\"none\" stroke=\"#faefdb\" stroke-width=\"0.75\" d=\"M-11 -76L-3 -72 7 -78 M-3 -72L2 -55\"/>\u003c/g>\u003c/svg>"
+      ]
+    },
+    "window": {
+      "key": "window",
+      "title": "桌面",
+      "a": "高一点",
+      "b": "低一点",
+      "desc": "镜头降低，左边的亮窗在桌上又出现一次。",
+      "code": "CS01",
+      "n": "13",
+      "images": [
+        "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"同一处的取景变化\" viewBox=\"0 0 320 208\">\u003crect x=\"0\" y=\"0\" width=\"320\" height=\"208\" fill=\"#51372a\"/>\u003crect x=\"0\" y=\"0\" width=\"152\" height=\"140\" fill=\"#e7b377\"/>\u003crect x=\"5\" y=\"0\" width=\"139\" height=\"140\" fill=\"#f7dbac\"/>\u003crect x=\"24\" y=\"0\" width=\"6\" height=\"147\" fill=\"#6b4730\"/>\u003crect x=\"78\" y=\"0\" width=\"6\" height=\"147\" fill=\"#6b4730\"/>\u003crect x=\"132\" y=\"0\" width=\"6\" height=\"147\" fill=\"#6b4730\"/>\u003crect x=\"0\" y=\"47\" width=\"152\" height=\"6\" fill=\"#825339\"/>\u003crect x=\"154\" y=\"0\" width=\"10\" height=\"141\" fill=\"#9d5d34\"/>\u003cg transform=\"translate(222 198) scale(-1.53 1.53)\">\u003cpath fill=\"#faefdb\" d=\"M-9 -94Q-10 -106 -1 -108Q9 -109 9 -99L12 -94 9 -93Q10 -87 5 -86L5 -81 -6 -82Z\"/>\u003cpath fill=\"#faefdb\" d=\"M-6 -85L5 -85 11 -77Q12 -63 9 -54L14 -32 -19 -34Q-12 -52 -14 -65L-13 -74Z\"/>\u003cpath fill=\"#faefdb\" d=\"M-14 -53L21 -43Q26 -42 26 -35L23 -5 32 -2 32 0H15L12 -30 6 -30 -3 0H-19L-18 -5 -10 -30 -19 -34Z\"/>\u003cpath fill=\"#faefdb\" d=\"M3 -76L12 -77 21 -60 29 -91 34 -90 31 -58 26 -51 15 -51Z\"/>\u003cpath fill=\"none\" stroke=\"#192f35\" stroke-width=\"0.75\" d=\"M-11 -76L-3 -72 7 -78 M-3 -72L2 -55\"/>\u003c/g>\u003cpath fill=\"#8d5331\" d=\"M0 129L320 114V208H0Z\"/>\u003c/svg>",
+        "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"同一处的取景变化\" viewBox=\"0 0 320 208\">\u003crect x=\"0\" y=\"0\" width=\"320\" height=\"208\" fill=\"#51372a\"/>\u003crect x=\"0\" y=\"0\" width=\"152\" height=\"140\" fill=\"#e7b377\"/>\u003crect x=\"5\" y=\"0\" width=\"139\" height=\"140\" fill=\"#f7dbac\"/>\u003crect x=\"24\" y=\"0\" width=\"6\" height=\"147\" fill=\"#6b4730\"/>\u003crect x=\"78\" y=\"0\" width=\"6\" height=\"147\" fill=\"#6b4730\"/>\u003crect x=\"132\" y=\"0\" width=\"6\" height=\"147\" fill=\"#6b4730\"/>\u003crect x=\"0\" y=\"47\" width=\"152\" height=\"6\" fill=\"#825339\"/>\u003crect x=\"154\" y=\"0\" width=\"10\" height=\"141\" fill=\"#9d5d34\"/>\u003cg transform=\"translate(222 215) scale(-1.53 1.53)\">\u003cpath fill=\"#faefdb\" d=\"M-9 -94Q-10 -106 -1 -108Q9 -109 9 -99L12 -94 9 -93Q10 -87 5 -86L5 -81 -6 -82Z\"/>\u003cpath fill=\"#faefdb\" d=\"M-6 -85L5 -85 11 -77Q12 -63 9 -54L14 -32 -19 -34Q-12 -52 -14 -65L-13 -74Z\"/>\u003cpath fill=\"#faefdb\" d=\"M-14 -53L21 -43Q26 -42 26 -35L23 -5 32 -2 32 0H15L12 -30 6 -30 -3 0H-19L-18 -5 -10 -30 -19 -34Z\"/>\u003cpath fill=\"#faefdb\" d=\"M3 -76L12 -77 21 -60 29 -91 34 -90 31 -58 26 -51 15 -51Z\"/>\u003cpath fill=\"none\" stroke=\"#192f35\" stroke-width=\"0.75\" d=\"M-11 -76L-3 -72 7 -78 M-3 -72L2 -55\"/>\u003c/g>\u003cpath fill=\"#8d5331\" d=\"M0 152L320 137V208H0Z\"/>\u003cpath fill=\"#d9904f\" d=\"M0 153L182 144 123 186 0 199Z\"/>\u003cpath fill=\"#f1bf76\" d=\"M7 156L69 153 33 185 -7 193Z M79 152L129 149 85 181 45 185Z\"/>\u003c/svg>"
+      ]
+    },
+    "door": {
+      "key": "door",
+      "title": "门边",
+      "a": "多挡一寸",
+      "b": "少挡一寸",
+      "desc": "门框的暗边移开，侧脸与手从遮挡处露出来。",
+      "code": "CO01",
+      "n": "11",
+      "images": [
+        "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"同一处的取景变化\" viewBox=\"0 0 320 208\">\u003crect x=\"0\" y=\"0\" width=\"320\" height=\"208\" fill=\"#574633\"/>\u003cpath fill=\"#dc9d52\" d=\"M166 0H320V40L116 173Z\"/>\u003cg transform=\"translate(168 317) scale(2.47 2.47)\">\u003cpath fill=\"#faefdb\" d=\"M-9 -94Q-10 -106 -1 -108Q9 -109 9 -99L12 -94 9 -93Q10 -87 5 -86L5 -81 -6 -82Z\"/>\u003cpath fill=\"#faefdb\" d=\"M-6 -85L5 -85 11 -77Q12 -63 9 -54L14 -32 -19 -34Q-12 -52 -14 -65L-13 -74Z\"/>\u003cpath fill=\"#faefdb\" d=\"M-13 -36L9 -36 14 -5 23 -2 23 0H7L-1 -28 -10 -4 -5 0H-22L-17 -7Z\"/>\u003cpath fill=\"#faefdb\" d=\"M3 -80L11 -80 18 -63 32 -72 32 -86 35 -84 36 -73 38 -69 32 -65 18 -53 12 -57Z\"/>\u003cpath fill=\"none\" stroke=\"#192f35\" stroke-width=\"0.75\" d=\"M-11 -76L-3 -72 7 -78 M-3 -72L2 -55\"/>\u003c/g>\u003crect x=\"0\" y=\"0\" width=\"188\" height=\"208\" fill=\"#14242f\"/>\u003crect x=\"178\" y=\"0\" width=\"2\" height=\"208\" fill=\"#294351\"/>\u003crect x=\"153\" y=\"0\" width=\"1\" height=\"208\" fill=\"#385160\"/>\u003c/svg>",
+        "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"同一处的取景变化\" viewBox=\"0 0 320 208\">\u003crect x=\"0\" y=\"0\" width=\"320\" height=\"208\" fill=\"#574633\"/>\u003cpath fill=\"#dc9d52\" d=\"M166 0H320V40L116 173Z\"/>\u003cg transform=\"translate(168 317) scale(2.47 2.47)\">\u003cpath fill=\"#faefdb\" d=\"M-9 -94Q-10 -106 -1 -108Q9 -109 9 -99L12 -94 9 -93Q10 -87 5 -86L5 -81 -6 -82Z\"/>\u003cpath fill=\"#faefdb\" d=\"M-6 -85L5 -85 11 -77Q12 -63 9 -54L14 -32 -19 -34Q-12 -52 -14 -65L-13 -74Z\"/>\u003cpath fill=\"#faefdb\" d=\"M-13 -36L9 -36 14 -5 23 -2 23 0H7L-1 -28 -10 -4 -5 0H-22L-17 -7Z\"/>\u003cpath fill=\"#faefdb\" d=\"M3 -80L11 -80 18 -63 32 -72 32 -86 35 -84 36 -73 38 -69 32 -65 18 -53 12 -57Z\"/>\u003cpath fill=\"none\" stroke=\"#192f35\" stroke-width=\"0.75\" d=\"M-11 -76L-3 -72 7 -78 M-3 -72L2 -55\"/>\u003c/g>\u003crect x=\"0\" y=\"0\" width=\"142\" height=\"208\" fill=\"#14242f\"/>\u003crect x=\"132\" y=\"0\" width=\"2\" height=\"208\" fill=\"#294351\"/>\u003crect x=\"107\" y=\"0\" width=\"1\" height=\"208\" fill=\"#385160\"/>\u003c/svg>"
+      ]
+    },
+    "wall": {
+      "key": "wall",
+      "title": "手影",
+      "a": "靠近",
+      "b": "分开",
+      "desc": "举起的手和墙上的影子从叠在一起变为分开。",
+      "code": "CS03",
+      "n": "12",
+      "images": [
+        "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"同一处的取景变化\" viewBox=\"0 0 320 208\">\u003crect x=\"0\" y=\"0\" width=\"320\" height=\"208\" fill=\"#dca66e\"/>\u003cpath fill=\"#a67149\" d=\"M0 196L320 159V208H0Z\"/>\u003cpath fill=\"#bd784a\" d=\"M0 0H181L249 159H202L131 0Z\"/>\u003cpath fill=\"#8b513c\" d=\"M213 0H320V151L279 155Z\"/>\u003cg transform=\"translate(178 187) scale(-1.25 1.25)\">\u003cpath fill=\"#734936\" d=\"M-9 -94Q-10 -106 -1 -108Q9 -109 9 -99L12 -94 9 -93Q10 -87 5 -86L5 -81 -6 -82Z\"/>\u003cpath fill=\"#734936\" d=\"M-6 -85L5 -85 11 -77Q12 -63 9 -54L14 -32 -19 -34Q-12 -52 -14 -65L-13 -74Z\"/>\u003cpath fill=\"#734936\" d=\"M-13 -36L9 -36 14 -5 23 -2 23 0H7L-1 -28 -10 -4 -5 0H-22L-17 -7Z\"/>\u003cpath fill=\"#734936\" d=\"M4 -81L12 -78 26 -87 38 -107 41 -117 44 -117 43 -108 50 -112 48 -105 43 -103 31 -80 13 -68 5 -68Z\"/>\u003c/g>\u003cpath fill=\"#624533\" d=\"M211 175L0 201V205L221 179Z\"/>\u003cg transform=\"translate(208 179) scale(-1 1)\">\u003cpath fill=\"#faefdb\" d=\"M-9 -94Q-10 -106 -1 -108Q9 -109 9 -99L12 -94 9 -93Q10 -87 5 -86L5 -81 -6 -82Z\"/>\u003cpath fill=\"#faefdb\" d=\"M-6 -85L5 -85 11 -77Q12 -63 9 -54L14 -32 -19 -34Q-12 -52 -14 -65L-13 -74Z\"/>\u003cpath fill=\"#faefdb\" d=\"M-13 -36L9 -36 14 -5 23 -2 23 0H7L-1 -28 -10 -4 -5 0H-22L-17 -7Z\"/>\u003cpath fill=\"#faefdb\" d=\"M4 -81L12 -78 26 -87 38 -107 41 -117 44 -117 43 -108 50 -112 48 -105 43 -103 31 -80 13 -68 5 -68Z\"/>\u003cpath fill=\"none\" stroke=\"#192f35\" stroke-width=\"0.75\" d=\"M-11 -76L-3 -72 7 -78 M-3 -72L2 -55\"/>\u003c/g>\u003c/svg>",
+        "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"同一处的取景变化\" viewBox=\"0 0 320 208\">\u003crect x=\"0\" y=\"0\" width=\"320\" height=\"208\" fill=\"#dca66e\"/>\u003cpath fill=\"#a67149\" d=\"M0 196L320 159V208H0Z\"/>\u003cpath fill=\"#bd784a\" d=\"M0 0H181L249 159H202L131 0Z\"/>\u003cpath fill=\"#8b513c\" d=\"M213 0H320V151L279 155Z\"/>\u003cg transform=\"translate(88 187) scale(-1.25 1.25)\">\u003cpath fill=\"#734936\" d=\"M-9 -94Q-10 -106 -1 -108Q9 -109 9 -99L12 -94 9 -93Q10 -87 5 -86L5 -81 -6 -82Z\"/>\u003cpath fill=\"#734936\" d=\"M-6 -85L5 -85 11 -77Q12 -63 9 -54L14 -32 -19 -34Q-12 -52 -14 -65L-13 -74Z\"/>\u003cpath fill=\"#734936\" d=\"M-13 -36L9 -36 14 -5 23 -2 23 0H7L-1 -28 -10 -4 -5 0H-22L-17 -7Z\"/>\u003cpath fill=\"#734936\" d=\"M4 -81L12 -78 26 -87 38 -107 41 -117 44 -117 43 -108 50 -112 48 -105 43 -103 31 -80 13 -68 5 -68Z\"/>\u003c/g>\u003cpath fill=\"#624533\" d=\"M211 175L0 201V205L221 179Z\"/>\u003cg transform=\"translate(208 179) scale(-1 1)\">\u003cpath fill=\"#faefdb\" d=\"M-9 -94Q-10 -106 -1 -108Q9 -109 9 -99L12 -94 9 -93Q10 -87 5 -86L5 -81 -6 -82Z\"/>\u003cpath fill=\"#faefdb\" d=\"M-6 -85L5 -85 11 -77Q12 -63 9 -54L14 -32 -19 -34Q-12 -52 -14 -65L-13 -74Z\"/>\u003cpath fill=\"#faefdb\" d=\"M-13 -36L9 -36 14 -5 23 -2 23 0H7L-1 -28 -10 -4 -5 0H-22L-17 -7Z\"/>\u003cpath fill=\"#faefdb\" d=\"M4 -81L12 -78 26 -87 38 -107 41 -117 44 -117 43 -108 50 -112 48 -105 43 -103 31 -80 13 -68 5 -68Z\"/>\u003cpath fill=\"none\" stroke=\"#192f35\" stroke-width=\"0.75\" d=\"M-11 -76L-3 -72 7 -78 M-3 -72L2 -55\"/>\u003c/g>\u003c/svg>"
+      ]
+    },
+    "glass": {
+      "key": "glass",
+      "title": "橱窗",
+      "a": "格子在中间",
+      "b": "格子在侧边",
+      "desc": "玻璃的横竖框离开倒影中人的面孔。",
+      "code": "CS04",
+      "n": "15",
+      "images": [
+        "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"同一处的取景变化\" viewBox=\"0 0 320 208\">\u003crect x=\"0\" y=\"0\" width=\"320\" height=\"208\" fill=\"#465148\"/>\u003crect x=\"12\" y=\"0\" width=\"245\" height=\"140\" fill=\"#788f79\"/>\u003cpath fill=\"#2b473f\" d=\"M0 64Q57 10 117 47Q144 11 212 14L250 0H0Z\"/>\u003crect x=\"215\" y=\"0\" width=\"12\" height=\"208\" fill=\"#2c3935\"/>\u003cg transform=\"translate(94 238) scale(1.78 1.78)\">\u003cpath fill=\"#38574d\" d=\"M-9 -94Q-10 -106 -1 -108Q9 -109 9 -99L12 -94 9 -93Q10 -87 5 -86L5 -81 -6 -82Z\"/>\u003cpath fill=\"#38574d\" d=\"M-6 -85L5 -85 11 -77Q12 -63 9 -54L14 -32 -19 -34Q-12 -52 -14 -65L-13 -74Z\"/>\u003cpath fill=\"#38574d\" d=\"M-13 -36L9 -36 14 -5 23 -2 23 0H7L-1 -28 -10 -4 -5 0H-22L-17 -7Z\"/>\u003cpath fill=\"#38574d\" d=\"M3 -80L11 -80 18 -63 32 -72 32 -86 35 -84 36 -73 38 -69 32 -65 18 -53 12 -57Z\"/>\u003cpath fill=\"none\" stroke=\"#faefdb\" stroke-width=\"0.75\" d=\"M-11 -76L-3 -72 7 -78 M-3 -72L2 -55\"/>\u003c/g>\u003cg transform=\"translate(227 238) scale(-1.78 1.78)\">\u003cpath fill=\"#faefdb\" d=\"M-9 -94Q-10 -106 -1 -108Q9 -109 9 -99L12 -94 9 -93Q10 -87 5 -86L5 -81 -6 -82Z\"/>\u003cpath fill=\"#faefdb\" d=\"M-6 -85L5 -85 11 -77Q12 -63 9 -54L14 -32 -19 -34Q-12 -52 -14 -65L-13 -74Z\"/>\u003cpath fill=\"#faefdb\" d=\"M-13 -36L9 -36 14 -5 23 -2 23 0H7L-1 -28 -10 -4 -5 0H-22L-17 -7Z\"/>\u003cpath fill=\"#faefdb\" d=\"M3 -80L11 -80 18 -63 32 -72 32 -86 35 -84 36 -73 38 -69 32 -65 18 -53 12 -57Z\"/>\u003cpath fill=\"none\" stroke=\"#192f35\" stroke-width=\"0.75\" d=\"M-11 -76L-3 -72 7 -78 M-3 -72L2 -55\"/>\u003c/g>\u003crect x=\"81\" y=\"0\" width=\"10\" height=\"208\" fill=\"#263632\"/>\u003crect x=\"97\" y=\"0\" width=\"2\" height=\"208\" fill=\"#9aa68d\"/>\u003crect x=\"0\" y=\"64\" width=\"215\" height=\"7\" fill=\"#20362d\"/>\u003c/svg>",
+        "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"同一处的取景变化\" viewBox=\"0 0 320 208\">\u003crect x=\"0\" y=\"0\" width=\"320\" height=\"208\" fill=\"#465148\"/>\u003crect x=\"12\" y=\"0\" width=\"245\" height=\"140\" fill=\"#788f79\"/>\u003cpath fill=\"#2b473f\" d=\"M0 64Q57 10 117 47Q144 11 212 14L250 0H0Z\"/>\u003crect x=\"215\" y=\"0\" width=\"12\" height=\"208\" fill=\"#2c3935\"/>\u003cg transform=\"translate(94 238) scale(1.78 1.78)\">\u003cpath fill=\"#38574d\" d=\"M-9 -94Q-10 -106 -1 -108Q9 -109 9 -99L12 -94 9 -93Q10 -87 5 -86L5 -81 -6 -82Z\"/>\u003cpath fill=\"#38574d\" d=\"M-6 -85L5 -85 11 -77Q12 -63 9 -54L14 -32 -19 -34Q-12 -52 -14 -65L-13 -74Z\"/>\u003cpath fill=\"#38574d\" d=\"M-13 -36L9 -36 14 -5 23 -2 23 0H7L-1 -28 -10 -4 -5 0H-22L-17 -7Z\"/>\u003cpath fill=\"#38574d\" d=\"M3 -80L11 -80 18 -63 32 -72 32 -86 35 -84 36 -73 38 -69 32 -65 18 -53 12 -57Z\"/>\u003cpath fill=\"none\" stroke=\"#faefdb\" stroke-width=\"0.75\" d=\"M-11 -76L-3 -72 7 -78 M-3 -72L2 -55\"/>\u003c/g>\u003cg transform=\"translate(227 238) scale(-1.78 1.78)\">\u003cpath fill=\"#faefdb\" d=\"M-9 -94Q-10 -106 -1 -108Q9 -109 9 -99L12 -94 9 -93Q10 -87 5 -86L5 -81 -6 -82Z\"/>\u003cpath fill=\"#faefdb\" d=\"M-6 -85L5 -85 11 -77Q12 -63 9 -54L14 -32 -19 -34Q-12 -52 -14 -65L-13 -74Z\"/>\u003cpath fill=\"#faefdb\" d=\"M-13 -36L9 -36 14 -5 23 -2 23 0H7L-1 -28 -10 -4 -5 0H-22L-17 -7Z\"/>\u003cpath fill=\"#faefdb\" d=\"M3 -80L11 -80 18 -63 32 -72 32 -86 35 -84 36 -73 38 -69 32 -65 18 -53 12 -57Z\"/>\u003cpath fill=\"none\" stroke=\"#192f35\" stroke-width=\"0.75\" d=\"M-11 -76L-3 -72 7 -78 M-3 -72L2 -55\"/>\u003c/g>\u003crect x=\"23\" y=\"0\" width=\"10\" height=\"208\" fill=\"#263632\"/>\u003crect x=\"39\" y=\"0\" width=\"2\" height=\"208\" fill=\"#9aa68d\"/>\u003crect x=\"0\" y=\"19\" width=\"215\" height=\"7\" fill=\"#20362d\"/>\u003c/svg>"
+      ]
+    },
+    "lane": {
+      "key": "lane",
+      "title": "过道",
+      "a": "正对尽头",
+      "b": "偏一点",
+      "desc": "路的消失点从头顶移到肩的右边。",
+      "code": "HR08",
+      "n": "16",
+      "images": [
+        "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"同一处的取景变化\" viewBox=\"0 0 320 208\">\u003crect x=\"0\" y=\"0\" width=\"320\" height=\"208\" fill=\"#e4d5ab\"/>\u003cpath fill=\"#435348\" d=\"M0 0H141V57L22 208H0Z\"/>\u003cpath fill=\"#213c32\" d=\"M320 0H179V57L314 208H320Z\"/>\u003cpath fill=\"#bea57c\" d=\"M141 57H179L314 208H22Z\"/>\u003cpath fill=\"none\" stroke=\"#604f37\" stroke-width=\"1.5\" d=\"M141 57H179\"/>\u003cpath fill=\"none\" stroke=\"#604f37\" stroke-width=\"1.98\" d=\"M131.48 69.08H189.8\"/>\u003cpath fill=\"none\" stroke=\"#604f37\" stroke-width=\"2.64\" d=\"M118.39000000000001 85.69H204.65\"/>\u003cpath fill=\"none\" stroke=\"#604f37\" stroke-width=\"3.54\" d=\"M100.53999999999999 108.34H224.89999999999998\"/>\u003cpath fill=\"none\" stroke=\"#604f37\" stroke-width=\"4.86\" d=\"M74.35999999999999 141.56H254.6\"/>\u003cpath fill=\"none\" stroke=\"#604f37\" stroke-width=\"6.4799999999999995\" d=\"M42.230000000000004 182.32999999999998H291.05\"/>\u003cg transform=\"translate(160 165) scale(-1.02 1.02)\">\u003cpath fill=\"#faefdb\" d=\"M-9 -94Q-10 -106 -1 -108Q9 -109 9 -99L12 -94 9 -93Q10 -87 5 -86L5 -81 -6 -82Z\"/>\u003cpath fill=\"#faefdb\" d=\"M-6 -85L5 -85 11 -77Q12 -63 9 -54L14 -32 -19 -34Q-12 -52 -14 -65L-13 -74Z\"/>\u003cpath fill=\"#faefdb\" d=\"M-13 -36L9 -36 14 -5 23 -2 23 0H7L-1 -28 -10 -4 -5 0H-22L-17 -7Z\"/>\u003cpath fill=\"none\" stroke=\"#192f35\" stroke-width=\"0.75\" d=\"M-11 -76L-3 -72 7 -78 M-3 -72L2 -55\"/>\u003c/g>\u003c/svg>",
+        "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"同一处的取景变化\" viewBox=\"0 0 320 208\">\u003crect x=\"0\" y=\"0\" width=\"320\" height=\"208\" fill=\"#e4d5ab\"/>\u003cpath fill=\"#435348\" d=\"M0 0H203V57L22 208H0Z\"/>\u003cpath fill=\"#213c32\" d=\"M320 0H241V57L314 208H320Z\"/>\u003cpath fill=\"#bea57c\" d=\"M203 57H241L314 208H22Z\"/>\u003cpath fill=\"none\" stroke=\"#604f37\" stroke-width=\"1.5\" d=\"M203 57H241\"/>\u003cpath fill=\"none\" stroke=\"#604f37\" stroke-width=\"1.98\" d=\"M188.52 69.08H246.84\"/>\u003cpath fill=\"none\" stroke=\"#604f37\" stroke-width=\"2.64\" d=\"M168.61 85.69H254.87\"/>\u003cpath fill=\"none\" stroke=\"#604f37\" stroke-width=\"3.54\" d=\"M141.45999999999998 108.34H265.82\"/>\u003cpath fill=\"none\" stroke=\"#604f37\" stroke-width=\"4.86\" d=\"M101.63999999999999 141.56H281.88\"/>\u003cpath fill=\"none\" stroke=\"#604f37\" stroke-width=\"6.4799999999999995\" d=\"M52.77 182.32999999999998H301.59000000000003\"/>\u003cg transform=\"translate(160 165) scale(-1.02 1.02)\">\u003cpath fill=\"#faefdb\" d=\"M-9 -94Q-10 -106 -1 -108Q9 -109 9 -99L12 -94 9 -93Q10 -87 5 -86L5 -81 -6 -82Z\"/>\u003cpath fill=\"#faefdb\" d=\"M-6 -85L5 -85 11 -77Q12 -63 9 -54L14 -32 -19 -34Q-12 -52 -14 -65L-13 -74Z\"/>\u003cpath fill=\"#faefdb\" d=\"M-13 -36L9 -36 14 -5 23 -2 23 0H7L-1 -28 -10 -4 -5 0H-22L-17 -7Z\"/>\u003cpath fill=\"none\" stroke=\"#192f35\" stroke-width=\"0.75\" d=\"M-11 -76L-3 -72 7 -78 M-3 -72L2 -55\"/>\u003c/g>\u003c/svg>"
+      ]
+    },
+    "pair": {
+      "key": "pair",
+      "title": "双人",
+      "a": "近一些",
+      "b": "远一些",
+      "desc": "两人分开一点，中央的亮缝一直通到地面。",
+      "code": "CO03",
+      "n": "17",
+      "images": [
+        "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"同一处的取景变化\" viewBox=\"0 0 320 208\">\u003crect x=\"0\" y=\"0\" width=\"320\" height=\"208\" fill=\"#222a2b\"/>\u003crect x=\"28\" y=\"0\" width=\"264\" height=\"175\" fill=\"#53524d\"/>\u003crect x=\"155\" y=\"0\" width=\"10\" height=\"177\" fill=\"#e8b26d\"/>\u003cpath fill=\"#a77e51\" d=\"M155 174H165L202 208H102Z\"/>\u003crect x=\"62\" y=\"0\" width=\"19\" height=\"172\" fill=\"#3a4040\"/>\u003crect x=\"239\" y=\"0\" width=\"19\" height=\"172\" fill=\"#3a4040\"/>\u003cg transform=\"translate(147 186) scale(1.35 1.35)\">\u003cpath fill=\"#192f35\" d=\"M-9 -94Q-10 -106 -1 -108Q9 -109 9 -99L12 -94 9 -93Q10 -87 5 -86L5 -81 -6 -82Z\"/>\u003cpath fill=\"#192f35\" d=\"M-6 -85L5 -85 11 -77Q12 -63 9 -54L14 -32 -19 -34Q-12 -52 -14 -65L-13 -74Z\"/>\u003cpath fill=\"#192f35\" d=\"M-13 -36L9 -36 14 -5 23 -2 23 0H7L-1 -28 -10 -4 -5 0H-22L-17 -7Z\"/>\u003cpath fill=\"#192f35\" d=\"M3 -80L11 -80 18 -63 32 -72 32 -86 35 -84 36 -73 38 -69 32 -65 18 -53 12 -57Z\"/>\u003cpath fill=\"none\" stroke=\"#faefdb\" stroke-width=\"0.75\" d=\"M-11 -76L-3 -72 7 -78 M-3 -72L2 -55\"/>\u003c/g>\u003cg transform=\"translate(173 190) scale(-1.4 1.4)\">\u003cpath fill=\"#192f35\" d=\"M-9 -94Q-10 -106 -1 -108Q9 -109 9 -99L12 -94 9 -93Q10 -87 5 -86L5 -81 -6 -82Z\"/>\u003cpath fill=\"#192f35\" d=\"M-6 -85L5 -85 11 -77Q12 -63 9 -54L14 -32 -19 -34Q-12 -52 -14 -65L-13 -74Z\"/>\u003cpath fill=\"#192f35\" d=\"M-13 -36L9 -36 14 -5 23 -2 23 0H7L-1 -28 -10 -4 -5 0H-22L-17 -7Z\"/>\u003cpath fill=\"none\" stroke=\"#faefdb\" stroke-width=\"0.75\" d=\"M-11 -76L-3 -72 7 -78 M-3 -72L2 -55\"/>\u003c/g>\u003c/svg>",
+        "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"同一处的取景变化\" viewBox=\"0 0 320 208\">\u003crect x=\"0\" y=\"0\" width=\"320\" height=\"208\" fill=\"#222a2b\"/>\u003crect x=\"28\" y=\"0\" width=\"264\" height=\"175\" fill=\"#53524d\"/>\u003crect x=\"155\" y=\"0\" width=\"10\" height=\"177\" fill=\"#e8b26d\"/>\u003cpath fill=\"#a77e51\" d=\"M155 174H165L202 208H102Z\"/>\u003crect x=\"62\" y=\"0\" width=\"19\" height=\"172\" fill=\"#3a4040\"/>\u003crect x=\"239\" y=\"0\" width=\"19\" height=\"172\" fill=\"#3a4040\"/>\u003cg transform=\"translate(102 186) scale(1.35 1.35)\">\u003cpath fill=\"#192f35\" d=\"M-9 -94Q-10 -106 -1 -108Q9 -109 9 -99L12 -94 9 -93Q10 -87 5 -86L5 -81 -6 -82Z\"/>\u003cpath fill=\"#192f35\" d=\"M-6 -85L5 -85 11 -77Q12 -63 9 -54L14 -32 -19 -34Q-12 -52 -14 -65L-13 -74Z\"/>\u003cpath fill=\"#192f35\" d=\"M-13 -36L9 -36 14 -5 23 -2 23 0H7L-1 -28 -10 -4 -5 0H-22L-17 -7Z\"/>\u003cpath fill=\"#192f35\" d=\"M3 -80L11 -80 18 -63 32 -72 32 -86 35 -84 36 -73 38 -69 32 -65 18 -53 12 -57Z\"/>\u003cpath fill=\"none\" stroke=\"#faefdb\" stroke-width=\"0.75\" d=\"M-11 -76L-3 -72 7 -78 M-3 -72L2 -55\"/>\u003c/g>\u003cg transform=\"translate(218 190) scale(-1.4 1.4)\">\u003cpath fill=\"#192f35\" d=\"M-9 -94Q-10 -106 -1 -108Q9 -109 9 -99L12 -94 9 -93Q10 -87 5 -86L5 -81 -6 -82Z\"/>\u003cpath fill=\"#192f35\" d=\"M-6 -85L5 -85 11 -77Q12 -63 9 -54L14 -32 -19 -34Q-12 -52 -14 -65L-13 -74Z\"/>\u003cpath fill=\"#192f35\" d=\"M-13 -36L9 -36 14 -5 23 -2 23 0H7L-1 -28 -10 -4 -5 0H-22L-17 -7Z\"/>\u003cpath fill=\"none\" stroke=\"#faefdb\" stroke-width=\"0.75\" d=\"M-11 -76L-3 -72 7 -78 M-3 -72L2 -55\"/>\u003c/g>\u003c/svg>"
+      ]
+    },
+    "expo": {
+      "key": "expo",
+      "title": "展厅",
+      "a": "靠亮面",
+      "b": "靠暗面",
+      "desc": "背景的暗柱从画面右侧移到浅色衣领后面。",
+      "code": "EX01",
+      "n": "18",
+      "images": [
+        "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"同一处的取景变化\" viewBox=\"0 0 320 208\">\u003crect x=\"0\" y=\"0\" width=\"320\" height=\"208\" fill=\"#beced0\"/>\u003cpath fill=\"none\" stroke=\"#6d898d\" stroke-width=\"5\" d=\"M-90 0l77 208\"/>\u003cpath fill=\"none\" stroke=\"#6d898d\" stroke-width=\"5\" d=\"M-49 0l77 208\"/>\u003cpath fill=\"none\" stroke=\"#6d898d\" stroke-width=\"5\" d=\"M-8 0l77 208\"/>\u003cpath fill=\"none\" stroke=\"#6d898d\" stroke-width=\"5\" d=\"M33 0l77 208\"/>\u003cpath fill=\"none\" stroke=\"#6d898d\" stroke-width=\"5\" d=\"M74 0l77 208\"/>\u003cpath fill=\"none\" stroke=\"#6d898d\" stroke-width=\"5\" d=\"M115 0l77 208\"/>\u003cpath fill=\"none\" stroke=\"#6d898d\" stroke-width=\"5\" d=\"M156 0l77 208\"/>\u003cpath fill=\"none\" stroke=\"#6d898d\" stroke-width=\"5\" d=\"M197 0l77 208\"/>\u003cpath fill=\"none\" stroke=\"#6d898d\" stroke-width=\"5\" d=\"M238 0l77 208\"/>\u003cpath fill=\"none\" stroke=\"#6d898d\" stroke-width=\"5\" d=\"M279 0l77 208\"/>\u003cpath fill=\"none\" stroke=\"#6d898d\" stroke-width=\"5\" d=\"M320 0l77 208\"/>\u003crect x=\"0\" y=\"23\" width=\"320\" height=\"5\" fill=\"#6d898d\"/>\u003crect x=\"0\" y=\"62\" width=\"320\" height=\"5\" fill=\"#6d898d\"/>\u003crect x=\"0\" y=\"106\" width=\"320\" height=\"5\" fill=\"#6d898d\"/>\u003crect x=\"0\" y=\"155\" width=\"320\" height=\"5\" fill=\"#6d898d\"/>\u003crect x=\"0\" y=\"64\" width=\"320\" height=\"35\" fill=\"#994732\"/>\u003crect x=\"0\" y=\"74\" width=\"16\" height=\"16\" fill=\"#edcb95\"/>\u003crect x=\"26\" y=\"74\" width=\"16\" height=\"16\" fill=\"#edcb95\"/>\u003crect x=\"52\" y=\"74\" width=\"16\" height=\"16\" fill=\"#edcb95\"/>\u003crect x=\"78\" y=\"74\" width=\"16\" height=\"16\" fill=\"#edcb95\"/>\u003crect x=\"104\" y=\"74\" width=\"16\" height=\"16\" fill=\"#edcb95\"/>\u003crect x=\"130\" y=\"74\" width=\"16\" height=\"16\" fill=\"#edcb95\"/>\u003crect x=\"156\" y=\"74\" width=\"16\" height=\"16\" fill=\"#edcb95\"/>\u003crect x=\"182\" y=\"74\" width=\"16\" height=\"16\" fill=\"#edcb95\"/>\u003crect x=\"208\" y=\"74\" width=\"16\" height=\"16\" fill=\"#edcb95\"/>\u003crect x=\"234\" y=\"74\" width=\"16\" height=\"16\" fill=\"#edcb95\"/>\u003crect x=\"260\" y=\"74\" width=\"16\" height=\"16\" fill=\"#edcb95\"/>\u003crect x=\"286\" y=\"74\" width=\"16\" height=\"16\" fill=\"#edcb95\"/>\u003crect x=\"312\" y=\"74\" width=\"16\" height=\"16\" fill=\"#edcb95\"/>\u003crect x=\"220\" y=\"0\" width=\"126\" height=\"208\" fill=\"#19353d\"/>\u003crect x=\"220\" y=\"0\" width=\"17\" height=\"208\" fill=\"#264b54\"/>\u003cg transform=\"translate(142 235) scale(1.89 1.89)\">\u003cpath fill=\"#faefdb\" d=\"M-9 -94Q-10 -106 -1 -108Q9 -109 9 -99L12 -94 9 -93Q10 -87 5 -86L5 -81 -6 -82Z\"/>\u003cpath fill=\"#faefdb\" d=\"M-6 -85L5 -85 11 -77Q12 -63 9 -54L14 -32 -19 -34Q-12 -52 -14 -65L-13 -74Z\"/>\u003cpath fill=\"#faefdb\" d=\"M-13 -36L9 -36 14 -5 23 -2 23 0H7L-1 -28 -10 -4 -5 0H-22L-17 -7Z\"/>\u003cpath fill=\"#faefdb\" d=\"M3 -80L11 -80 18 -63 32 -72 32 -86 35 -84 36 -73 38 -69 32 -65 18 -53 12 -57Z\"/>\u003cpath fill=\"none\" stroke=\"#192f35\" stroke-width=\"0.75\" d=\"M-11 -76L-3 -72 7 -78 M-3 -72L2 -55\"/>\u003c/g>\u003c/svg>",
+        "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"同一处的取景变化\" viewBox=\"0 0 320 208\">\u003crect x=\"0\" y=\"0\" width=\"320\" height=\"208\" fill=\"#beced0\"/>\u003cpath fill=\"none\" stroke=\"#6d898d\" stroke-width=\"5\" d=\"M-90 0l77 208\"/>\u003cpath fill=\"none\" stroke=\"#6d898d\" stroke-width=\"5\" d=\"M-49 0l77 208\"/>\u003cpath fill=\"none\" stroke=\"#6d898d\" stroke-width=\"5\" d=\"M-8 0l77 208\"/>\u003cpath fill=\"none\" stroke=\"#6d898d\" stroke-width=\"5\" d=\"M33 0l77 208\"/>\u003cpath fill=\"none\" stroke=\"#6d898d\" stroke-width=\"5\" d=\"M74 0l77 208\"/>\u003cpath fill=\"none\" stroke=\"#6d898d\" stroke-width=\"5\" d=\"M115 0l77 208\"/>\u003cpath fill=\"none\" stroke=\"#6d898d\" stroke-width=\"5\" d=\"M156 0l77 208\"/>\u003cpath fill=\"none\" stroke=\"#6d898d\" stroke-width=\"5\" d=\"M197 0l77 208\"/>\u003cpath fill=\"none\" stroke=\"#6d898d\" stroke-width=\"5\" d=\"M238 0l77 208\"/>\u003cpath fill=\"none\" stroke=\"#6d898d\" stroke-width=\"5\" d=\"M279 0l77 208\"/>\u003cpath fill=\"none\" stroke=\"#6d898d\" stroke-width=\"5\" d=\"M320 0l77 208\"/>\u003crect x=\"0\" y=\"23\" width=\"320\" height=\"5\" fill=\"#6d898d\"/>\u003crect x=\"0\" y=\"62\" width=\"320\" height=\"5\" fill=\"#6d898d\"/>\u003crect x=\"0\" y=\"106\" width=\"320\" height=\"5\" fill=\"#6d898d\"/>\u003crect x=\"0\" y=\"155\" width=\"320\" height=\"5\" fill=\"#6d898d\"/>\u003crect x=\"0\" y=\"64\" width=\"320\" height=\"35\" fill=\"#994732\"/>\u003crect x=\"0\" y=\"74\" width=\"16\" height=\"16\" fill=\"#edcb95\"/>\u003crect x=\"26\" y=\"74\" width=\"16\" height=\"16\" fill=\"#edcb95\"/>\u003crect x=\"52\" y=\"74\" width=\"16\" height=\"16\" fill=\"#edcb95\"/>\u003crect x=\"78\" y=\"74\" width=\"16\" height=\"16\" fill=\"#edcb95\"/>\u003crect x=\"104\" y=\"74\" width=\"16\" height=\"16\" fill=\"#edcb95\"/>\u003crect x=\"130\" y=\"74\" width=\"16\" height=\"16\" fill=\"#edcb95\"/>\u003crect x=\"156\" y=\"74\" width=\"16\" height=\"16\" fill=\"#edcb95\"/>\u003crect x=\"182\" y=\"74\" width=\"16\" height=\"16\" fill=\"#edcb95\"/>\u003crect x=\"208\" y=\"74\" width=\"16\" height=\"16\" fill=\"#edcb95\"/>\u003crect x=\"234\" y=\"74\" width=\"16\" height=\"16\" fill=\"#edcb95\"/>\u003crect x=\"260\" y=\"74\" width=\"16\" height=\"16\" fill=\"#edcb95\"/>\u003crect x=\"286\" y=\"74\" width=\"16\" height=\"16\" fill=\"#edcb95\"/>\u003crect x=\"312\" y=\"74\" width=\"16\" height=\"16\" fill=\"#edcb95\"/>\u003crect x=\"76\" y=\"0\" width=\"126\" height=\"208\" fill=\"#19353d\"/>\u003crect x=\"76\" y=\"0\" width=\"17\" height=\"208\" fill=\"#264b54\"/>\u003cg transform=\"translate(142 235) scale(1.89 1.89)\">\u003cpath fill=\"#faefdb\" d=\"M-9 -94Q-10 -106 -1 -108Q9 -109 9 -99L12 -94 9 -93Q10 -87 5 -86L5 -81 -6 -82Z\"/>\u003cpath fill=\"#faefdb\" d=\"M-6 -85L5 -85 11 -77Q12 -63 9 -54L14 -32 -19 -34Q-12 -52 -14 -65L-13 -74Z\"/>\u003cpath fill=\"#faefdb\" d=\"M-13 -36L9 -36 14 -5 23 -2 23 0H7L-1 -28 -10 -4 -5 0H-22L-17 -7Z\"/>\u003cpath fill=\"#faefdb\" d=\"M3 -80L11 -80 18 -63 32 -72 32 -86 35 -84 36 -73 38 -69 32 -65 18 -53 12 -57Z\"/>\u003cpath fill=\"none\" stroke=\"#192f35\" stroke-width=\"0.75\" d=\"M-11 -76L-3 -72 7 -78 M-3 -72L2 -55\"/>\u003c/g>\u003c/svg>"
+      ]
+    }
+  },
+  "refs": {
+    "A1": {
+      "key": "A1",
+      "title": "画题与理解 · Leder、Carbon、Ripsas",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0001691805001009"
+    },
+    "A2": {
+      "key": "A2",
+      "title": "展签也可以帮上忙 · Castellotti 等",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0284149"
+    },
+    "A3": {
+      "key": "A3",
+      "title": "看出形状的那一下 · Muth 与 Carbon",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23743342/"
+    },
+    "A4": {
+      "key": "A4",
+      "title": "海报里被感觉到的空白",
+      "url": "https://www.jstage.jst.go.jp/article/jssdj/73/2/73_2_29/_article/-char/en"
+    },
+    "A5": {
+      "key": "A5",
+      "title": "极简摄影与复杂摄影的比较",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42897798/"
+    },
+    "B1": {
+      "key": "B1",
+      "title": "图文邻近的元分析 · Schroeder 与 Cenkci",
+      "url": "https://eric.ed.gov/?id=EJ1186641"
+    },
+    "B2": {
+      "key": "B2",
+      "title": "同一原则的机制复核 · Schroeder 与 Cenkci",
+      "url": "https://eric.ed.gov/?id=EJ1240932"
+    },
+    "B3": {
+      "key": "B3",
+      "title": "有趣但无关的细节 · Sundararajan 与 Adesope",
+      "url": "https://eric.ed.gov/?id=EJ1263249"
+    },
+    "B4": {
+      "key": "B4",
+      "title": "选择过多的反例 · Scheibehenne 等",
+      "url": "https://academic.oup.com/jcr/article-abstract/37/3/409/1827647"
+    },
+    "C1": {
+      "key": "C1",
+      "title": "个人照片里的视点 · Niese 等",
+      "url": "https://journals.sagepub.com/doi/10.1177/19485506231163012"
+    },
+    "C2": {
+      "key": "C2",
+      "title": "日后再见普通的一天 · Zhang 等",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25172482/"
+    },
+    "C3": {
+      "key": "C3",
+      "title": "拍照与体验的投入 · Diehl 等",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27267324/"
+    },
+    "C4": {
+      "key": "C4",
+      "title": "看见、拍下、记得 · Henkel",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24311477/"
+    },
+    "C5": {
+      "key": "C5",
+      "title": "事先想着分享 · Barasch 等",
+      "url": "https://academic.oup.com/jcr/article-abstract/44/6/1220/4627834"
+    },
+    "D1": {
+      "key": "D1",
+      "title": "从本人那里得知 · Eyal、Steffel、Epley",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29620401/"
+    },
+    "D2": {
+      "key": "D2",
+      "title": "把照片带进交谈 · Harper",
+      "url": "https://doi.org/10.1080/14725860220137345"
+    },
+    "D3": {
+      "key": "D3",
+      "title": "倾听与陌生人之间的联系 · West 等",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41272285/"
+    },
+    "D4": {
+      "key": "D4",
+      "title": "同一个人的不同照片 · Todorov 与 Porter",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24866921/"
+    },
+    "D5": {
+      "key": "D5",
+      "title": "强制措辞与抵触 · 传播学元分析",
+      "url": "https://academic.oup.com/hcr/article/52/1/38/8178818"
+    },
+    "D6": {
+      "key": "D6",
+      "title": "COS 中的协作与身体呈现",
+      "url": "https://knowledge.uchicago.edu/record/5063/files/Art-worlds-of-gender-performance.pdf?ln=en"
+    },
+    "T1": {
+      "key": "T1",
+      "title": "D7100 说明书 · 自拍 c3，印刷页 237",
+      "url": "https://cdn-10.nikon-cdn.com/pdf/manuals/dslr/D7100_EN.pdf#page=265"
+    },
+    "T2": {
+      "key": "T2",
+      "title": "D7100 说明书 · 对焦与拍摄",
+      "url": "https://www.nikonusa.com/pdf/manuals/dslr/D7100_EN.pdf"
+    },
+    "T3": {
+      "key": "T3",
+      "title": "尼康 · 剪影",
+      "url": "https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/how-to-shoot-a-silhouette"
+    },
+    "T4": {
+      "key": "T4",
+      "title": "玻璃的反射与透射 · PBRT 第四版",
+      "url": "https://www.pbr-book.org/4ed/Reflection_Models/Specular_Reflection_and_Transmission"
+    },
+    "E1": {
+      "key": "E1",
+      "title": "郭熙、郭思《林泉高致集》",
+      "url": "https://zh.wikisource.org/zh-hans/%E6%9E%97%E6%B3%89%E9%AB%98%E8%87%B4%E9%9B%86"
+    },
+    "E2": {
+      "key": "E2",
+      "title": "故宫博物院 · 《韩熙载夜宴图》",
+      "url": "https://www.dpm.org.cn/classify_detail/180639.html"
+    },
+    "E3": {
+      "key": "E3",
+      "title": "MoMA · 罗德琴科的摄影",
+      "url": "https://www.moma.org/interactives/exhibitions/1998/rodchenko/texts/photography.html"
+    },
+    "E4": {
+      "key": "E4",
+      "title": "《斯坦福哲学百科》· Depiction",
+      "url": "https://plato.stanford.edu/entries/depiction/"
+    }
+  }
+}
+</script>
+<script>
+/*
+MIT License
+
+Copyright (c) 2026 SarkazCollegeWisadel
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+"use strict";
+// SPDX-License-Identifier: MIT
+const $=id=>document.getElementById(id)
+const one=(selector,el=document)=>el.querySelector(selector)
+const many=(selector,el=document)=>Array.from(el.querySelectorAll(selector))
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const num=t=>'<span class="type">'+esc(t)+'</span>'
+function openDialog(el){
+  if(!el.open){el._from=document.activeElement;el.showModal()}
+  el.scrollTop=0
+}
+many('dialog').forEach(el=>{
+  el.addEventListener('close',()=>{const t=el._from;if(t&&t.isConnected&&t.closest('[hidden]')==null)t.focus({preventScroll:true})})
+  el.addEventListener('click',e=>{
+    if(e.target.closest('[data-close]'))el.close()
+    else if(e.target===el){
+      const r=el.getBoundingClientRect()
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)el.close()
+    }
+  })
+})
+function saveFile(blob,name){
+  const url=URL.createObjectURL(blob),a=document.createElement('a')
+  a.download=name;a.href=url;document.body.append(a);a.click();a.remove()
+  setTimeout(()=>URL.revokeObjectURL(url),12000)
+}
+function zoomHTML(html,initial=1){
+  const el=$('scale')
+  el.innerHTML=html
+  openDialog($('zoom'))
+  el.dataset.mag=String(initial)
+  const image=one('img',el)
+  if(image&& !image.complete)image.addEventListener('load',()=>resizeZoom(true),{once:true})
+  resizeZoom(true)
+}
+function resizeZoom(initial=false,factor=1){
+  if(!$('zoom').open)return
+  const box=$('imagePan'),el=$('scale'),image=one('img',el),svg=one('svg',el)
+  const ratio=image?(image.naturalWidth&&image.naturalHeight?image.naturalWidth/image.naturalHeight:1):(svg?.viewBox.baseVal.width||1)/(svg?.viewBox.baseVal.height||1)
+  const mag=Math.max(1,Math.min(6,Number(el.dataset.mag||1)*factor))
+  const w=box.clientWidth,h=box.clientHeight
+  const x=initial ? 0.5 : (box.scrollLeft+w/2)/Math.max(w,el.clientWidth)
+  const y=initial ? 0.5 : (box.scrollTop+h/2)/Math.max(h,el.clientHeight)
+  const width=Math.min(w,Math.max(1,h-2)*ratio)*mag
+  el.style.width=width+'px'
+  el.style.marginTop=Math.max(0,(h-width/ratio)/2)+'px'
+  el.dataset.mag=String(mag)
+  $('smaller').disabled=mag<=1
+  $('larger').disabled=mag>=6
+  box.scrollTo(Math.max(0,x*width-w/2),Math.max(0,y*width/ratio-h/2))
+}
+$('larger').onclick=()=>resizeZoom(false,1.55)
+$('smaller').onclick=()=>resizeZoom(false,1/1.55)
+$('actual').onclick=()=>resizeZoom(true,0)
+$('zoom').addEventListener('close',()=>{$('scale').replaceChildren()})
+window.addEventListener('resize',()=>resizeZoom(true))
+document.addEventListener('keydown',e=>{
+  if(!$('zoom').open)return
+  if(e.key==='+'||e.key==='=')resizeZoom(false,1.55)
+  if(e.key==='-')resizeZoom(false,1/1.55)
+})
+
+// SPDX-License-Identifier: MIT
+// 只在本页持有文件 URL。出片决定和使用范围彼此独立。
+const rights=['拍摄','保留原片','返图','公开展示','花絮','收音']
+const stages=['未确认','同意','有条件','不同意','已撤回']
+const verdicts=['待看','留','复看','暂放']
+const fields=[
+  ['name','项目代称'],['date','时间与会合处'],['aim','想留下的一件事'],['limits','场地核对、停拍条件或避开的角度'],
+  ['offer','费用、时长和变更约定'],['due','交付时间和渠道'],['deliver','数量、尺寸、格式和原片范围'],
+  ['change','修图范围、校样和修改轮次'],['clear','备份范围与清理日期'],['credits','用途、署名和相关方约定']
+]
+const emptyPerson=()=>({alias:'',scope:'',rights:rights.map(()=>stages[0])})
+const fresh=()=>({kind:'portrait-guide / 1',scout:{},details:Object.fromEntries(fields.map(([k])=>[k,''])),persons:[emptyPerson()],files:[]})
+let work=fresh(),dirty=false,pair=[null,null],mediaURLs=new Map(),saving=false
+function changed(){
+  dirty=true
+  one('.save').hidden=false
+  $('statusLine').textContent='更改暂存在本页'
+  $('saveStatus').textContent=''
+  if(!$('recap').hidden)$('recap').hidden=true
+}
+function parseWork(data){
+  const valid=v=>{if(!v)throw Error('记录格式不匹配')}
+  const string=(v,n=1800)=>{valid(typeof v==='string'&&v.length<=n);return v}
+  const choice=(v,list)=>{valid(list.includes(v));return v}
+  const validCode=k=>valid(typeof k==='string'&&Object.hasOwn(db.scenes,k))
+  const result=fresh()
+  valid(data&&data.kind===result.kind)
+  for(const o of [data.scout,data.details])valid(o&&typeof o==='object'&&!Array.isArray(o))
+  for(const [k,v] of Object.entries(data.scout)){validCode(k);result.scout[k]=string(v)}
+  for(const [k] of fields)result.details[k]=string(data.details[k],650)
+  valid(Array.isArray(data.persons)&&data.persons.length>=1&&data.persons.length<=50)
+  result.persons=data.persons.map(p=>{
+    valid(Array.isArray(p.rights)&&p.rights.length===rights.length)
+    return {alias:string(p.alias,100),scope:string(p.scope,1300),rights:p.rights.map(s=>choice(s,stages))}
+  })
+  valid(Array.isArray(data.files)&&data.files.length<=350)
+  result.files=data.files.map(f=>{
+    const hash=f.hash??''
+    valid(typeof hash==='string'&&(hash===''||/^[a-f0-9]{64}$/.test(hash)))
+    validCode(f.code)
+    valid(Number.isSafeInteger(f.size)&&f.size>0&&Number.isSafeInteger(f.time)&&f.time>=0)
+    return {code:f.code,hash,name:string(f.name,512),size:f.size,time:f.time,status:choice(f.status,verdicts),memo:string(f.memo,750)}
+  })
+  if(data.resume){
+    const {code,side,pair:slots}=data.resume
+    validCode(code);choice(side,["取景"])
+    valid(Array.isArray(slots)&&slots.length===2&&slots.every(k=>k===null||(Number.isInteger(k)&&k>=0&&k<result.files.length)))
+    valid(slots[0]===null||slots[0]!==slots[1])
+    result.resume={code,side,pair:[...slots]}
+  }
+  return result
+}
+function perText(person,i){
+  return [(person.alias||'当事人 '+(i+1)),...person.rights.map((v,j)=>'  '+rights[j]+'　'+v),'  适用范围　'+(person.scope||'未记录')].join('\n')
+}
+function transcript(){
+  const body=['一晌 · 当次手记　仅本人核对，勿转发','图号与选片不能代表授权。以本人实际约定和最新变更为准。','']
+  for(const [key,label] of fields)if(work.details[key])body.push(label+'　'+work.details[key])
+  const scout=Object.entries(work.scout).filter(([k,v])=>v.trim())
+  if(scout.length)body.push('','现场',...scout.map(([k,v])=>k+'　'+v))
+  if(work.files.length)body.push('','选片',...work.files.map((f,i)=>[frameNumber(i),f.code,f.name,f.status,f.memo].filter(Boolean).join('　')))
+  body.push('','逐人确认',...work.persons.map(perText))
+  return body.join('\n')
+}
+function participant(p,i){
+  const name='<label>称呼或代号<input autocomplete="off" maxlength="100" data-alias="'+i+'" type="text" value="'+esc(p.alias)+'"></label>'
+  const mark=rights.map((s,j)=>'<label>'+s+'<select data-person="'+i+'" data-right="'+j+'">'+stages.map(v=>'<option'+(p.rights[j]===v?' selected':'')+'>'+v+'</option>').join('')+'</select></label>').join('')
+  const scope='<label>确认时间、对象、用途、平台、限制及变更<textarea rows="2" data-scope="'+i+'" maxlength="1300">'+esc(p.scope)+'</textarea></label>'
+  return '<section><h3>当事人 '+num(i+1)+'</h3>'+name+'<div class="permissions">'+mark+'</div>'+scope+'</section>'
+}
+function jobPanel(){
+  $('jobForm').innerHTML=fields.map(([k,label])=>'<label>'+label+'<input data-note="'+k+'" type="text" autocomplete="off" maxlength="650" value="'+esc(work.details[k])+'"></label>').join('')
+  $('participants').innerHTML=work.persons.map(participant).join('')
+  $('addPerson').disabled=work.persons.length>=50
+  $('recap').hidden=true
+}
+$('jobForm').oninput=e=>{
+  const k=e.target.dataset.note
+  if(k&&Object.hasOwn(work.details,k)){work.details[k]=e.target.value;changed()}
+}
+$('participants').oninput=e=>{
+  const d=e.target.dataset
+  if(d.alias!==undefined) work.persons[+d.alias].alias=e.target.value
+  else if(d.scope!==undefined)work.persons[+d.scope].scope=e.target.value
+  else if(d.right!==undefined)work.persons[+d.person].rights[+d.right]=e.target.value
+  else return
+  changed()
+}
+$('addPerson').onclick=()=>{
+  if(work.persons.length>=50)return
+  work.persons.push(emptyPerson())
+  const i=work.persons.length-1
+  $('participants').insertAdjacentHTML('beforeend',participant(work.persons[i],i))
+  one('[data-alias="'+i+'"]').focus()
+  $('addPerson').disabled=work.persons.length>=50
+  changed()
+}
+$('previewJob').onclick=()=>{
+  $('recap').hidden=false
+  $('recap').innerHTML='<label for="summaryText">个人核对，不作为授权凭证</label><textarea id="summaryText" rows="10" readonly></textarea>'
+  $('summaryText').value=transcript()
+  $('summaryText').focus()
+}
+function saveWork(){
+  if(saving)return
+  const draft={...work,resume:{code:active.code,side:"取景",pair}}
+  const payload=JSON.stringify(parseWork(draft))
+  saveFile(new Blob([payload],{type:'application/json;charset=utf-8'}),'portrait-guide-notes.json')
+  $('saveStatus').textContent='已请求下载手记，请核对下载文件。导出不含照片。'
+  $('statusLine').textContent='已请求保存，请核对文件'
+  dirty=false
+}
+$('saveWork').onclick=saveWork
+$('saveHere').onclick=saveWork
+$('exportText').onclick=()=>{
+  saveFile(new Blob(['\ufeff',transcript()],{type:'text/plain;charset=utf-8'}),'portrait-guide-notes.txt')
+  $('saveStatus').textContent='已请求下载文本。只有手记文件能重新打开。'
+}
+$('openWork').onchange=async e=>{
+  const file=e.target.files[0]
+  e.target.value=''
+  if(!file)return
+  try{
+    if(file.size>6*1024*1024)throw Error('size')
+    const imported=parseWork(JSON.parse(await file.text()))
+    if(saving)throw Error("busy")
+    info('打开手记','<p>'+esc(imported.details.name||'未填项目代称')+'　·　'+imported.persons.length+' 人，'+imported.files.length+' 张片号。</p>'+
+     '<p>继续会替换当前页面里的文字、约定和小样预览。照片原件不会改动。'+(dirty?'当前还有未保存的更改，可收起后先保存。':'')+'</p>'+
+     '<button class="action" id="replaceWork">替换本页记录</button>')
+    $('replaceWork').onclick=()=>{
+      revokeMedia()
+      work=imported
+      active=db.scenes[work.resume?.code]||db.scenes[work.files[0]?.code]||db.scenes.HR01
+      pair=work.resume?.pair.slice()||[null,null];dirty=false
+      volume='';$('query').value=''
+      $('uploadStatus').textContent=''
+      $('info').close()
+      $('statusLine').textContent='已打开本机手记'
+      $('saveStatus').textContent='已打开。'+active.code+'　取景。'+(work.files.length?'片号保留，重新加入原小样后可看照片。':'')
+      $('recap').replaceChildren()
+      $('sideBy').replaceChildren();$('roll').replaceChildren()
+      jobPanel();updateScene();renderFiles()
+    }
+  }catch{$('saveStatus').textContent='打不开这份手记。原记录未改动。'}
+}
+function revokeMedia(){
+  for(const uri of mediaURLs.values())URL.revokeObjectURL(uri)
+  mediaURLs.clear()
+}
+const frameNumber=i=>'P'+String(i+1).padStart(3,'0')
+function displayShot(i,large){
+  const f=work.files[i],uri=mediaURLs.get(i)
+  if(!uri)return '<p class="blank">待重新选择原小样</p>'
+  const image='<img alt="'+esc(f.name)+'" src="'+uri+'" draggable="false">'
+  return large?'<button data-zoomshot="'+i+'" class="printFrame" aria-label="放大 '+esc(f.name)+'">'+image+'</button>':image
+}
+function renderFiles(){
+  const heading=num(active.code)+'　'+esc(active.title)
+  const hint='<p class="lead">'+esc(active.check)+'</p>'
+  $('pickFocus').innerHTML='<p>'+heading+'</p>'+hint
+  $('treat').href='#'+active.code
+  const all=work.files.map((f,i)=>{
+    const slots=['左','右'].map((t,j)=>'<button data-put="'+i+'" data-slot="'+j+'">'+(pair[j]===i?'收起':'置')+t+'</button>').join('')
+    return '<figure>'+displayShot(i,false)+'<figcaption>'+num(frameNumber(i))+'　'+esc(f.name)+'<br><span class="mini">'+f.code+'　<em data-result="'+i+'">'+f.status+'</em></span></figcaption><div class="tools">'+slots+'</div></figure>'
+  })
+  $('roll').innerHTML=all.join('')
+  $('sideBy').innerHTML=pair.map((i,j)=>{
+    if(i===null||!work.files[i])return ''
+    const f=work.files[i]
+    return '<figure>'+displayShot(i,true)+'<figcaption>'+(j?'右　':'左　')+num(frameNumber(i))+'　'+esc(f.name)+'　'+link(f.code,num(f.code),'out')+'</figcaption>'+
+      '<div class="tagline">'+verdicts.map(t=>'<button data-verdict="'+t+'" data-id="'+i+'" aria-pressed="'+(f.status===t)+'">'+t+'</button>').join('')+'</div>'+
+      '<textarea maxlength="750" rows="3" aria-label="片号 '+frameNumber(i)+' 的批注" placeholder="留哪一处">'+esc(f.memo)+'</textarea></figure>'
+  }).join('')
+  let slot=0
+  for(const i of pair){
+    if(i===null)continue
+    const box=many('textarea',$('sideBy'))[slot++]
+    box.value=work.files[i].memo
+    box.oninput=()=>{work.files[i].memo=box.value;changed()}
+  }
+}
+function compareAt(i,j){
+  const current=pair[j],other=1-j
+  if(current===i)pair[j]=null
+  else{if(pair[other]===i)pair[other]=current;pair[j]=i}
+  changed()
+  renderFiles()
+  const ref=one('[data-put="'+i+'"][data-slot="'+j+'"]')
+  if(ref)ref.focus({preventScroll:true})
+}
+$('pick').addEventListener('click',e=>{
+  const a=e.target.closest('button')
+  if(!a)return
+  const v=a.dataset
+  if(v.put!==undefined)compareAt(+v.put,+v.slot)
+  if(v.verdict){
+    const k=+v.id
+    work.files[k].status=v.verdict
+    for(const b of many('button',a.parentElement))b.setAttribute('aria-pressed',String(a===b))
+    one('[data-result="'+k+'"]').textContent=v.verdict
+    changed()
+  }
+  if(v.zoomshot!==undefined)zoomHTML(displayShot(+v.zoomshot,false))
+})
+// 同名、同长度、甚至同一时间的文件也可能来自不同存储卡。
+async function proofHash(file){
+  if(!globalThis.crypto?.subtle)return ''
+  try{
+    const bytes=await file.arrayBuffer()
+    const sum=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
+    return Array.from(sum,b=>b.toString(16).padStart(2,'0')).join('')
+  }catch{return ''}
+}
+function matchProof(v,f,hash){
+  if(v.name!==f.name||v.size!==f.size)return false
+  if(v.hash)return v.hash===hash
+  return v.time===f.lastModified
+}
+$('stills').onchange=async e=>{
+  const files=Array.from(e.target.files)
+  e.target.value=''
+  if(!files.length||saving)return
+  saving=true
+  for(const k of ['stills','openWork','saveWork','saveHere','exportText'])$(k).disabled=true
+  const code=active.code
+  let added=0,rejected=0,duplicated=0,linked=0,weak=0,distinct=0
+  try{
+    for(const f of files){
+      if(!['image/jpeg','image/webp','image/png'].includes(f.type)||!f.size||f.name.length>512){rejected++;continue}
+      if(f.size>32*1024*1024){rejected++;continue}
+      const hash=await proofHash(f)
+      const key=work.files.findIndex(v=>matchProof(v,f,hash))
+      if(key>=0&&mediaURLs.has(key)){duplicated++;continue}
+      if(key<0&&work.files.length>=350){rejected++;continue}
+      const url=URL.createObjectURL(f),probe=new Image()
+      probe.src=url
+      try{await probe.decode()}catch{URL.revokeObjectURL(url);rejected++;continue}
+      let i=key
+      if(i===-1){
+        i=work.files.length
+        if(work.files.some(v=>v.name===f.name))distinct++
+        if(!hash)weak++
+        work.files.push({name:f.name,size:f.size,time:f.lastModified,hash,status:verdicts[0],code,memo:''})
+        added++;changed()
+      }else{
+        linked++
+        if(!work.files[key].hash){weak++;work.files[key].hash=hash}
+      }
+      mediaURLs.set(i,url)
+      const free=pair.indexOf(null)
+      if(free!==-1&&!pair.includes(i))pair[free]=i
+    }
+    $('uploadStatus').textContent='新增 '+added+'，重新关联 '+linked+'，已在本页 '+duplicated+'，跳过 '+rejected+'。'+(rejected?'支持 每张不超过 32 MiB 的 JPG、PNG、WebP 小样，最多 350 张。':'')
+    if(distinct)$('uploadStatus').textContent+=' '+distinct+' 张同名小样无法确认相同，已另列。'
+    if(weak)$('uploadStatus').textContent+=' '+weak+' 张缺少内容校验，只能按文件名、大小和修改时间匹配，请核对。'
+    renderFiles()
+  }finally{
+    saving=false
+    for(const k of ['stills','openWork','saveWork','saveHere','exportText'])$(k).disabled=false
+  }
+}
+window.addEventListener('pagehide',e=>{if(!e.persisted)revokeMedia()})
+
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 SarkazCollegeWisadel
+const db=JSON.parse($('data').textContent)
+const studies=Object.keys(db.pairs), sceneKeys=Object.keys(db.scenes), chapters=Object.keys(db.readings).sort()
+const link=(key,text,cls='')=>'<a href="#'+esc(key)+'" class="'+cls+'">'+text+'</a>'
+const source=r=>'<a class="out" target="_blank" rel="noopener noreferrer" href="'+esc(r.url)+'">'+esc(r.title)+' ↗</a>'
+const pad=x=>String(x).padStart(2,'0')
+// A scene occupies a single album page and three field pages. Both books follow the same sequence.
+function book(title,page,label){
+  return '<a class="hit out" target="_blank" rel="noopener noreferrer" href="pdf/'+encodeURIComponent(title+'.pdf')+'#page='+page+'">'+esc(label)+' ↗</a>'
+}
+function leaves(code){
+  const id=code.slice(0,2),[name,title]=db.volumes[id]
+  const i=sceneKeys.filter(k=>k.startsWith(id)).indexOf(code)
+  const first=4+i*3
+  return '<div class="tools pages"><span class="mini">PDF</span>'+
+    book(name+' · '+title,i+3,'《'+title+'》 '+(i+3))+
+    book(name+' · 现场与选片',first,'现场与选片 '+first+'–'+(first+2))+
+    book('形与势 · 动作与道具',2,'动作与道具图目')+'</div>'
+}
+const line=t=>'<p>'+esc(t)+'</p>'
+const block=(k,v)=>'<div><h3>'+esc(k)+'</h3>'+line(v)+'</div>'
+const small=matchMedia('(max-width:700px)')
+let current='seat',active=db.scenes.HR01,chapter='03',volume='',view='plate'
+let layout='auto', reverse=false
+const modes=['plate','field','read','refs','pick','job']
+const owns=(map,key)=>Object.hasOwn(map,key)
+function info(title,html){
+  $('infoTitle').textContent=title
+  $('infoBody').innerHTML=html
+  openDialog($('info'))
+}
+function color(id){
+  const v=db.volumes[id]
+  for(const [i,k] of ['paper','ink','ac'].entries())document.documentElement.style.setProperty('--'+k,v[i+2])
+}
+function neighbors(keys,key,back,next,prefix='',loop=true){
+  const at=keys.indexOf(key)
+  for(const [id,i] of [[back,at-1],[next,at+1]]){
+    $(id).hidden=!loop && (i<0||i>=keys.length)
+    $(id).href='#'+prefix+keys[(i+keys.length)%keys.length]
+  }
+}
+function copy(r){
+  return line(r.lead)+block(r.a,r.body_a)+block(r.b,r.body_b)+'<p class="tail">'+esc(r.tail)+'</p>'
+}
+function showSpread(){
+  const p=db.pairs[current]
+  const split=layout==='auto'?!small.matches:layout==='split'
+  const signature=split?'split':'alone'
+  const frames=split?[0,1]:[Number(reverse)]
+  $('spread').className=signature
+  $('spread').innerHTML=frames.map(i=>'<button data-frame="'+i+'" aria-label="'+esc(p.title+'，'+(i?p.b:p.a)+(split?'，单看':'，换一幅'))+'">'+p.images[i]+'</button>').join('')
+  $('captions').textContent=(split?p.a+'　／　'+p.b:(reverse?p.b:p.a)+'　·　点图切换')
+  $('compare').textContent=split?'单看一幅':'两幅并看'
+  $('compare').setAttribute('aria-pressed',String(split))
+}
+$('spread').onclick=e=>{
+  const b=e.target.closest('[data-frame]')
+  if(!b)return
+  reverse=$('spread').className==='split'?b.dataset.frame==='1':!reverse
+  layout='alone';showSpread();one('button',$('spread')).focus({preventScroll:true})
+}
+$('compare').onclick=()=>{
+  layout=$('spread').className==='split'?'alone':'split'
+  showSpread()
+}
+small.addEventListener('change',()=>{if(view==='plate')showSpread()})
+function showStudy(){
+  const p=db.pairs[current],r=db.readings[p.n]
+  active=db.scenes[p.code]
+  color(p.code.slice(0,2));neighbors(studies,current,'before','after')
+  $('folio').textContent='纸 样　　'+pad(studies.indexOf(current)+1)+' / 08'
+  $('subject').textContent=r.title
+  $('interpret').open=false
+  $('prose').innerHTML=copy(r)+link('r'+p.n,'读本与出处 ↗','out')
+  $('locate').innerHTML=link(p.code,num(p.code)+'　'+esc(db.scenes[p.code].title)+' · 看机位 →','hit')
+  showSpread()
+}
+$('pickStudy').onclick=()=>info('八处寻常','<div class="samples">'+studies.map((k,i)=>{
+  const p=db.pairs[k]
+  return link(k,p.images[1]+num(pad(i+1))+'　'+esc(p.title))
+}).join('')+'</div>')
+function updateScene(){
+  const x=active,k=x.code,id=k.slice(0,2)
+  const [name,vol]=db.volumes[id]
+  color(id);neighbors(sceneKeys,k,'prevShot','nextShot')
+  $('position').textContent=pad(sceneKeys.indexOf(k)+1)+' / '+sceneKeys.length
+  const words=x.line?'<p class="caption">'+esc(x.line)+'</p>':''
+  const setting=[x.focal,x.aperture,x.shutter].map(z=>'<span>'+esc(z)+'</span>').join('')
+  $('spot').innerHTML='<div class="stage"><div><div class="eyebrow">'+esc(name+'　·　'+vol)+'　　 '+num(k)+'</div><h1>'+esc(x.title)+'</h1>'+words+
+    '<p class="why">'+esc(x.why)+'</p>'+block('快门',x.instant)+'</div>'+
+    '<figure>'+x.diagram+'<figcaption>相对机位　·　'+esc(x.light)+'　／　'+esc(x.crop)+'</figcaption></figure></div>'+
+    '<div class="gear"><p class="type">'+setting+'</p><p>'+['DX　'+x.lens,x.focus,'机高 '+x.height,x.iso].map(v=>'<span>'+esc(v)+'</span>').join('')+'</p></div>'+
+    '<div class="cols">'+block('就近取景',x.local)+block('看小样',x.check)+'</div>'+
+    (x.frame?'<p class="caption">'+esc(x.frame)+'</p>':'')+
+    '<details><summary>现场的一句话</summary><p>约好演绎后　「'+esc(x.say)+'」</p>'+
+    '<h3>假如聊到这里</h3>'+line('「'+x.ask+'」')+line('「'+x.reply+'」')+line(x.act)+
+    '<p class="mini">先确认拍摄意愿，纪实不安排重演。拍摄、花絮、交片和公开分别商量。</p></details>'+leaves(k)
+  $('observation').value=work.scout[k]||''
+  $('connections').innerHTML=(x.pair?link(x.pair,'纸样　'+esc(db.pairs[x.pair].title)+' →','hit'):'')+
+    x.links.map(n=>link('r'+n,num(n)+'　'+esc(db.readings[n].title),'hit')).join('')
+}
+$('observation').oninput=()=>{work.scout[active.code]=$('observation').value;changed()}
+function find(){
+  const q=$('query').value.trim().toLowerCase()
+  const found=Object.values(db.scenes).filter(x=>(!volume||x.code.startsWith(volume))&&
+    [x.code,x.title,x.tags,x.eye,x.why,x.local,x.line].join(' ').toLowerCase().includes(q))
+  $('results').innerHTML=found.length?found.map(x=>link(x.code,num(x.code)+'<b>'+esc(x.title)+'</b><span>'+esc(x.eye)+'</span>')).join(''):'<p>没有找到。换个词，或选「全部」放宽范围。</p>'
+}
+function filters(){
+  $('filters').innerHTML=['',...Object.keys(db.volumes)].map(k=>'<button data-vol="'+k+'" aria-pressed="'+(volume===k)+'">'+(k?esc(db.volumes[k][0]):'全部')+'</button>').join('')
+  find()
+}
+$('seek').onclick=()=>{filters();openDialog($('finder'));$('query').focus()}
+$('filters').onclick=e=>{
+  if(e.target.dataset.vol===undefined)return
+  volume=e.target.dataset.vol;filters();one('[data-vol="'+volume+'"]').focus()
+}
+$('query').oninput=find
+function readChapter(){
+  const r=db.readings[chapter], k=r.pic.startsWith('@')?r.pic.split(' ')[0].slice(1):''
+  neighbors(chapters,chapter,'prevText','nextText','r',false)
+  color(r.codes[0].slice(0,2))
+  const image=k?link(k,'<figure class="twin">'+db.pairs[k].images.join('')+'</figure>'+'<span class="mini">到纸样里换一幅 →</span>'):''
+  const refs=r.refs.split(' ').filter(Boolean).map(i=>source(db.refs[i])).join('　')
+  $('essay').innerHTML='<p class="eyebrow">'+num(chapter)+'　　'+esc(r.chapter)+'</p><h1>'+esc(r.title)+'</h1>'+image+copy(r)+
+    '<div class="tools">'+r.codes.map(i=>link(i,num(i)+'　'+esc(db.scenes[i].title)+' · 看机位 →','hit')).join('')+'</div>'+
+    '<p class="mini">'+refs+'</p><div class="tools pages">'+book('取景之前 · 人像手记',Number(chapter),'PDF　取景之前 '+chapter)+'</div><div class="return">'+(chapter!==chapters[0]?link('r'+chapters[chapters.indexOf(chapter)-1],'← 上一则','hit'):'<span></span>')+
+    (chapter!==chapters.at(-1)?link('r'+chapters[chapters.indexOf(chapter)+1],'下一则 →','hit'):link('refs','辑末 · 阅读线索 →','hit'))+'</div>'
+}
+$('contents').onclick=()=>{
+  let html='',ch=''
+  for(const n of chapters){
+    const r=db.readings[n]
+    if(r.chapter!==ch){ch=r.chapter;html+='<h3>'+esc(ch)+'</h3>'}
+    html+=link('r'+n,num(n)+'　'+esc(r.title),'toc')
+  }
+  info('取景之前',html)
+}
+$('credits').onclick=()=>info('一晌 · 人像摄影手册',
+  '<p>项目与创作　<a class="out" href="https://github.com/SarkazCollegeWisadel/portrait-guide" target="_blank" rel="noreferrer noopener">@SarkazCollegeWisadel</a></p>'+
+  '<p>© 2026 SarkazCollegeWisadel。原创文字与示意图按 <a class="out" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer noopener">CC BY 4.0</a> 共享。转载和改编请注明作者、出处、许可和改动。程序用 MIT，许可全文嵌在文件源码中。制作使用了生成式 AI 辅助。</p>'+
+  '<p>三十六处场景与对话为示例。示意图不按比例，拍摄参数供尼康 D7100 的 DX 画幅试拍参考。现场另核许可、安全和光线。</p>'+
+  '<p>本工具没有服务器。本地 PDF 链接需要保留相邻的 pdf 文件夹。打开文献、许可或项目链接才访问外部网站。选片和手记属于使用者，未保存的更改在刷新或关闭时丢失。导出的手记为明文，含文件信息，不含照片。</p>')
+function show(){
+  const key=location.hash.slice(1)
+  let destination='plate'
+  if(owns(db.pairs,key))current=key
+  else if(owns(db.scenes,key)){active=db.scenes[key];destination='field'}
+  else if(key.startsWith('r')&&owns(db.readings,key.slice(1))){chapter=key.slice(1);destination='read'}
+  else if(modes.includes(key))destination=key
+  else if(key!=='plates')current='seat'
+  view=destination
+  for(const name of modes)$(name).hidden=name!==view
+  const nav={plate:'plates',refs:'read'}[view]||view
+  for(const a of many('#mast nav a')){
+    if(a.hash==='#'+nav)a.setAttribute('aria-current','page')
+    else a.removeAttribute('aria-current')
+  }
+  if(view==='plate'){layout='auto';reverse=false;showStudy()}
+  if(view==='field')updateScene()
+  if(view==='read')readChapter()
+  if(view==='pick')renderFiles()
+  if(view==='refs')$('links').innerHTML=Object.values(db.refs).map(r=>'<p>'+num(r.key)+'　'+source(r)+'</p>').join('')
+  one('.save').hidden=!dirty&&['plate','read','refs'].includes(view)
+  $('main').focus({preventScroll:true})
+  window.scrollTo(0,0)
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]')
+  if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+  const modal=a.closest('dialog')
+  if(modal)modal.close()
+  if(a.hash===location.hash){e.preventDefault();show()}
+})
+window.addEventListener('hashchange',show)
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||one('dialog[open]')||e.target.closest('textarea,input,select,summary'))return
+  const buttons={plate:['before','after'],field:['prevShot','nextShot'],read:['prevText','nextText']}[view]
+  if(buttons&&['ArrowLeft','ArrowRight'].includes(e.key)){
+    const a=$(buttons[Number(e.key==='ArrowRight')])
+    if(!a.hidden){e.preventDefault();a.click()}
+  }
+})
+window.addEventListener('beforeunload',e=>{if(dirty||saving){e.preventDefault();e.returnValue=''}})
+jobPanel()
+show()
+
+</script>
+</body></html>
