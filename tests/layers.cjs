@@ -68,12 +68,20 @@ async function check(){
       assert.equal(v[0],['CS10','HR12','CO01','EX03'].includes(k));assert(v[1]);
     }
     await route('EX03');
+    const order=()=>t.locator('#roles button').evaluateAll(xs=>xs.map(x=>x.textContent.split('　')[0]));
+    await t.click('#adjust summary');await t.click('#far');
+    assert.deepEqual(await order(),['左边','右边'],'depth must not change the location assigned to each button');
+    await t.click('#undo');await t.click('#adjust summary');
     const focus=t.locator('#roles [aria-pressed=true]');
-    await t.locator('#plate').click({position:{x:86,y:185}});assert.equal(await focus.textContent(),'左边');
+    assert.deepEqual(await t.locator('#roles button').allTextContents(),['左边　霜序','右边　丹青']);
+    assert.deepEqual(await t.locator('#casts button:not(.own)').allTextContents(),['霜序','丹青']);
+    await t.locator('#plate').click({position:{x:86,y:185}});assert.equal(await focus.textContent(),'左边　霜序');
     await t.click('#line summary');
     const phrase=async s=>{await t.fill('#words',s);await t.click('#request button')};
     await phrase('把 EX03 左边换成丹青');
     assert.equal(await t.locator('#casts [aria-pressed=true]').textContent(),'丹青');
+    assert.equal(await focus.textContent(),'左边　丹青');
+    assert.deepEqual(await t.locator('#casts button:not(.own)').allTextContents(),['霜序','丹青']);
     await t.locator('#plate').evaluate(c=>{window.beforeFrame=c.toDataURL()});
     await phrase('左边换成没有的版');assert.match(await t.textContent('#signal'),/还没有/);
     await phrase('换成霜序');assert.match(await t.textContent('#signal'),/请写出/);
@@ -86,7 +94,7 @@ async function check(){
     await t.click('#isolate');await t.click('#far');await t.click('#near');
     await t.focus('#plate');await t.keyboard.press('Shift+ArrowRight');
     assert.equal(await t.inputValue('#x'),'1');await t.click('#realign');assert.equal(await t.inputValue('#x'),'0');
-    await t.click('#add');assert.equal(await focus.textContent(),'同行1');
+    await t.click('#add');assert.equal(await focus.textContent(),'同行1　空位');
     const bad=fs.readFileSync(path.join(dir,'plates/CS10.jpg'));
     await t.setInputFiles('#image',{name:'opaque.jpg',mimeType:'image/jpeg',buffer:bad});
     await t.waitForFunction(()=>document.querySelector('#signal').textContent.includes('透明背景'));

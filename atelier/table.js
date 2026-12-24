@@ -72,11 +72,25 @@
    c.drawImage(img,x,y,w,h,0,0,108,132);return t;
  }
  function updateNames(){
-   const actors=model.layers.filter(l=>l.kind==='actor'),l=actor();
+   // Keep original seats and imported companions stable when the painter's order changes.
+   const rank=v=>v.id==='left'?0:v.id==='primary'?1:2+Number(v.id.slice(4));
+   const actors=model.layers.filter(l=>l.kind==='actor').sort((a,b)=>rank(a)-rank(b)),l=actor();
    const list=$('roles');list.hidden=actors.length===1;
-   list.replaceChildren(...actors.map(v=>button(v.name,()=>moveFocus(v),v===l)));
+   list.replaceChildren(...actors.map(v=>{
+     const now=!v.items.length?'空位':v.show?Paper.selected(v).label:'已藏';
+     const b=button(v.name+'　'+now,()=>moveFocus(v),v===l);
+     b.setAttribute('aria-label','选择'+v.name+'，当前'+now);b.title=v.name+'　'+now;
+     return b;
+   }));
    const cast=$('casts');cast.replaceChildren();
-   for(const [k,v] of l.items.entries()){
+   cast.setAttribute('aria-label','替换'+l.name);
+   const entries=[...l.items.entries()];
+   // The double portrait is drawn with the second built-in on the left.
+   // Do not change storage indices, custom versions or the order after a swap.
+   if(model.code==='EX03'&&entries[0]?.[1].source==='a'&&entries[1]?.[1].source==='b'){
+     [entries[0],entries[1]]=[entries[1],entries[0]];
+   }
+   for(const [k,v] of entries){
      const b=button(v.label,()=>choose(l,k),k===l.sel&&l.show);b.prepend(portrait(l,v));cast.append(b);
    }
    const add=button(l.items.length?'另加一版':'导入人物',()=>{
