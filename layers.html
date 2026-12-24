@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data: blob:;script-src 'self';style-src 'self';connect-src 'none';object-src 'none';base-uri 'none';form-action 'none'">
+<meta name="author" content="SarkazCollegeWisadel">
+<title>一晌 · 分层取景</title>
+<link rel="stylesheet" href="atelier/paper.css">
+<script defer src="atelier/catalog.js"></script>
+<script defer src="atelier/plates.js"></script>
+<script defer src="atelier/negative.js"></script>
+<script defer src="atelier/press.js"></script>
+<script defer src="atelier/draft.js"></script>
+<script defer src="atelier/table.js"></script>
+</head>
+<body>
+<header class="mast">
+  <a class="brand" href="index.html">一晌<span>分层取景</span></a>
+  <nav aria-label="四幅画" id="four">
+    <a href="#CS10">檐雨</a><a href="#HR12">纱</a><a href="#CO01">门隙</a><a href="#EX03">错肩</a>
+  </nav>
+  <label class="picker">图目<select id="cases" aria-label="三十六个取景"></select></label>
+</header>
+<noscript>请开启 JavaScript，或直接打开随附的《光落在手上》。</noscript>
+<main>
+  <figure id="paper">
+    <div class="mount">
+      <canvas tabindex="0" width="1000" height="1250" id="plate" aria-label="组合画面"></canvas>
+      <div id="empty" hidden><p>这幅还没有底图</p><label class="file">选一张空景<input class="file-input" type="file" accept="image/jpeg,image/png,image/webp" id="start"></label></div>
+      <p id="veil" hidden>正在铺开画面…</p>
+    </div>
+    <figcaption><span id="caption"></span><button id="plain" type="button">只看画</button></figcaption>
+  </figure>
+  <article>
+    <div class="heading"><div><a id="back" href="index.html#CS10" class="number">CS10</a><h1 id="name">檐雨</h1></div>
+    <div class="step"><button id="undo" disabled>撤回</button><button id="redo" disabled>重做</button></div></div>
+    <div id="roles" class="people" role="group" aria-label="先选人位"></div>
+    <div id="casts" role="group" aria-label="换人"></div>
+    <p id="signal" role="status" aria-live="polite"></p>
+    <div id="take"><p id="sentence"></p><a id="technique" href="index.html#CS10" target="_blank" rel="noopener">现场与机位 ↗</a></div>
+    <details id="adjust">
+      <summary>画层与位置</summary>
+      <div id="shelf" role="group" aria-label="从近到远"></div>
+      <div class="bar">
+        <button id="add" type="button">添一人</button>
+        <button id="near" type="button">往前一层</button><button id="far" type="button">往后一层</button>
+      </div>
+      <label class="file main-file"><span id="choose">给当前层加一版</span><input class="file-input" id="image" type="file" accept="image/png,image/webp,image/jpeg"></label>
+      <div id="otherVersions" role="group" aria-label="这层的版本"></div>
+      <div class="bar"><label>版本名 <input id="alias" type="text" maxlength="24"></label><button id="remove" type="button">移除这版</button></div>
+      <p class="explain" id="guidance">人物与近景用透明 PNG 或 WebP，空景也支持 JPEG。导入后留存原版，可随时切回。</p>
+      <div id="sliders">
+        <label>横移 <input id="x" type="range" min="-100" max="100" step=".1"><output for="x"></output></label>
+        <label>升降 <input id="y" type="range" min="-100" max="100" step=".1"><output for="y"></output></label>
+        <label>大小 <input id="scale" type="range" min="5" max="300"><output for="scale"></output></label>
+        <label>浓淡 <input id="alpha" type="range" min="0" max="100"><output for="alpha"></output></label>
+      </div>
+      <div class="bar"><button id="isolate" type="button" aria-pressed="false">单看这层</button><button id="realign" type="button">这版归位</button><button id="drop" type="button">移除人位</button></div>
+      <p class="explain">展开此栏可在画上拖动当前层，方向键细移。换人不会挪动同伴或遮挡物。</p>
+    </details>
+    <details id="line">
+      <summary>一句话换角</summary>
+      <form id="request"><label for="words">按本幅已有版本名查找</label><div class="bar"><input id="words" placeholder="主角换成霜序" maxlength="72" autocomplete="off"><button type="submit">换角</button></div></form>
+      <p class="explain" id="wordHelp"></p>
+    </details>
+    <div class="save"><button id="png" type="button">存画面 <b>PNG</b></button><button id="psd" type="button">存分层 <b>PSD</b></button></div>
+    <details id="work">
+      <summary>手记与续作<span id="edited"></span></summary>
+      <label for="memo">这次想留住的动作与光位</label>
+      <textarea id="memo" rows="4" maxlength="1800"></textarea>
+      <p class="explain">这幅的底稿含所有备选图、隐藏层和手记，只留给自己。本机处理，关页前另存。在手机上建议先解压整个目录，再用浏览器打开。</p>
+      <div class="bar"><button id="save" type="button">另存这幅底稿</button><label class="file">打开底稿<input id="restore" class="file-input" type="file" accept=".json,application/json"></label></div>
+      <p class="explain" id="pending"></p>
+    </details>
+  </article>
+</main>
+<p id="closer" aria-hidden="true" hidden></p>
+<footer><a href="pdf/光落在手上.pdf">光落在手上　·　四幅纸本</a><a href="index.html#plates">回到摄影手册</a><span>© 2026 @SarkazCollegeWisadel</span></footer>
+<dialog id="consent"><form method="dialog"><h2 id="dialogTitle">保存分层</h2><p id="dialogText"></p><label id="keepBox" hidden><input id="keep" type="checkbox">带上未选中的版本</label><div class="bar"><button value="cancel" autofocus>返回</button><button value="confirm" id="confirm">继续</button></div></form></dialog>
+<dialog id="full"><button id="close" aria-label="回到画面">返回</button><img alt="单独看这一幅" id="zoom"></dialog>
+</body></html>

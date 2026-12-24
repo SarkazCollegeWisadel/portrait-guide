@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="author" content="SarkazCollegeWisadel">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' blob:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <title>一晌 · 人像摄影手册</title>
 <style>
 /* SPDX-License-Identifier: MIT */
@@ -215,15 +215,65 @@ h1{font-size:1.98rem}
 @media(max-width:365px){#mast nav{width:100%}#mast{gap:.1rem}.brand span{display:inline;font-size:.8rem}.margin{display:block}#locate{padding:0}}
 @media(max-width:19rem){#mast nav,.reach,.return,.below,.save{flex-wrap:wrap}#sideBy,.permissions,#roll,.samples{grid-template-columns:1fr}#results>a{grid-template-columns:1fr}.tools{gap:.5rem}}
 @media print{#mast,#signature .save,.reach,.tools,button:not([data-frame]),.return,dialog,.notes,#pick,#job{display:none!important}#main{min-height:0}#spread button{display:block}.signature{border:0}#signature{padding:1rem 0}}
+/* The opening plate shares its number with the location and the layer board. */
+#mast nav{flex-wrap:wrap}
+.window{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(17rem,.85fr);gap:clamp(1.4rem,5vw,5rem);align-items:center;padding:.2rem 0 .6rem}
+#front{display:block;width:min(100%,max(356px,calc((100svh - 156px)*.8)));margin:auto;position:relative}
+#front img{display:block;aspect-ratio:4/5;width:100%;height:auto}
+#frontLetter{padding:.3rem 0;min-width:0}
+#frontLetter h1{font-size:clamp(2.3rem,4.75vw,4rem);font-family:var(--song);margin:.32em 0 .45em;line-height:1.3;letter-spacing:.2em}
+#frontLetter .letters{line-height:1.84;font-size:1.08rem;max-width:17em;margin:0 0 .88em;min-height:3.68em}
+.arrive{display:flex;gap:.4rem 2rem;flex-wrap:wrap}
+.arrive a{border-bottom:1px solid currentColor;font-size:.96rem;color:var(--ac)}
+#closeups{display:flex;gap:5%;margin-top:clamp(1.6rem,4.8vh,4rem)}
+#closeups a{display:block;flex-basis:30%;text-align:left;font-size:.82rem;line-height:1.4;color:var(--fg)}
+#closeups img{display:block;aspect-ratio:1.15;object-fit:cover;width:100%;margin-bottom:.48rem}
+#closeups small{font:normal .78rem var(--latin);color:var(--ac);margin-right:.52rem}
+#catalogBook{font-size:.89rem;margin-top:1.35rem}
+.drawing{display:grid;grid-template-columns:100px 1fr;gap:1.45rem;justify-content:flex-start;padding-block:1.25rem;text-align:left;line-height:1.75;font-size:1rem;border-bottom:1px solid var(--wire,#a2aca9);color:var(--fg)}
+.drawing img{display:block;width:100%;height:auto}
+.drawing small{display:block;color:var(--ac);font-size:.84rem}
+.inject{display:inline-flex;gap:1em;align-items:center;min-height:48px}
+@media(max-width:840px){
+  #mast nav{gap:clamp(6px,2.1vw,18px)}
+  .window{grid-template-columns:1fr .9fr;gap:1.75rem}
+  #closeups small{display:none}
+}
+@media(max-width:670px){
+ #mast{gap:.32rem 1rem;flex-wrap:wrap;padding:.56rem 0 .7rem}
+ #mast nav{flex:1;min-width:min(100%,260px);gap:.3rem}
+ #mast nav a{min-width:35px;font-size:.92rem;letter-spacing:0}
+ .window{display:block;padding-top:0}#front{width:min(100%,365px)}
+ #frontLetter{max-width:365px;margin:auto;padding-top:.98rem}
+ #frontLetter h1{font-size:1.87rem;margin:.05em 0 .24em;display:inline-block;vertical-align:middle}
+ #frontLetter .eyebrow{display:inline-block;margin-right:1.15rem;vertical-align:middle}
+ #frontLetter .letters{min-height:0;max-width:none;font-size:1rem;margin-bottom:.27em}
+ #closeups{margin-top:1.4rem;gap:4%}#closeups a{flex-basis:30.66%}
+ #closeups img{aspect-ratio:1.5}
+ #closeups small{display:inline-block;margin-right:.44em}
+ .drawing{grid-template-columns:73px 1fr;gap:1rem}
+}
+@media(max-width:345px){#mast nav{min-width:100%}#mast .brand span{display:inline}}
+@media print{#closeups,.arrive,#catalogBook{display:none}}
+#album{scroll-margin-top:260px}
+#frontLetter #catalogBook{display:inline-flex;margin-top:1rem}
+#album .window h1{letter-spacing:.13em}
+@media(max-width:670px){#frontLetter #catalogBook{margin-top:.6rem}.window{padding-bottom:.6rem}}
+
 </style>
 </head>
 <body>
 <header id="mast" class="wrap">
-<a class="brand" href="#seat">一晌<span>人像摄影手册</span></a>
-<nav aria-label="分册"><a href="#plates">纸样</a><a href="#field">取景</a><a href="#read">读本</a><a href="#pick">选片</a><a href="#job">约定</a></nav>
+<a class="brand" href="#album">一晌<span>人像摄影手册</span></a>
+<nav aria-label="分册"><a href="#album">画页</a><a href="#plates">纸样</a><a href="#field">取景</a><a href="#read">读本</a><a href="#pick">选片</a><a href="#job">约定</a></nav>
 </header>
-<noscript>请在浏览器里启用 JavaScript。也可在随附的 pdf 文件夹中直接翻阅十册手册。</noscript>
+<noscript>请在浏览器里启用 JavaScript。也可在随附的 pdf 文件夹中直接翻阅随附手册。</noscript>
 <main class="wrap" id="main" tabindex="-1">
+<section id="album" hidden>
+<div class="window"><a id="front" target="_blank" rel="noopener" href="layers.html#CS10" aria-label="打开这幅画的图层"><img id="frontArt" alt="" width="1000" height="1250"></a>
+<div id="frontLetter"><div class="eyebrow" id="frontNumber"></div><h1 id="frontTitle"></h1><p id="frontLine" class="letters"></p>
+<div class="arrive"><a id="viewField" href="#CS10">现场与机位</a><a id="viewBoard" href="layers.html#CS10" target="_blank" rel="noopener">分层换人 ↗</a></div>
+<nav id="closeups" aria-label="另三幅"></nav><a id="catalogBook" href="pdf/光落在手上.pdf" target="_blank" rel="noopener">光落在手上　·　纸本八页 ↗</a></div></div></section>
 <section id="plate" hidden>
 <div class="heading"><div><div id="folio" class="eyebrow"></div><h1 id="subject"></h1></div>
 <nav class="reach" aria-label="换一页"><a id="before" class="hit" aria-label="上一组">←</a><button id="pickStudy">图目</button><a id="after" class="hit" aria-label="下一组">→</a></nav></div>
@@ -2664,7 +2714,7 @@ const block=(k,v)=>'<div><h3>'+esc(k)+'</h3>'+line(v)+'</div>'
 const small=matchMedia('(max-width:700px)')
 let current='seat',active=db.scenes.HR01,chapter='03',volume='',view='plate'
 let layout='auto', reverse=false
-const modes=['plate','field','read','refs','pick','job']
+const modes=['album','plate','field','read','refs','pick','job']
 const owns=(map,key)=>Object.hasOwn(map,key)
 function info(title,html){
   $('infoTitle').textContent=title
@@ -2722,6 +2772,31 @@ $('pickStudy').onclick=()=>info('八处寻常','<div class="samples">'+studies.m
   const p=db.pairs[k]
   return link(k,p.images[1]+num(pad(i+1))+'　'+esc(p.title))
 }).join('')+'</div>')
+const folios=['CS10','HR12','CO01','EX03']
+const sentences=['雨在檐下慢了半拍。','窗纱往里飘了两次。','门里还留着一线天色。','人潮过去，两个人的影子又并在一起。']
+const look=['廊下仰掌接雨，指尖外有一盏小灯','手背朝着窗，纱在袖子前拂过','朱漆门后探出一个侧脸','展厅光线从并肩的两人中间穿过']
+let frontKey='CS10'
+function openPlate(key){
+  frontKey=folios.includes(key)?key:'CS10'
+  const info=db.scenes[frontKey],at=folios.indexOf(frontKey)
+  color(frontKey.slice(0,2))
+  $('frontNumber').innerHTML=num(frontKey)
+  $('frontTitle').textContent=info.title
+  $('frontLine').textContent=info.line||sentences[at]
+  $('frontArt').src='plates/'+frontKey+'.jpg'
+  $('frontArt').alt=look[at]
+  $('viewBoard').href=$('front').href='layers.html#'+frontKey
+  $('viewField').href='#'+frontKey
+  $('closeups').innerHTML=folios.slice(at+1).concat(folios.slice(0,at)).map(k=>
+    link('image-'+k,'<img alt="" src="plates/'+k+'.jpg"><small>'+esc(k)+'</small>'+esc(db.scenes[k].title))).join('')
+}
+function toBoard(x){
+  const a='<a target="_blank" rel="noopener" href="layers.html#'+x.code+'"'
+  return folios.includes(x.code)?a+' class="drawing"><img src="plates/'+x.code+'.jpg" alt=""><span>'+esc(look[folios.indexOf(x.code)])+'<small>到分层页换人、挪机位 ↗</small></span></a>':
+     a+' class="inject">以这幅的拍法自备画层 ↗</a>'
+}
+
+
 function updateScene(){
   const x=active,k=x.code,id=k.slice(0,2)
   const [name,vol]=db.volumes[id]
@@ -2737,7 +2812,7 @@ function updateScene(){
     (x.frame?'<p class="caption">'+esc(x.frame)+'</p>':'')+
     '<details><summary>现场的一句话</summary><p>约好演绎后　「'+esc(x.say)+'」</p>'+
     '<h3>假如聊到这里</h3>'+line('「'+x.ask+'」')+line('「'+x.reply+'」')+line(x.act)+
-    '<p class="mini">先确认拍摄意愿，纪实不安排重演。拍摄、花絮、交片和公开分别商量。</p></details>'+leaves(k)
+    '<p class="mini">先确认拍摄意愿，纪实不安排重演。拍摄、花絮、交片和公开分别商量。</p></details>'+leaves(k)+toBoard(x)
   $('observation').value=work.scout[k]||''
   $('connections').innerHTML=(x.pair?link(x.pair,'纸样　'+esc(db.pairs[x.pair].title)+' →','hit'):'')+
     x.links.map(n=>link('r'+n,num(n)+'　'+esc(db.readings[n].title),'hit')).join('')
@@ -2787,7 +2862,8 @@ $('credits').onclick=()=>info('一晌 · 人像摄影手册',
 function show(){
   const key=location.hash.slice(1)
   let destination='plate'
-  if(owns(db.pairs,key))current=key
+  if(!key||key==='album'||(key.startsWith('image-')&&folios.includes(key.slice(6)))){destination='album';openPlate(key.slice(6))}
+  else if(owns(db.pairs,key))current=key
   else if(owns(db.scenes,key)){active=db.scenes[key];destination='field'}
   else if(key.startsWith('r')&&owns(db.readings,key.slice(1))){chapter=key.slice(1);destination='read'}
   else if(modes.includes(key))destination=key
@@ -2804,7 +2880,7 @@ function show(){
   if(view==='read')readChapter()
   if(view==='pick')renderFiles()
   if(view==='refs')$('links').innerHTML=Object.values(db.refs).map(r=>'<p>'+num(r.key)+'　'+source(r)+'</p>').join('')
-  one('.save').hidden=!dirty&&['plate','read','refs'].includes(view)
+  one('.save').hidden=!dirty&&['album','plate','read','refs'].includes(view)
   $('main').focus({preventScroll:true})
   window.scrollTo(0,0)
 }
@@ -2818,6 +2894,7 @@ document.addEventListener('click',e=>{
 window.addEventListener('hashchange',show)
 document.addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||one('dialog[open]')||e.target.closest('textarea,input,select,summary'))return
+  if(view==='album'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();location.hash='image-'+folios[(folios.indexOf(frontKey)+(e.key==='ArrowRight'?1:3))%4];return}
   const buttons={plate:['before','after'],field:['prevShot','nextShot'],read:['prevText','nextText']}[view]
   if(buttons&&['ArrowLeft','ArrowRight'].includes(e.key)){
     const a=$(buttons[Number(e.key==='ArrowRight')])
